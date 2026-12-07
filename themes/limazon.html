@@ -10,13 +10,16 @@
     <meta name="robots" content="index, follow">
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Limazon Shop Classic – Der klassische Marktplatz im Limazon Universum." />
     <title>Limazon</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.13/jspdf.plugin.autotable.min.js"></script><style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.13/jspdf.plugin.autotable.min.js" defer></script><style>
         .product {
             border: 1px solid #ddd;
             padding: 10px;
@@ -175,7 +178,7 @@
 
 <body class="bg-gray-100 font-roboto">
 
-    <header class="bg-blue-600 p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+    <header class="bg-blue-600 p-4 min-h-[72px] flex justify-between items-center sticky top-0 z-50 shadow-md">
         <div class="text-white text-2xl font-bold">Limazon</div>
         <div class="text-white text-lg font-semibold hidden md:block">Buy Your Human Now</div>
         <div class="flex items-center space-x-2 md:space-x-4">
@@ -235,7 +238,7 @@
         <div id="loading-status" class="text-center py-10 hidden">
             <p id="loading-status-message" class="text-lg font-semibold text-blue-600"></p>
         </div>
-        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-h-[70vh]"></div>
         <div id="pagination-controls" class="w-full flex justify-center mt-8"><button id="prev"
                 class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded mr-2 disabled:opacity-50 disabled:cursor-not-allowed">«
                 Zurück</button><span id="page-info" class="px-4 py-2"></span><button id="next"
