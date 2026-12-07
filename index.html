@@ -8,13 +8,16 @@
     <script src="/themes/js/i18n.js?v=1796669522"></script>
     <script src="/themes/js/limo-global.js?v=1796669522" data-page="index"></script>
     <!-- SimpleWebAuthn Browser Script für Passkeys -->
-    <script src="https://unpkg.com/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js"></script>
+    <script src="https://unpkg.com/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js" defer></script>
 
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Limazon.Universe – Browser-based multiplayer economy and social simulation hub.">
     <title>Limazon Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
     <style>
         body {
@@ -504,6 +507,7 @@
             </div>
         </header>
 
+        <h2 class="sr-only" data-i18n="index.modulesHeading">Module</h2>
         <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             <!-- KACHELN -->
             <div class="theme-card glass-panel rounded-2xl overflow-hidden cursor-pointer group"
@@ -513,8 +517,8 @@
                     <span class="text-6xl card-icon">🛒</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-blue-400">Shop Classic</h3>
-                    <p class="text-gray-400 text-xs">Der klassische Marktplatz.</p>
+                    <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.shop.title">Shop Classic</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.shop.desc">Der klassische Marktplatz.</p>
                 </div>
             </div>
 
@@ -527,11 +531,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center">
-                        <h3 class="text-xl font-bold group-hover:text-blue-400">Das Rathaus</h3>
-                        <span
+                        <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.rathaus.title">Das Rathaus</h3>
+                        <span data-i18n="index.badge.power"
                             class="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">MACHT</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Steuern & Regierungs-Tools.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.rathaus.desc">Steuern & Regierungs-Tools.</p>
                 </div>
             </div>
 
@@ -542,8 +546,8 @@
                     <span class="text-6xl card-icon">⚖️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-400">Gesetzbuch</h3>
-                    <p class="text-gray-400 text-xs">Die Grundrechte (und Pflichten).</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.gesetzbuch.title">Gesetzbuch</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.gesetzbuch.desc">Die Grundrechte (und Pflichten).</p>
                 </div>
             </div>
 
@@ -555,11 +559,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center">
-                        <h3 class="text-xl font-bold group-hover:text-green-400">Limazon Super</h3>
+                        <h3 class="text-xl font-bold group-hover:text-green-400" data-i18n="index.card.limazonsuper.title">Limazon Super</h3>
                         <span
                             class="bg-green-500/20 text-green-400 text-[10px] font-bold px-2 py-0.5 rounded border border-green-500/30">BETA</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Next-Gen Shopping.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limazonsuper.desc">Next-Gen Shopping.</p>
                 </div>
             </div>
 
@@ -569,8 +573,8 @@
                     <span class="text-6xl card-icon">🏦</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-cyan-400">Limo Bank</h3>
-                    <p class="text-gray-400 text-xs">Konto, Aktien & Transfers.</p>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.bank.title">Limo Bank</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.bank.desc">Konto, Aktien & Transfers.</p>
                 </div>
             </div>
 
@@ -579,8 +583,8 @@
                 <div class="h-32 bg-gradient-to-br from-blue-900 to-indigo-950 flex items-center justify-center"><span
                         class="text-6xl card-icon">📈</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-blue-400">Exchange</h3>
-                    <p class="text-gray-400 text-xs">Krypto & Aktien.</p>
+                    <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.finance.title">Exchange</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.finance.desc">Krypto & Aktien.</p>
                 </div>
             </div>
 
@@ -591,8 +595,8 @@
                     <span class="text-6xl card-icon">🏛️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-slate-300">Finanzamt</h3>
-                    <p class="text-gray-400 text-xs">Vermögensabgabe ab 100M.</p>
+                    <h3 class="text-xl font-bold group-hover:text-slate-300" data-i18n="index.card.taxes.title">Finanzamt</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.taxes.desc">Vermögensabgabe ab 100M.</p>
                 </div>
             </div>
 
@@ -604,8 +608,8 @@
                     <span class="text-6xl card-icon">🏠</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-blue-400">Immobilien</h3>
-                    <p class="text-gray-400 text-xs">Häuser, WGs & Tresor-Schutz.</p>
+                    <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.realestate.title">Immobilien</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.realestate.desc">Häuser, WGs & Tresor-Schutz.</p>
                 </div>
             </div>
 
@@ -616,8 +620,8 @@
                     <span class="text-6xl card-icon">🏘️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-cyan-400">Nachbarschaft</h3>
-                    <p class="text-gray-400 text-xs">Andere Spieler besuchen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.neighborhood.title">Nachbarschaft</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.neighborhood.desc">Andere Spieler besuchen.</p>
                 </div>
             </div>
 
@@ -629,10 +633,10 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center">
-                        <h3 class="text-xl font-bold group-hover:text-blue-400">Stadtkarte</h3>
+                        <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.map.title">Stadtkarte</h3>
                         <span class="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">LIVE</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Interaktive 2D-Weltkarte von Limazon.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.map.desc">Interaktive 2D-Weltkarte von Limazon.</p>
                 </div>
             </div>
 
@@ -643,8 +647,8 @@
                     <span class="text-6xl card-icon">🪑</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-400">Limea</h3>
-                    <p class="text-gray-400 text-xs">Möbel shoppen & Haus einrichten.</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.limea.title">Limea</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limea.desc">Möbel shoppen & Haus einrichten.</p>
                 </div>
             </div>
 
@@ -656,8 +660,8 @@
                     <span class="text-6xl card-icon">🐾</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-amber-400">Haustiere</h3>
-                    <p class="text-gray-400 text-xs">Adoptieren, füttern & pflegen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-amber-400" data-i18n="index.card.pets.title">Haustiere</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.pets.desc">Adoptieren, füttern & pflegen.</p>
                 </div>
             </div>
 
@@ -666,8 +670,8 @@
                 <div class="h-32 bg-gradient-to-br from-green-500 to-emerald-800 flex items-center justify-center"><span
                         class="text-6xl card-icon">🌳</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-green-400">Tierpark</h3>
-                    <p class="text-gray-400 text-xs">Lass dein Haustier mit anderen spielen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-green-400" data-i18n="index.card.tierpark.title">Tierpark</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.tierpark.desc">Lass dein Haustier mit anderen spielen.</p>
                 </div>
             </div>
 
@@ -678,8 +682,8 @@
                     <span class="text-6xl card-icon">💼</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-orange-400">Job Center</h3>
-                    <p class="text-gray-400 text-xs">Karriere machen & verdienen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-orange-400" data-i18n="index.card.jobs.title">Job Center</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.jobs.desc">Karriere machen & verdienen.</p>
                 </div>
             </div>
 
@@ -691,8 +695,8 @@
                     <span class="text-6xl card-icon">🏫</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-slate-300">Limo Schule</h3>
-                    <p class="text-gray-400 text-xs">Unterricht, Noten & Chaos.</p>
+                    <h3 class="text-xl font-bold group-hover:text-slate-300" data-i18n="index.card.schule.title">Limo Schule</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.schule.desc">Unterricht, Noten & Chaos.</p>
                 </div>
             </div>
 
@@ -704,8 +708,8 @@
                     <span class="text-6xl card-icon">🍔</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-orange-300">Limo's Diner</h3>
-                    <p class="text-gray-400 text-xs">Energie tanken & Pizza essen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-orange-300" data-i18n="index.card.restaurant.title">Limo's Diner</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.restaurant.desc">Energie tanken & Pizza essen.</p>
                 </div>
             </div>
 
@@ -717,8 +721,8 @@
                     <span class="text-6xl card-icon">🃏</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-fuchsia-400">Teachermon</h3>
-                    <p class="text-gray-400 text-xs">Das Lehrer-Sammelkartenspiel.</p>
+                    <h3 class="text-xl font-bold group-hover:text-fuchsia-400" data-i18n="index.card.teachermon.title">Teachermon</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.teachermon.desc">Das Lehrer-Sammelkartenspiel.</p>
                 </div>
             </div>
 
@@ -729,8 +733,8 @@
                     <span class="text-6xl card-icon">🎰</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-400">Casino</h3>
-                    <p class="text-gray-400 text-xs">Alles auf Rot.</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.casino.title">Casino</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.casino.desc">Alles auf Rot.</p>
                 </div>
             </div>
 
@@ -742,12 +746,12 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center">
-                        <h3 class="text-xl font-bold group-hover:text-blue-400">Limabook</h3>
+                        <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.limabook.title">Limabook</h3>
                         <span
                             class="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">SOCIAL
                             MEDIA</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Das soziale Netzwerk für Limazon.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limabook.desc">Das soziale Netzwerk für Limazon.</p>
                 </div>
             </div>
 
@@ -756,8 +760,8 @@
                 <div class="h-32 bg-gradient-to-br from-indigo-800 to-violet-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">🎮</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-indigo-400">Arcade</h3>
-                    <p class="text-gray-400 text-xs">Minigames & Highscores.</p>
+                    <h3 class="text-xl font-bold group-hover:text-indigo-400" data-i18n="index.card.games.title">Arcade</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.games.desc">Minigames & Highscores.</p>
                 </div>
             </div>
 
@@ -767,8 +771,8 @@
                     <span class="text-6xl card-icon">🎡</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-purple-400">Wheel</h3>
-                    <p class="text-gray-400 text-xs">Tokens & Gewinne.</p>
+                    <h3 class="text-xl font-bold group-hover:text-purple-400" data-i18n="index.card.wheel.title">Wheel</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.wheel.desc">Tokens & Gewinne.</p>
                 </div>
             </div>
 
@@ -779,8 +783,8 @@
                     <span class="text-6xl card-icon">🎟️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-emerald-400">Lottery</h3>
-                    <p class="text-gray-400 text-xs">Knacke den Jackpot.</p>
+                    <h3 class="text-xl font-bold group-hover:text-emerald-400" data-i18n="index.card.lottery.title">Lottery</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.lottery.desc">Knacke den Jackpot.</p>
                 </div>
             </div>
 
@@ -790,8 +794,8 @@
                     <span class="text-6xl card-icon">💒</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-pink-400">Standesamt</h3>
-                    <p class="text-gray-400 text-xs">Heiraten & Steuervorteile.</p>
+                    <h3 class="text-xl font-bold group-hover:text-pink-400" data-i18n="index.card.standesamt.title">Standesamt</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.standesamt.desc">Heiraten & Steuervorteile.</p>
                 </div>
             </div>
 
@@ -800,8 +804,8 @@
                 <div class="h-32 bg-gradient-to-br from-pink-700 to-rose-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">🔥</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-pink-400">Tinda</h3>
-                    <p class="text-gray-400 text-xs">Finde dein Match.</p>
+                    <h3 class="text-xl font-bold group-hover:text-pink-400" data-i18n="index.card.tinda.title">Tinda</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.tinda.desc">Finde dein Match.</p>
                 </div>
             </div>
 
@@ -812,8 +816,8 @@
                     <span class="text-6xl card-icon">▶️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-red-400">LimTube</h3>
-                    <p class="text-gray-400 text-xs">Videos streamen & hochladen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-red-400" data-i18n="index.card.limtube.title">LimTube</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limtube.desc">Videos streamen & hochladen.</p>
                 </div>
             </div>
 
@@ -825,8 +829,8 @@
                     <span class="text-6xl card-icon">💬</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-teal-400">Whatslim</h3>
-                    <p class="text-gray-400 text-xs">Der Limazon Messenger.</p>
+                    <h3 class="text-xl font-bold group-hover:text-teal-400" data-i18n="index.card.whatslim.title">Whatslim</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.whatslim.desc">Der Limazon Messenger.</p>
                 </div>
             </div>
 
@@ -837,8 +841,8 @@
                     <span class="text-6xl card-icon">👨‍👩‍👧‍👦</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-pink-400">Family Control</h3>
-                    <p class="text-gray-400 text-xs">Kinder & Adoptionscenter.</p>
+                    <h3 class="text-xl font-bold group-hover:text-pink-400" data-i18n="index.card.family.title">Family Control</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.family.desc">Kinder & Adoptionscenter.</p>
                 </div>
             </div>
 
@@ -848,8 +852,8 @@
                     <span class="text-6xl card-icon">🖨️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-cyan-400">Print Studio</h3>
-                    <p class="text-gray-400 text-xs">Drucke 3D-Modelle & Items.</p>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.printstudio.title">Print Studio</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.printstudio.desc">Drucke 3D-Modelle & Items.</p>
                 </div>
             </div>
 
@@ -859,8 +863,8 @@
                     <span class="text-6xl card-icon">📰</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-red-400">Limo News</h3>
-                    <p class="text-gray-400 text-xs">Was passiert in Limazon?</p>
+                    <h3 class="text-xl font-bold group-hover:text-red-400" data-i18n="index.card.news.title">Limo News</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.news.desc">Was passiert in Limazon?</p>
                 </div>
             </div>
 
@@ -871,8 +875,8 @@
                     <span class="text-6xl card-icon">📌</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-rose-400">Limterest</h3>
-                    <p class="text-gray-400 text-xs">Inspirationen merken & teilen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-rose-400" data-i18n="index.card.limterest.title">Limterest</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limterest.desc">Inspirationen merken & teilen.</p>
                 </div>
             </div>
 
@@ -885,11 +889,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-slate-300">Developers</h3>
+                        <h3 class="text-xl font-bold group-hover:text-slate-300" data-i18n="index.card.developer.title">Developers</h3>
                         <span
                             class="bg-slate-500/20 text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-500/30">API</span>
                     </div>
-                    <p class="text-gray-400 text-xs">API Keys, Repositories & Docs.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.developer.desc">API Keys, Repositories & Docs.</p>
                 </div>
             </div>
 
@@ -898,8 +902,8 @@
                 <div class="h-32 bg-gradient-to-br from-lime-800 to-green-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">🎓</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-lime-400">Human Grades</h3>
-                    <p class="text-gray-400 text-xs">Bewerte andere Menschen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-lime-400" data-i18n="index.card.humangrades.title">Human Grades</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.humangrades.desc">Bewerte andere Menschen.</p>
                 </div>
             </div>
 
@@ -908,8 +912,8 @@
                 <div class="h-32 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center"><span
                         class="text-6xl card-icon">⚖️</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-gray-300">Confessions</h3>
-                    <p class="text-gray-400 text-xs">Deine Geheimnisse.</p>
+                    <h3 class="text-xl font-bold group-hover:text-gray-300" data-i18n="index.card.confessions.title">Confessions</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.confessions.desc">Deine Geheimnisse.</p>
                 </div>
             </div>
 
@@ -920,8 +924,8 @@
                     <span class="text-6xl card-icon">🗳️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-blue-400">Bundestag</h3>
-                    <p class="text-gray-400 text-xs">Parteien, Kanzler & Gesetze.</p>
+                    <h3 class="text-xl font-bold group-hover:text-blue-400" data-i18n="index.card.bundestag.title">Bundestag</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.bundestag.desc">Parteien, Kanzler & Gesetze.</p>
                 </div>
             </div>
 
@@ -932,8 +936,8 @@
                     <span class="text-6xl card-icon">🛋️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-cyan-400">Dr. Limo</h3>
-                    <p class="text-gray-400 text-xs">Therapie & Suchtberatung.</p>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.therapy.title">Dr. Limo</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.therapy.desc">Therapie & Suchtberatung.</p>
                 </div>
             </div>
 
@@ -943,8 +947,8 @@
                     <span class="text-6xl card-icon">🦹</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-red-600">Untergrund</h3>
-                    <p class="text-gray-400 text-xs">Überfälle & Dark Market.</p>
+                    <h3 class="text-xl font-bold group-hover:text-red-600" data-i18n="index.card.crime.title">Untergrund</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.crime.desc">Überfälle & Dark Market.</p>
                 </div>
             </div>
 
@@ -957,9 +961,9 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-slate-300">Meldeamt</h3>
+                        <h3 class="text-xl font-bold group-hover:text-slate-300" data-i18n="index.card.directory.title">Meldeamt</h3>
                     </div>
-                    <p class="text-gray-400 text-xs">User IDs nachschlagen.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.directory.desc">User IDs nachschlagen.</p>
                 </div>
             </div>
 
@@ -970,8 +974,8 @@
                     <span class="text-6xl card-icon">🎯</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-red-400">Bounty Hub</h3>
-                    <p class="text-gray-400 text-xs">Kopfgelder jagen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-red-400" data-i18n="index.card.wanted.title">Bounty Hub</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.wanted.desc">Kopfgelder jagen.</p>
                 </div>
             </div>
 
@@ -980,8 +984,8 @@
                 <div class="h-32 bg-gradient-to-br from-yellow-900 to-stone-950 flex items-center justify-center"><span
                         class="text-6xl card-icon">🔨</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-500">Limo Court</h3>
-                    <p class="text-gray-400 text-xs">Recht & Justiz.</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-500" data-i18n="index.card.court.title">Limo Court</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.court.desc">Recht & Justiz.</p>
                 </div>
             </div>
 
@@ -992,8 +996,8 @@
                     <span class="text-6xl card-icon">🏴‍☠️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-violet-400">Clans</h3>
-                    <p class="text-gray-400 text-xs">Bandenkriege & Reviere.</p>
+                    <h3 class="text-xl font-bold group-hover:text-violet-400" data-i18n="index.card.gangs.title">Clans</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.gangs.desc">Bandenkriege & Reviere.</p>
                 </div>
             </div>
 
@@ -1002,8 +1006,8 @@
                 <div class="h-32 bg-gradient-to-br from-indigo-800 via-blue-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">📬</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-indigo-400">Postfach</h3>
-                    <p class="text-gray-400 text-xs">System-Mails & Belohnungen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-indigo-400" data-i18n="index.card.mail.title">Postfach</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.mail.desc">System-Mails & Belohnungen.</p>
                 </div>
             </div>
 
@@ -1013,8 +1017,8 @@
                     <span class="text-6xl card-icon">🚚</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-orange-400">Limo Post</h3>
-                    <p class="text-gray-400 text-xs">Sende Items an Freunde.</p>
+                    <h3 class="text-xl font-bold group-hover:text-orange-400" data-i18n="index.card.logistics.title">Limo Post</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.logistics.desc">Sende Items an Freunde.</p>
                 </div>
             </div>
 
@@ -1025,8 +1029,8 @@
                     <span class="text-6xl card-icon">🏷️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-amber-400">Limo Kleinanzeigen</h3>
-                    <p class="text-gray-400 text-xs">Gebrauchtmarkt.</p>
+                    <h3 class="text-xl font-bold group-hover:text-amber-400" data-i18n="index.card.kleinanzeigen.title">Limo Kleinanzeigen</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.kleinanzeigen.desc">Gebrauchtmarkt.</p>
                 </div>
             </div>
 
@@ -1038,11 +1042,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-red-400">Gewerkschaft</h3>
+                        <h3 class="text-xl font-bold group-hover:text-red-400" data-i18n="index.card.gewerkschaft.title">Gewerkschaft</h3>
                         <span
                             class="bg-red-500/20 text-red-300 text-[10px] font-bold px-2 py-0.5 rounded border border-red-500/30">REBELLION</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Organisiere Streiks.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.gewerkschaft.desc">Organisiere Streiks.</p>
                 </div>
             </div>
 
@@ -1054,11 +1058,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-yellow-400">Petitionen</h3>
-                        <span
+                        <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.petitions.title">Petitionen</h3>
+                        <span data-i18n="index.badge.people"
                             class="bg-amber-500/20 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-500/30">VOLK</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Verändere die Welt.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.petitions.desc">Verändere die Welt.</p>
                 </div>
             </div>
 
@@ -1068,8 +1072,8 @@
                     <span class="text-6xl card-icon">💳</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-fuchsia-400">Limo ID</h3>
-                    <p class="text-gray-400 text-xs">Profil & Inventar.</p>
+                    <h3 class="text-xl font-bold group-hover:text-fuchsia-400" data-i18n="index.card.profile.title">Limo ID</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.profile.desc">Profil & Inventar.</p>
                 </div>
             </div>
 
@@ -1081,11 +1085,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors">Limazon+</h3>
+                        <h3 class="text-xl font-bold group-hover:text-cyan-400 transition-colors" data-i18n="index.card.limoplus.title">Limazon+</h3>
                         <span
                             class="bg-cyan-500/20 text-cyan-300 text-[10px] px-2 py-0.5 rounded border border-cyan-500/30 font-bold">VIP</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Tägliche Boosts & Abos.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limoplus.desc">Tägliche Boosts & Abos.</p>
                 </div>
             </div>
 
@@ -1098,11 +1102,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-cyan-400">Die Löwen</h3>
+                        <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.sharktank.title">Die Löwen</h3>
                         <span
                             class="bg-cyan-500/20 text-cyan-300 text-[10px] px-2 py-0.5 rounded border border-cyan-500/30 font-bold">BUSINESS</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Pitch dein Startup an die KI-Investoren.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.sharktank.desc">Pitch dein Startup an die KI-Investoren.</p>
                 </div>
             </div>
 
@@ -1114,11 +1118,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-yellow-400">Kirche des Pi</h3>
-                        <span
+                        <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.kirche.title">Kirche des Pi</h3>
+                        <span data-i18n="index.badge.sacred"
                             class="bg-yellow-500/20 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded border border-yellow-500/30">HEILIG</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Ehre die Hardware & Spende.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.kirche.desc">Ehre die Hardware & Spende.</p>
                 </div>
             </div>
 
@@ -1130,11 +1134,11 @@
                 </div>
                 <div class="p-5">
                     <div class="flex justify-between items-center mb-1">
-                        <h3 class="text-xl font-bold group-hover:text-sky-400">Support</h3>
+                        <h3 class="text-xl font-bold group-hover:text-sky-400" data-i18n="index.card.support.title">Support</h3>
                         <span
                             class="bg-sky-500/20 text-sky-300 text-[10px] px-2 py-0.5 rounded border border-sky-500/30 font-bold">HELP</span>
                     </div>
-                    <p class="text-gray-400 text-xs">Anträge & Entschädigungen.</p>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.support.desc">Anträge & Entschädigungen.</p>
                 </div>
             </div>
 
@@ -1145,8 +1149,8 @@
                     <span class="text-6xl card-icon">☁️</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-sky-400">CDN Tools</h3>
-                    <p class="text-gray-400 text-xs">Eigene Bilder hosten.</p>
+                    <h3 class="text-xl font-bold group-hover:text-sky-400" data-i18n="index.card.cdn.title">CDN Tools</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.cdn.desc">Eigene Bilder hosten.</p>
                 </div>
             </div>
 
@@ -1155,8 +1159,8 @@
                 <div class="h-32 bg-gradient-to-br from-yellow-500 to-amber-700 flex items-center justify-center"><span
                         class="text-6xl card-icon">⭐</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-400">Reviews</h3>
-                    <p class="text-gray-400 text-xs">Limazon Yelp.</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.reviews.title">Reviews</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.reviews.desc">Limazon Yelp.</p>
                 </div>
             </div>
 
@@ -1165,8 +1169,8 @@
                 <div class="h-32 bg-gradient-to-br from-green-900 to-black flex items-center justify-center"><span
                         class="text-6xl card-icon">🐛</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-green-400">Bug Bounty</h3>
-                    <p class="text-gray-400 text-xs">Fehler finden & Coins verdienen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-green-400" data-i18n="index.card.bugbounty.title">Bug Bounty</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.bugbounty.desc">Fehler finden & Coins verdienen.</p>
                 </div>
             </div>
 
@@ -1175,8 +1179,8 @@
                 <div class="h-32 bg-gradient-to-br from-amber-800 to-orange-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">💡</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-amber-400">Ideenbox</h3>
-                    <p class="text-gray-400 text-xs">Vorschläge einreichen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-amber-400" data-i18n="index.card.ideabox.title">Ideenbox</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.ideabox.desc">Vorschläge einreichen.</p>
                 </div>
             </div>
 
@@ -1185,8 +1189,8 @@
                 <div class="h-32 bg-gradient-to-br from-red-800 to-rose-950 flex items-center justify-center"><span
                         class="text-6xl card-icon">🛡️</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-red-400">Rights</h3>
-                    <p class="text-gray-400 text-xs">Admin & Gruppen.</p>
+                    <h3 class="text-xl font-bold group-hover:text-red-400" data-i18n="index.card.rights.title">Rights</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.rights.desc">Admin & Gruppen.</p>
                 </div>
             </div>
 
@@ -1198,8 +1202,8 @@
                     <span class="text-6xl card-icon">📊</span>
                 </div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-cyan-400">LimazonDB</h3>
-                    <p class="text-gray-400 text-xs">Die Datenbank für alles. Märkte, Stats & Akten.</p>
+                    <h3 class="text-xl font-bold group-hover:text-cyan-400" data-i18n="index.card.limazondb.title">LimazonDB</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limazondb.desc">Die Datenbank für alles. Märkte, Stats & Akten.</p>
                 </div>
             </div>
 
@@ -1208,8 +1212,8 @@
                 <div class="h-32 bg-gradient-to-br from-emerald-900 to-black flex items-center justify-center"><span
                         class="text-6xl card-icon">📈</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-emerald-400">Metriken</h3>
-                    <p class="text-gray-400 text-xs">Statistiken.</p>
+                    <h3 class="text-xl font-bold group-hover:text-emerald-400" data-i18n="index.card.stats.title">Metriken</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.stats.desc">Statistiken.</p>
                 </div>
             </div>
 
@@ -1218,8 +1222,8 @@
                 <div class="h-32 bg-gradient-to-br from-slate-800 to-black flex items-center justify-center"><span
                         class="text-6xl card-icon">_></span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-slate-400">Status</h3>
-                    <p class="text-gray-400 text-xs">Server Monitor.</p>
+                    <h3 class="text-xl font-bold group-hover:text-slate-400" data-i18n="index.card.status.title">Status</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.status.desc">Server Monitor.</p>
                 </div>
             </div>
 
@@ -1228,8 +1232,8 @@
                 <div class="h-32 bg-gradient-to-br from-slate-700 to-gray-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">📖</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-slate-400">Limipedia</h3>
-                    <p class="text-gray-400 text-xs">Das Wiki.</p>
+                    <h3 class="text-xl font-bold group-hover:text-slate-400" data-i18n="index.card.limipedia.title">Limipedia</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.limipedia.desc">Das Wiki.</p>
                 </div>
             </div>
 
@@ -1238,15 +1242,15 @@
                 <div class="h-32 bg-gradient-to-br from-yellow-700 to-orange-900 flex items-center justify-center"><span
                         class="text-6xl card-icon">🏆</span></div>
                 <div class="p-5">
-                    <h3 class="text-xl font-bold group-hover:text-yellow-400">Hall of Fame</h3>
-                    <p class="text-gray-400 text-xs">Die reichsten Bürger.</p>
+                    <h3 class="text-xl font-bold group-hover:text-yellow-400" data-i18n="index.card.halloffame.title">Hall of Fame</h3>
+                    <p class="text-gray-400 text-xs" data-i18n="index.card.halloffame.desc">Die reichsten Bürger.</p>
                 </div>
             </div>
 
         </div>
 
-        <footer class="mt-auto py-6 border-t border-gray-800 text-center text-sm text-gray-500">
-            <p class="text-xs text-gray-600 mb-4 max-w-2xl mx-auto" data-i18n="index.footerDisclaimer">
+        <footer class="mt-auto py-6 border-t border-gray-800 text-center text-sm text-gray-400">
+            <p class="text-xs text-gray-400 mb-4 max-w-2xl mx-auto" data-i18n="index.footerDisclaimer">
                 Limazon.Universe ist ein geschlossenes System. Alle In-Game-Finanzen, Clans und Dienstleistungen
                 besitzen keinen realen Gegenwert.
             </p>
@@ -1257,7 +1261,7 @@
             </div>
 
             <!-- SOURCE CODE LINKS (Dezent) -->
-            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-4 text-[11px] text-gray-600">
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 mt-4 text-[11px] text-gray-400">
                 <!-- GitHub -->
                 <div class="flex items-center gap-1.5 hover:text-gray-400 transition-colors">
                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -1480,9 +1484,8 @@
         }
 
         // --- WEBAUTHN / PASSKEY LOGIN LOGIC ---
-        const { startAuthentication } = SimpleWebAuthnBrowser;
-
         async function handlePasskeyLogin() {
+            const { startAuthentication } = window.SimpleWebAuthnBrowser;
             const btn = document.getElementById('passkeyBtn');
             btn.disabled = true;
             btn.innerHTML = i18nT('index.passkeyWaiting', "Warte auf Fingerabdruck...");
@@ -1608,7 +1611,8 @@
             cards.forEach(card => {
                 const tags = (card.getAttribute('data-tags') || '').toLowerCase();
                 const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-                const visible = !query || tags.includes(query) || title.includes(query);
+                const desc = card.querySelector('p')?.textContent.toLowerCase() || '';
+                const visible = !query || tags.includes(query) || title.includes(query) || desc.includes(query);
                 card.style.display = visible ? '' : 'none';
             });
         }
