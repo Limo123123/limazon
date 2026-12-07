@@ -15,6 +15,11 @@ def patch_html_files(directory="."):
         r'\s*<script[^>]*src=["\'][^"\']*security\.js(?:\?v=\d+)?["\'][^>]*>\s*</script>\s*',
         re.IGNORECASE | re.DOTALL
     )
+    # Regex für i18n.js
+    i18n_pattern = re.compile(
+        r'\s*<script[^>]*src=["\'][^"\']*i18n\.js(?:\?v=\d+)?["\'][^>]*>\s*</script>\s*',
+        re.IGNORECASE | re.DOTALL
+    )
     # Regex für limo-global.js
     global_pattern = re.compile(
         r'\s*<script[^>]*src=["\'][^"\']*limo-global\.js(?:\?v=\d+)?["\'][^>]*>\s*</script>\s*',
@@ -47,6 +52,7 @@ def patch_html_files(directory="."):
                 f'<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n    '
                 f'<script src="/themes/js/config.js?v={current_time}"></script>\n    '
                 f'<script src="/themes/js/security.js?v={current_time}"></script>\n    '
+                f'<script src="/themes/js/i18n.js?v={current_time}"></script>\n    '
                 f'<script src="/themes/js/limo-global.js?v={current_time}" data-page="{page_name}"></script>'
             )
 
@@ -58,6 +64,7 @@ def patch_html_files(directory="."):
             # Alte Versionen löschen
             content = config_pattern.sub("", content)
             content = security_pattern.sub("", content)
+            content = i18n_pattern.sub("", content)
             content = global_pattern.sub("", content)
             content = favicon_pattern.sub("", content)
 

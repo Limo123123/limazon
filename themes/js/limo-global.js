@@ -5,6 +5,8 @@ const pageType = (document.currentScript && document.currentScript.getAttribute(
     || (document.querySelector('script[data-page]') && document.querySelector('script[data-page]').getAttribute('data-page'))
     || 'unknown';
 
+const limoT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
+
 document.addEventListener("DOMContentLoaded", () => {
     // 1. STYLES EINBETTEN
     if (!document.getElementById('limo-global-styles')) {
@@ -80,14 +82,14 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.innerHTML = `
             <div class="barricade-tape top"></div>
             <div class="strike-glass-card">
-                <h1 class="strike-title">ZUGRIFF VERWEIGERT</h1>
-                <h2 class="strike-subtitle" id="st-title">Modul gesperrt</h2>
+                <h1 class="strike-title" data-i18n="global.accessDenied">${limoT('global.accessDenied', 'ZUGRIFF VERWEIGERT')}</h1>
+                <h2 class="strike-subtitle" id="st-title" data-i18n="global.moduleLocked">${limoT('global.moduleLocked', 'Modul gesperrt')}</h2>
                 <div class="strike-reason-box">
                     <p id="st-reason" style="color:#f8fafc; font-size:1rem; font-style:italic; margin:0;"></p>
                 </div>
                 <div id="st-leaders" style="margin-bottom: 20px;"></div>
-                <p style="color: #666; font-size: 0.8rem; margin-bottom: 15px;" id="st-end-container">Ende: <b id="st-end"></b></p>
-                <button class="strike-btn" onclick="window.exitStrikeArea()">Verstanden</button>
+                <p style="color: #666; font-size: 0.8rem; margin-bottom: 15px;" id="st-end-container"><span data-i18n="global.endLabel">${limoT('global.endLabel', 'Ende:')}</span> <b id="st-end"></b></p>
+                <button class="strike-btn" onclick="window.exitStrikeArea()" data-i18n="global.understood">${limoT('global.understood', 'Verstanden')}</button>
             </div>
             <div class="barricade-tape bottom"></div>
         `;
@@ -134,9 +136,9 @@ function showLockedOverlay(data) {
     if (!overlay) return; // Falls DOM noch nicht ready ist
 
     if (data.type === 'DISABLED' || data.error === 'MODULE_DISABLED') {
-        title.innerHTML = `MODUL DEAKTIVIERT`;
+        title.innerHTML = limoT('global.moduleDisabled', 'MODUL DEAKTIVIERT');
         title.style.color = "#94a3b8"; // Grau
-        reason.innerText = data.message || "Der Server-Administrator hat diese Funktion für diese Instanz ausgeschaltet.";
+        reason.innerText = data.message || limoT('global.moduleDisabledMsg', "Der Server-Administrator hat diese Funktion für diese Instanz ausgeschaltet.");
         leaders.innerHTML = "";
         endContainer.style.display = "none";
         
@@ -146,9 +148,9 @@ function showLockedOverlay(data) {
     } 
     else if (data.type === 'STRIKE' || data.error === 'STRIKE_ACTIVE') {
         const strikeData = data.strikeData;
-        let titleHtml = `MODUL: ${strikeData.module.toUpperCase()}`;
+        let titleHtml = limoT('global.modulePrefix', `MODUL: ${strikeData.module.toUpperCase()}`, { module: strikeData.module.toUpperCase() });
         if (strikeData.movementName) {
-            titleHtml += `<br><span class="strike-movement-badge">🏴 Im Namen von: ${strikeData.movementName}</span>`;
+            titleHtml += `<br><span class="strike-movement-badge">${limoT('global.inNameOf', `🏴 Im Namen von: ${strikeData.movementName}`, { name: strikeData.movementName })}</span>`;
         }
         title.innerHTML = titleHtml;
         title.style.color = "#ef4444"; // Rot
@@ -156,7 +158,8 @@ function showLockedOverlay(data) {
         leaders.innerHTML = (strikeData.strikers || []).map(s => `<span class="striker-tag">✊ ${s}</span>`).join('');
         
         if (strikeData.endsAt) {
-            endText.innerText = new Date(strikeData.endsAt).toLocaleString('de-DE');
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
+            endText.innerText = new Date(strikeData.endsAt).toLocaleString(locale);
             endContainer.style.display = "block";
         } else {
             endContainer.style.display = "none";
