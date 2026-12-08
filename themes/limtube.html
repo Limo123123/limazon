@@ -3,10 +3,10 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762194"></script>
-    <script src="/themes/js/security.js?v=1796762194"></script>
-    <script src="/themes/js/i18n.js?v=1796762194"></script>
-    <script src="/themes/js/limo-global.js?v=1796762194" data-page="limtube"></script>
+    <script src="/themes/js/config.js?v=1796762506"></script>
+    <script src="/themes/js/security.js?v=1796762506"></script>
+    <script src="/themes/js/i18n.js?v=1796762506"></script>
+    <script src="/themes/js/limo-global.js?v=1796762506" data-page="limtube"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="LimTube – Videos streamen, hochladen und Playlists erstellen im Limazon Universum.">
@@ -752,17 +752,17 @@
 <body>
 
     <div id="ipv6-warning">
-        <span id="ipv6-warning-text">⚠️ Dein Netzwerk blockiert IPv6. Videos können hier nicht abgespielt werden.</span>
+        <span id="ipv6-warning-text" data-i18n="limtube.ipv6Warning">⚠️ Dein Netzwerk blockiert IPv6. Videos können hier nicht abgespielt werden.</span>
         <button class="close-warning" onclick="document.getElementById('ipv6-warning').style.display='none'"
-            title="Ausblenden">✖</button>
+            data-i18n-title="limtube.hideBtn" title="Ausblenden">✖</button>
     </div>
 
     <header>
-        <a href="?" onclick="event.preventDefault(); navigate('?')" class="logo" aria-label="LimTube Startseite"><span class="lim">Lim</span><span class="tube">Tube</span></a>
+        <a href="?" onclick="event.preventDefault(); navigate('?')" class="logo" data-i18n-aria="limtube.logoAria" aria-label="LimTube Startseite"><span class="lim">Lim</span><span class="tube">Tube</span></a>
 
         <form class="search-form" onsubmit="doSearch(event)">
-            <input id="searchInput" class="search-input" placeholder="Suchen..." aria-label="Videos suchen">
-            <button type="submit" class="search-btn" aria-label="Suchen">
+            <input id="searchInput" class="search-input" data-i18n-placeholder="limtube.searchPlaceholder" placeholder="Suchen..." data-i18n-aria="limtube.searchInputAria" aria-label="Videos suchen">
+            <button type="submit" class="search-btn" data-i18n-aria="limtube.searchBtnAria" aria-label="Suchen">
                 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:#777">
                     <path
                         d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
@@ -771,14 +771,14 @@
         </form>
 
         <div class="user-controls">
-            <a href="?p=playlists" onclick="event.preventDefault(); navigate('?p=playlists')" class="icon-btn" title="Meine Bibliothek" aria-label="Meine Bibliothek">📂</a>
-            <a href="?p=upload" onclick="event.preventDefault(); navigate('?p=upload')" class="icon-btn" title="Hochladen" aria-label="Video hochladen">
+            <a href="?p=playlists" onclick="event.preventDefault(); navigate('?p=playlists')" class="icon-btn" data-i18n-title="limtube.myLibraryTitle" title="Meine Bibliothek" data-i18n-aria="limtube.myLibraryTitle" aria-label="Meine Bibliothek">📂</a>
+            <a href="?p=upload" onclick="event.preventDefault(); navigate('?p=upload')" class="icon-btn" data-i18n-title="limtube.uploadTitle" title="Hochladen" data-i18n-aria="limtube.uploadAria" aria-label="Video hochladen">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path
                         d="M14 13V17H10V13H7L12 8L17 13H14M23 12L19 8V4H15L12 1L9 4H5V8L1 12H5V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V12H23Z" />
                 </svg>
             </a>
-            <a href="?p=channel" onclick="event.preventDefault(); navigate('?p=channel')" class="header-avatar" id="myAvatar" title="Mein Kanal" aria-label="Mein Kanal">?</a>
+            <a href="?p=channel" onclick="event.preventDefault(); navigate('?p=channel')" class="header-avatar" id="myAvatar" data-i18n-title="limtube.myChannelTitle" title="Mein Kanal" data-i18n-aria="limtube.myChannelTitle" aria-label="Mein Kanal">?</a>
         </div>
     </header>
 
@@ -790,7 +790,7 @@
         <!-- Ausgewählte Snaps / Highlights Banner -->
         <div id="featuredBannerContainer"></div>
 
-        <h2 id="feedTitle" style="margin-top:0;">Startseite</h2>
+        <h2 id="feedTitle" style="margin-top:0;" data-i18n="limtube.homeTitle">Startseite</h2>
         <div class="video-grid" id="videoFeed"></div>
     </div>
 
@@ -807,14 +807,14 @@
                 <div id="ad-overlay"
                     style="display:none; position:absolute; bottom:60px; right:20px; z-index:50; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 8px; align-items: center; gap: 15px; border: 1px solid #444;">
                     <span
-                        style="color: #ffd700; font-weight: bold; font-size: 12px; letter-spacing: 1px;">WERBUNG</span>
+                        style="color: #ffd700; font-weight: bold; font-size: 12px; letter-spacing: 1px;" data-i18n="limtube.adBadge">WERBUNG</span>
                     <button id="skip-ad-btn" class="btn btn-primary" disabled
-                        style="background: #333; color: #888; border: none;">Überspringen in 10s</button>
+                        style="background: #333; color: #888; border: none;" data-i18n="limtube.skipAdWaitInit">Überspringen in 10s</button>
                 </div>
             </div>
 
             <div style="margin-top:20px;">
-                <h1 id="vidTitle" style="margin:0 0 10px 0;font-size:20px;">Lade Video...</h1>
+                <h1 id="vidTitle" style="margin:0 0 10px 0;font-size:20px;" data-i18n="limtube.loadingVideo">Lade Video...</h1>
 
                 <div
                     style="display:flex;justify-content:space-between;border-bottom:1px solid #333;padding-bottom:15px;align-items:center; flex-wrap:wrap; gap:10px;">
@@ -823,12 +823,12 @@
                             onclick="if(currentVideoObj) navigate('?u=' + currentVideoObj.uploaderName)">?</div>
                         <div>
                             <div style="color:white;font-weight:bold;font-size:16px;cursor:pointer;" id="vidUploader"
-                                onclick="if(currentVideoObj) navigate('?u=' + currentVideoObj.uploaderName)">Uploader
+                                onclick="if(currentVideoObj) navigate('?u=' + currentVideoObj.uploaderName)" data-i18n="limtube.uploaderFallback">Uploader
                             </div>
-                            <div style="color:#aaa;font-size:12px;" id="vidSubs">0 Abonnenten</div>
+                            <div style="color:#aaa;font-size:12px;" id="vidSubs" data-i18n="limtube.subsZero">0 Abonnenten</div>
                         </div>
                         <button id="subBtn" class="btn" style="margin-left:10px;"
-                            onclick="toggleSubscribe()">Abonnieren</button>
+                            onclick="toggleSubscribe()" data-i18n="limtube.subscribeBtn">Abonnieren</button>
                     </div>
 
                     <div style="display:flex;gap:10px; align-items:center;">
@@ -839,26 +839,26 @@
                                 onclick="toggleRate('dislike')">👎</button>
                         </div>
 
-                        <button class="btn btn-secondary" onclick="showPlaylistModal()">➕ Speichern</button>
+                        <button class="btn btn-secondary" onclick="showPlaylistModal()" data-i18n="limtube.savePlaylistBtn">➕ Speichern</button>
 
-                        <button class="btn btn-secondary" onclick="reportVideo()">🚩 Melden</button>
+                        <button class="btn btn-secondary" onclick="reportVideo()" data-i18n="limtube.reportBtn">🚩 Melden</button>
                         <button id="delBtn" class="btn btn-danger" style="display:none;"
-                            onclick="deleteVideo()">Löschen</button>
+                            onclick="deleteVideo()" data-i18n="common.delete">Löschen</button>
                     </div>
                 </div>
             </div>
 
             <div style="background:#222; padding:15px; border-radius:10px; margin-top:15px;">
-                <div style="color:#aaa; font-size:13px; margin-bottom:8px;" id="vidViews">0 Aufrufe</div>
+                <div style="color:#aaa; font-size:13px; margin-bottom:8px;" id="vidViews" data-i18n="limtube.viewsZero">0 Aufrufe</div>
                 <p id="vidDesc" style="margin:0; font-size:14px; white-space:pre-wrap; color:#ddd;"></p>
             </div>
 
             <div class="comment-section">
-                <h3 id="commentCountTitle">Kommentare (0)</h3>
+                <h3 id="commentCountTitle" data-i18n="limtube.commentsZero">Kommentare (0)</h3>
                 <div class="comment-input-row">
                     <div class="avatar" id="myCommentAvatar">?</div>
-                    <input id="cTxt" class="comment-input" placeholder="Schreibe einen Kommentar..." aria-label="Kommentar schreiben">
-                    <button class="btn btn-primary" onclick="postComment()">Senden</button>
+                    <input id="cTxt" class="comment-input" data-i18n-placeholder="limtube.commentPlaceholder" placeholder="Schreibe einen Kommentar..." data-i18n-aria="limtube.commentAria" aria-label="Kommentar schreiben">
+                    <button class="btn btn-primary" onclick="postComment()" data-i18n="limtube.sendBtn">Senden</button>
                 </div>
                 <div id="cList"></div>
             </div>
@@ -867,14 +867,14 @@
         <div>
             <div class="tab-bar" style="margin-bottom: 15px; border-bottom: 1px solid #333;">
                 <button class="tab-btn active" id="btn-sidebar-suggestions"
-                    onclick="switchSidebarTab('suggestions')">Vorschläge</button>
+                    onclick="switchSidebarTab('suggestions')" data-i18n="limtube.suggestionsTab">Vorschläge</button>
                 <button class="tab-btn" id="btn-sidebar-lyrics" onclick="switchSidebarTab('lyrics')"
-                    style="display:none;">Lyrics</button>
+                    style="display:none;" data-i18n="limtube.lyricsTab">Lyrics</button>
             </div>
 
             <div id="sidebar-suggestions" class="tab-content active">
                 <div id="suggestedList">
-                    <p style="color:#777;">Lade Vorschläge...</p>
+                    <p style="color:#777;" data-i18n="limtube.loadingSuggestions">Lade Vorschläge...</p>
                 </div>
             </div>
 
@@ -882,22 +882,22 @@
                 <div class="lyrics-container"
                     style="background:#181818; padding:20px; border-radius:12px; border:1px solid #333; min-height: 250px; display: flex; flex-direction: column;">
                     <div id="lyricsText"
-                        style="line-height: 1.8; font-size: 16px; font-weight: 500; color: #f1f1f1; text-align: center;">
+                        style="line-height: 1.8; font-size: 16px; font-weight: 500; color: #f1f1f1; text-align: center;" data-i18n="limtube.loadingLyrics">
                         Lade Lyrics...
                     </div>
                 </div>
 
                 <div id="lyricsEditBox"
                     style="display:none; margin-top:20px; background:#1e1e1e; padding:20px; border-radius:12px; border:1px dashed #555;">
-                    <h4 style="margin-top:0; color:var(--accent);">🎵 Songtext bearbeiten</h4>
-                    <p style="color:#888; font-size:12px; margin-bottom:10px;">
+                    <h4 style="margin-top:0; color:var(--accent);" data-i18n="limtube.editLyricsHeading">🎵 Songtext bearbeiten</h4>
+                    <p style="color:#888; font-size:12px; margin-bottom:10px;" data-i18n-html="limtube.lrcTipHtml">
                         Tipp: Nutze das LRC-Format für synchronisierte Texte! Beispiel: <br>
                         <code>[00:15.50] Das ist die erste Zeile</code><br>
                         Lass das Feld leer, um die Lyrics zu löschen.
                     </p>
-                    <textarea id="lyricsInput" class="form-input" rows="8" placeholder="Füge hier den Songtext ein..."
+                    <textarea id="lyricsInput" class="form-input" rows="8" data-i18n-placeholder="limtube.lyricsPlaceholder" placeholder="Füge hier den Songtext ein..."
                         style="font-family: monospace; resize: vertical;"></textarea>
-                    <button class="btn btn-primary" style="width:100%;" onclick="saveLyrics(this)">Lyrics
+                    <button class="btn btn-primary" style="width:100%;" onclick="saveLyrics(this)" data-i18n="limtube.saveLyricsBtn">Lyrics
                         Speichern</button>
                 </div>
             </div>
@@ -908,45 +908,45 @@
     <div id="view-upload" class="view-section container">
         <div class="upload-box">
             <div class="tab-bar">
-                <button class="tab-btn active" onclick="switchUploadTab('file')">Lokaler Upload</button>
-                <button class="tab-btn" onclick="switchUploadTab('yt')">YouTube Import</button>
+                <button class="tab-btn active" onclick="switchUploadTab('file')" data-i18n="limtube.localUploadTab">Lokaler Upload</button>
+                <button class="tab-btn" onclick="switchUploadTab('yt')" data-i18n="limtube.ytImportTab">YouTube Import</button>
             </div>
 
             <div id="tab-file" class="tab-content active">
-                <p style="color:#aaa; font-size:14px; margin-bottom:20px;">Egal ob dein liebster K-Pop Banger, ein Podcast oder ein Gameplay-Video. Lade deine Musik und Videos hier hoch.</p>
-                <input type="text" id="upTitle" class="form-input" placeholder="Video- oder Songtitel (min 5 Z.)" aria-label="Video- oder Songtitel">
-                <textarea id="upDesc" class="form-input" rows="4" placeholder="Beschreibung" aria-label="Beschreibung"></textarea>
+                <p style="color:#aaa; font-size:14px; margin-bottom:20px;" data-i18n="limtube.uploadIntro">Egal ob dein liebster K-Pop Banger, ein Podcast oder ein Gameplay-Video. Lade deine Musik und Videos hier hoch.</p>
+                <input type="text" id="upTitle" class="form-input" data-i18n-placeholder="limtube.uploadTitlePlaceholder" placeholder="Video- oder Songtitel (min 5 Z.)" data-i18n-aria="limtube.uploadTitleAria" aria-label="Video- oder Songtitel">
+                <textarea id="upDesc" class="form-input" rows="4" data-i18n-placeholder="limtube.descriptionPlaceholder" placeholder="Beschreibung" data-i18n-aria="limtube.descriptionPlaceholder" aria-label="Beschreibung"></textarea>
 
                 <div style="text-align: left; margin-bottom: 15px;">
-                    <label for="upVisibility" style="color:#aaa; font-size:13px; margin-bottom:5px; display:block;">Sichtbarkeit</label>
+                    <label for="upVisibility" style="color:#aaa; font-size:13px; margin-bottom:5px; display:block;" data-i18n="limtube.visibilityLabel">Sichtbarkeit</label>
                     <select id="upVisibility" class="form-input yt-select" style="cursor:pointer; margin-bottom:0;">
-                        <option value="public">🌍 Öffentlich (Für jeden sichtbar)</option>
-                        <option value="unlisted">🔗 Nicht gelistet (Nur mit Link oder in Playlists)</option>
-                        <option value="private">🔒 Privat (Nur für dich)</option>
+                        <option value="public" data-i18n="limtube.visPublicFull">🌍 Öffentlich (Für jeden sichtbar)</option>
+                        <option value="unlisted" data-i18n="limtube.visUnlistedFull">🔗 Nicht gelistet (Nur mit Link oder in Playlists)</option>
+                        <option value="private" data-i18n="limtube.visPrivateFull">🔒 Privat (Nur für dich)</option>
                     </select>
                 </div>
 
-                <input type="file" id="upFile" accept=".mp4,.mp3,.wav,.ogg" aria-label="Mediendatei auswählen"
+                <input type="file" id="upFile" accept=".mp4,.mp3,.wav,.ogg" data-i18n-aria="limtube.selectMediaAria" aria-label="Mediendatei auswählen"
                     style="margin-bottom:20px; color:#aaa; width:100%;">
                 <button class="btn btn-primary" id="doUploadBtn" style="width:100%;"
-                    onclick="startUpload()">Hochladen</button>
+                    onclick="startUpload()" data-i18n="limtube.uploadBtn">Hochladen</button>
                 <div id="upStatus" style="margin-top:15px; font-size:14px; color:#aaa;"></div>
             </div>
 
             <div id="tab-yt" class="tab-content">
-                <p style="color:#aaa; font-size:14px; margin-bottom:20px;">Füge die YouTube Video-ID ein, um Medien
+                <p style="color:#aaa; font-size:14px; margin-bottom:20px;" data-i18n="limtube.ytIntro">Füge die YouTube Video-ID ein, um Medien
                     ins CDN zu ziehen. Wird standardmäßig als Öffentlich gespeichert.</p>
-                <input type="text" id="ytIdInput" class="form-input" placeholder="YouTube Video ID (z.B. dQw4w9WgXcQ)" aria-label="YouTube Video ID">
+                <input type="text" id="ytIdInput" class="form-input" data-i18n-placeholder="limtube.ytIdPlaceholder" placeholder="YouTube Video ID (z.B. dQw4w9WgXcQ)" data-i18n-aria="limtube.ytIdAria" aria-label="YouTube Video ID">
 
                 <div style="display:flex; justify-content:center; gap:15px; margin-bottom:15px;">
                     <label style="color:white; cursor:pointer;"><input type="radio" name="ytFormat" value="video"
-                            checked> Als Video (MP4)</label>
-                    <label style="color:white; cursor:pointer;"><input type="radio" name="ytFormat" value="audio"> Nur
-                        Musik (MP3)</label>
+                            checked> <span data-i18n="limtube.ytFormatVideo">Als Video (MP4)</span></label>
+                    <label style="color:white; cursor:pointer;"><input type="radio" name="ytFormat" value="audio"> <span data-i18n="limtube.ytFormatAudio">Nur
+                        Musik (MP3)</span></label>
                 </div>
 
                 <button class="btn btn-danger" id="doYtBtn" style="width:100%; color:white;"
-                    onclick="startYoutubeImport()">Von YouTube Importieren</button>
+                    onclick="startYoutubeImport()" data-i18n="limtube.ytImportBtn">Von YouTube Importieren</button>
 
                 <div id="ytProgressBarBg" class="progress-bar-bg">
                     <div id="ytProgressBar" class="progress-bar-fill"></div>
@@ -962,41 +962,41 @@
             style="background: #181818; padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid #333;">
             <h2 style="margin-top:0; display:flex; justify-content:space-between;">
                 Creator Studio
-                <span style="font-size:14px; color:#aaa; font-weight:normal; align-self:center;">Verdiene $5 pro
+                <span style="font-size:14px; color:#aaa; font-weight:normal; align-self:center;" data-i18n="limtube.earnPerView">Verdiene $5 pro
                     Aufruf</span>
             </h2>
             <div style="display:flex; gap: 20px; flex-wrap: wrap;">
                 <div
                     style="background:#0f0f0f; padding:20px; border-radius:10px; flex:1; min-width:200px; border: 1px solid #222;">
-                    <div style="color:#aaa; font-size:14px;">Gesamte Aufrufe (Lifetime)</div>
+                    <div style="color:#aaa; font-size:14px;" data-i18n="limtube.totalViewsLifetime">Gesamte Aufrufe (Lifetime)</div>
                     <div style="font-size:28px; font-weight:bold; color:white; margin-top:5px;" id="dashTotalViews">0
                     </div>
                 </div>
                 <div
                     style="background:#0f0f0f; padding:20px; border-radius:10px; flex:1; min-width:200px; border: 1px solid #222;">
-                    <div style="color:#aaa; font-size:14px;">Unbezahlte Aufrufe</div>
+                    <div style="color:#aaa; font-size:14px;" data-i18n="limtube.unpaidViews">Unbezahlte Aufrufe</div>
                     <div style="font-size:28px; font-weight:bold; color:var(--accent); margin-top:5px;"
                         id="dashUnpaidViews">0</div>
-                    <button class="btn btn-primary" style="margin-top:15px; width:100%;" onclick="requestPayout()">Jetzt
+                    <button class="btn btn-primary" style="margin-top:15px; width:100%;" onclick="requestPayout()" data-i18n="limtube.payoutBtn">Jetzt
                         Auszahlen</button>
                 </div>
             </div>
         </div>
 
-        <h3>Meine hochgeladenen Videos & Tracks</h3>
+        <h3 data-i18n="limtube.myUploadsHeading">Meine hochgeladenen Videos & Tracks</h3>
         <div id="dashVideoList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:40px;">
-            <p style="color:#777;">Lade Videos...</p>
+            <p style="color:#777;" data-i18n="limtube.loadingVideos">Lade Videos...</p>
         </div>
 
         <!-- ADMIN BEREICH -->
         <div id="adminSection" style="display:none; border-top: 1px solid #333; padding-top:30px;">
-            <h2 style="color:var(--danger); margin-top:0;">🛡️ Admin Zentrale</h2>
+            <h2 style="color:var(--danger); margin-top:0;" data-i18n="limtube.adminCenter">🛡️ Admin Zentrale</h2>
 
             <div class="tab-bar">
-                <button class="tab-btn active" id="btn-admin-videos" onclick="switchAdminTab('videos')">Alle Videos
+                <button class="tab-btn active" id="btn-admin-videos" onclick="switchAdminTab('videos')" data-i18n="limtube.adminAllVideosTab">Alle Videos
                     (Server)</button>
-                <button class="tab-btn" id="btn-admin-reports" onclick="switchAdminTab('reports')">Meldungen</button>
-                <button class="tab-btn" id="btn-admin-ads" onclick="switchAdminTab('ads')">Werbung verwalten</button>
+                <button class="tab-btn" id="btn-admin-reports" onclick="switchAdminTab('reports')" data-i18n="limtube.adminReportsTab">Meldungen</button>
+                <button class="tab-btn" id="btn-admin-ads" onclick="switchAdminTab('ads')" data-i18n="limtube.adminAdsTab">Werbung verwalten</button>
             </div>
 
             <div id="admin-videos" class="tab-content active" style="display:flex; flex-direction:column; gap:10px;">
@@ -1006,10 +1006,10 @@
             <div id="admin-ads" class="tab-content" style="display:none; flex-direction:column; gap:10px;">
                 <div
                     style="background:#222; padding:15px; border-radius:10px; border:1px dashed #555; margin-bottom:10px;">
-                    <h4 style="margin-top:0; color:var(--accent);">Neue Werbung hochladen</h4>
-                    <input type="text" id="adTitleInput" class="form-input" placeholder="Titel der Werbung (intern)" aria-label="Titel der Werbung">
-                    <input type="file" id="adFileInput" accept=".mp4" class="form-input" aria-label="Werbevideo-Datei auswählen" style="padding: 5px;">
-                    <button class="btn btn-primary" id="adUploadBtn" onclick="uploadAdVideo()">Werbung
+                    <h4 style="margin-top:0; color:var(--accent);" data-i18n="limtube.newAdHeading">Neue Werbung hochladen</h4>
+                    <input type="text" id="adTitleInput" class="form-input" data-i18n-placeholder="limtube.adTitlePlaceholder" placeholder="Titel der Werbung (intern)" data-i18n-aria="limtube.adTitleAria" aria-label="Titel der Werbung">
+                    <input type="file" id="adFileInput" accept=".mp4" class="form-input" data-i18n-aria="limtube.adFileAria" aria-label="Werbevideo-Datei auswählen" style="padding: 5px;">
+                    <button class="btn btn-primary" id="adUploadBtn" onclick="uploadAdVideo()" data-i18n="limtube.uploadAdBtn">Werbung
                         Hochladen</button>
                     <div id="adUpStatus" style="margin-top:10px; font-size:12px;"></div>
                 </div>
@@ -1024,11 +1024,11 @@
             <div style="display:flex; align-items:center; gap:20px;">
                 <div class="avatar" id="profileAvatar" style="width:70px;height:70px;font-size:28px;">?</div>
                 <div>
-                    <h2 id="profileUsername" style="margin:0 0 5px 0;">Kanal</h2>
-                    <div style="color:#aaa;font-size:14px;" id="profileSubs">0 Abonnenten</div>
+                    <h2 id="profileUsername" style="margin:0 0 5px 0;" data-i18n="limtube.channelFallback">Kanal</h2>
+                    <div style="color:#aaa;font-size:14px;" id="profileSubs" data-i18n="limtube.subsZero">0 Abonnenten</div>
                 </div>
             </div>
-            <button id="profileSubBtn" class="btn btn-primary" onclick="toggleChannelProfileSub()">Abonnieren</button>
+            <button id="profileSubBtn" class="btn btn-primary" onclick="toggleChannelProfileSub()" data-i18n="limtube.subscribeBtn">Abonnieren</button>
         </div>
 
         <div class="tab-bar">
@@ -1049,16 +1049,16 @@
     <!-- 6. PLAYLISTS VIEW -->
     <div id="view-playlists" class="view-section container">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-            <h2 style="margin:0;">Bibliothek & Playlists</h2>
+            <h2 style="margin:0;" data-i18n="limtube.libraryPlaylistsHeading">Bibliothek & Playlists</h2>
         </div>
 
         <div
             style="background:#181818; padding:20px; border-radius:12px; border:1px solid #333; margin-bottom:30px; display:inline-block;">
-            <h4 style="margin:0 0 10px 0; color:#aaa;">Neue Playlist erstellen</h4>
+            <h4 style="margin:0 0 10px 0; color:#aaa;" data-i18n="limtube.createPlaylistHeading">Neue Playlist erstellen</h4>
             <div style="display:flex; gap:10px;">
-                <input type="text" id="newPlaylistTitle" class="form-input" placeholder="Name der Playlist..." aria-label="Name der Playlist"
+                <input type="text" id="newPlaylistTitle" class="form-input" data-i18n-placeholder="limtube.playlistNamePlaceholder" placeholder="Name der Playlist..." data-i18n-aria="limtube.playlistNameAria" aria-label="Name der Playlist"
                     style="max-width:300px; margin:0;">
-                <button class="btn btn-primary" onclick="createPlaylist()">Erstellen</button>
+                <button class="btn btn-primary" onclick="createPlaylist()" data-i18n="limtube.createBtn">Erstellen</button>
             </div>
         </div>
 
@@ -1070,18 +1070,18 @@
         style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center;">
         <div class="yt-modal-content">
             <div class="yt-modal-header">
-                <h3>Speichern in...</h3>
-                <button class="yt-close-btn" aria-label="Schließen"
+                <h3 data-i18n="limtube.saveToTitle">Speichern in...</h3>
+                <button class="yt-close-btn" data-i18n-aria="limtube.closeAria" aria-label="Schließen"
                     onclick="document.getElementById('playlistModal').style.display='none'">✖</button>
             </div>
             <div id="modalPlaylistList" style="padding:12px 0; max-height:250px; overflow-y:auto;">
             </div>
             <div id="modalCreatePl"
                 style="padding: 15px 24px; border-top: 1px solid #3d3d3d; display:flex; gap:10px; background:#1a1a1a; border-radius: 0 0 12px 12px;">
-                <input type="text" id="modalNewPlName" placeholder="Neue Playlist..." aria-label="Name der neuen Playlist"
+                <input type="text" id="modalNewPlName" data-i18n-placeholder="limtube.newPlaylistPlaceholder" placeholder="Neue Playlist..." data-i18n-aria="limtube.newPlaylistAria" aria-label="Name der neuen Playlist"
                     style="flex:1; background:transparent; border:none; border-bottom:1px solid #555; color:white; outline:none; font-size:14px;">
                 <button class="btn" style="background:var(--accent); color:white; font-size:13px;"
-                    onclick="createPlaylistFromModal()">+ Erstellen</button>
+                    onclick="createPlaylistFromModal()" data-i18n="limtube.createPlusBtn">+ Erstellen</button>
             </div>
         </div>
     </div>
@@ -1090,6 +1090,9 @@
     <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
 
     <script>
+        const i18nT = (key, vars, fallback) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : (fallback || key));
+        const getLocale = () => (window.LIMO_I18N?.getLanguage() === 'en' ? 'en-US' : 'de-DE');
+
         const API_DOMAIN = window.LIMO_API;
         const fetchOptions = { credentials: 'include' };
 
@@ -1186,7 +1189,7 @@
             parsedLyrics = [];
 
             if (!rawText || rawText.trim().length === 0) {
-                container.innerHTML = "Noch keine Lyrics verfügbar.";
+                container.innerHTML = i18nT('limtube.noLyricsAvail', {}, "Noch keine Lyrics verfügbar.");
                 return;
             }
 
@@ -1217,7 +1220,7 @@
             const lyrics = document.getElementById('lyricsInput').value;
 
             const originalText = btnEl.innerText;
-            btnEl.innerText = "Speichere...";
+            btnEl.innerText = i18nT('common.saving', {}, "Speichere...");
             btnEl.disabled = true;
 
             try {
@@ -1229,14 +1232,14 @@
                 if (res.ok) {
                     renderLyricsText(lyrics);
                     currentVideoObj.lyrics = lyrics;
-                    btnEl.innerText = "Erfolgreich!";
+                    btnEl.innerText = i18nT('limtube.successExcl', {}, "Erfolgreich!");
                     setTimeout(() => { btnEl.innerText = originalText; btnEl.disabled = false; }, 2000);
                 } else {
-                    alert("Fehler beim Speichern der Lyrics.");
+                    alert(i18nT('limtube.errSaveLyrics', {}, "Fehler beim Speichern der Lyrics."));
                     btnEl.innerText = originalText; btnEl.disabled = false;
                 }
             } catch (e) {
-                alert("Netzwerkfehler.");
+                alert(i18nT('limtube.networkErrorDot', {}, "Netzwerkfehler."));
                 btnEl.innerText = originalText; btnEl.disabled = false;
             }
         }
@@ -1247,6 +1250,7 @@
                 if (res.ok) {
                     const authRes = await fetch(`${API_DOMAIN}/api/auth/me`, fetchOptions);
                     currentUser = await authRes.json();
+                    window.LIMO_I18N?.syncFromUser(currentUser);
 
                     if (currentUser && currentUser.username) {
                         document.getElementById('myAvatar').innerText = currentUser.username[0].toUpperCase();
@@ -1258,6 +1262,17 @@
             }
 
             handleRoute();
+            window.addEventListener('limazon:languagechange', () => {
+                const params = new URLSearchParams(window.location.search);
+                if (!params.get('v')) {
+                    handleRoute();
+                } else if (currentVideoObj) {
+                    document.getElementById('vidViews').innerText = i18nT('limtube.viewsCount', { count: currentVideoObj.views }, `${currentVideoObj.views} Aufrufe`);
+                    document.getElementById('vidSubs').innerText = i18nT('limtube.subsCount', { count: currentVideoObj.subscribersCount || 0 }, `${currentVideoObj.subscribersCount || 0} Abonnenten`);
+                    document.getElementById('subBtn').innerText = currentVideoObj.isSubscribed ? i18nT('limtube.subscribedBtn', {}, "Abonniert") : i18nT('limtube.subscribeBtn', {}, "Abonnieren");
+                    renderComments(currentVideoObj.comments || []);
+                }
+            });
         }
 
         function handleRoute() {
@@ -1291,7 +1306,7 @@
                 }
             } else if (playlistQuery) {
                 document.getElementById('view-feed').classList.add('active');
-                document.getElementById('feedTitle').innerText = `Lade Playlist...`;
+                document.getElementById('feedTitle').innerText = i18nT('limtube.loadingPlaylist', {}, `Lade Playlist...`);
                 document.getElementById('featuredBannerContainer').innerHTML = ''; // Banner verstecken in Playlists
                 loadPlaylistFeed(playlistQuery);
             } else if (page === 'upload') {
@@ -1307,13 +1322,13 @@
                 loadChannelProfile(uploaderQuery);
             } else if (searchQuery) {
                 document.getElementById('view-feed').classList.add('active');
-                document.getElementById('feedTitle').innerText = `Suche: "${searchQuery}"`;
+                document.getElementById('feedTitle').innerText = i18nT('limtube.searchTitle', { query: searchQuery }, `Suche: "${searchQuery}"`);
                 document.getElementById('searchInput').value = searchQuery;
                 document.getElementById('featuredBannerContainer').innerHTML = ''; // Banner verstecken bei Suche
                 loadFeed(searchQuery, null);
             } else {
                 document.getElementById('view-feed').classList.add('active');
-                document.getElementById('feedTitle').innerText = "Startseite";
+                document.getElementById('feedTitle').innerText = i18nT('limtube.homeTitle', {}, "Startseite");
                 document.getElementById('searchInput').value = "";
                 renderFeaturedBanner(); // Banner anzeigen!
                 loadFeed();
@@ -1340,11 +1355,11 @@
             container.innerHTML = `
                 <div class="featured-banner">
                     <div class="featured-info">
-                        <h2>Ausgewählte Highlights</h2>
-                        <button class="featured-btn" onclick="navigate('?u=limazon_universe')">Offizieller Kanal</button>
+                        <h2>${i18nT('limtube.featuredHighlights', {}, 'Ausgewählte Highlights')}</h2>
+                        <button class="featured-btn" onclick="navigate('?u=limazon_universe')">${i18nT('limtube.officialChannel', {}, 'Offizieller Kanal')}</button>
                     </div>
                     <div class="featured-scroll" id="featured-scroll-items">
-                        <span style="color:white; font-size: 14px;">Lade Highlights...</span>
+                        <span style="color:white; font-size: 14px;">${i18nT('limtube.loadingHighlights', {}, 'Lade Highlights...')}</span>
                     </div>
                 </div>
             `;
@@ -1393,7 +1408,7 @@
                             `;
                         });
                     } else {
-                        scrollItems.innerHTML = '<span style="color:rgba(255,255,255,0.7); font-size:14px;">Keine offiziellen Videos gefunden.</span>';
+                        scrollItems.innerHTML = `<span style="color:rgba(255,255,255,0.7); font-size:14px;">${i18nT('limtube.noOfficialVideos', {}, 'Keine offiziellen Videos gefunden.')}</span>`;
                     }
                 }
             } catch (e) {
@@ -1404,7 +1419,7 @@
 
         async function loadFeed(query = null, uploader = null) {
             const feed = document.getElementById('videoFeed');
-            feed.innerHTML = "<p>Lade...</p>";
+            feed.innerHTML = `<p>${i18nT('common.loading', {}, 'Lade...')}</p>`;
 
             let url = `${API_DOMAIN}/api/limtube/feed`;
             if (query) url += `?q=${query}`;
@@ -1415,7 +1430,7 @@
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
 
-                if (data.videos.length === 0) return feed.innerHTML = "<p>Keine Videos gefunden.</p>";
+                if (data.videos.length === 0) return feed.innerHTML = `<p>${i18nT('limtube.noVideosFound', {}, 'Keine Videos gefunden.')}</p>`;
 
                 feed.innerHTML = "";
                 data.videos.forEach(v => {
@@ -1428,7 +1443,7 @@
                                 <div class="meta">
                                     <span class="title">${v.title}</span>
                                     <span class="uploader">${v.uploaderName} ${ytBadge}</span>
-                                    <span class="uploader">${v.views} Aufrufe</span>
+                                    <span class="uploader">${i18nT('limtube.viewsCount', { count: v.views }, `${v.views} Aufrufe`)}</span>
                                 </div>
                             </div>
                         </a>
@@ -1439,16 +1454,16 @@
 
         async function loadPlaylistFeed(id) {
             const feed = document.getElementById('videoFeed');
-            feed.innerHTML = "<p>Lade Playlist...</p>";
+            feed.innerHTML = `<p>${i18nT('limtube.loadingPlaylist', {}, 'Lade Playlist...')}</p>`;
 
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/playlists/${id}`, fetchOptions);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
 
-                document.getElementById('feedTitle').innerText = `Playlist: ${data.playlist.title} (von ${data.playlist.username})`;
+                document.getElementById('feedTitle').innerText = i18nT('limtube.playlistByHeading', { title: data.playlist.title, user: data.playlist.username }, `Playlist: ${data.playlist.title} (von ${data.playlist.username})`);
 
-                if (data.videos.length === 0) return feed.innerHTML = "<p style='color:#aaa;'>Diese Playlist ist noch leer.</p>";
+                if (data.videos.length === 0) return feed.innerHTML = `<p style='color:#aaa;'>${i18nT('limtube.playlistEmpty', {}, 'Diese Playlist ist noch leer.')}</p>`;
 
                 feed.innerHTML = "";
                 data.videos.forEach(v => {
@@ -1462,7 +1477,7 @@
                                 <div class="meta">
                                     <span class="title">${v.title}</span>
                                     <span class="uploader">${v.uploaderName} ${ytBadge}</span>
-                                    <span class="uploader">${v.views} Aufrufe</span>
+                                    <span class="uploader">${i18nT('limtube.viewsCount', { count: v.views }, `${v.views} Aufrufe`)}</span>
                                 </div>
                             </div>
                         </a>
@@ -1474,7 +1489,7 @@
         // --- NEU: Lade Videos einer Playlist für die rechte Seitenleiste ---
         async function loadPlaylistSuggestions(playlistId, currentVidId) {
             const list = document.getElementById('suggestedList');
-            list.innerHTML = "<p style='color:#777;'>Lade Playlist...</p>";
+            list.innerHTML = `<p style='color:#777;'>${i18nT('limtube.loadingPlaylist', {}, 'Lade Playlist...')}</p>`;
             
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/playlists/${playlistId}`, fetchOptions);
@@ -1483,7 +1498,7 @@
 
                 list.innerHTML = `
                     <div style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #333;">
-                        <span style="font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Läuft gerade aus Playlist:</span>
+                        <span style="font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">${i18nT('limtube.nowPlayingFromPlaylist', {}, 'Läuft gerade aus Playlist:')}</span>
                         <h4 style="margin: 5px 0 0 0; color: var(--accent); font-size: 18px;">${data.playlist.title}</h4>
                     </div>
                 `;
@@ -1505,7 +1520,7 @@
                         </div>`;
                 });
             } catch (e) {
-                list.innerHTML = "<p style='color:var(--danger);'>Fehler beim Laden der Playlist.</p>";
+                list.innerHTML = `<p style='color:var(--danger);'>${i18nT('limtube.errLoadPlaylist', {}, 'Fehler beim Laden der Playlist.')}</p>`;
             }
         }
 
@@ -1525,7 +1540,7 @@
                             <div style="flex:1; overflow:hidden;">
                                 <div style="font-weight:bold; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${v.title}</div>
                                 <div style="color:#aaa; font-size:12px;">${v.uploaderName}</div>
-                                <div style="color:#aaa; font-size:12px;">${v.views} Views</div>
+                                <div style="color:#aaa; font-size:12px;">${i18nT('limtube.viewsCount', { count: v.views }, `${v.views} Views`)}</div>
                             </div>
                         </div>`;
                 });
@@ -1536,7 +1551,7 @@
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/video/${id}`, fetchOptions);
                 const data = await res.json();
-                if (!res.ok) { alert(data.error || "Video nicht gefunden."); return navigate('?'); }
+                if (!res.ok) { alert(data.error || i18nT('limtube.videoNotFound', {}, "Video nicht gefunden.")); return navigate('?'); }
 
                 const v = data.video;
                 currentVideoObj = v;
@@ -1544,12 +1559,12 @@
                 document.getElementById('vidTitle').innerText = v.title;
                 document.getElementById('vidUploader').innerText = v.uploaderName;
                 document.getElementById('vidAvatar').innerText = v.uploaderName[0].toUpperCase();
-                document.getElementById('vidViews').innerText = `${v.views} Aufrufe`;
+                document.getElementById('vidViews').innerText = i18nT('limtube.viewsCount', { count: v.views }, `${v.views} Aufrufe`);
                 document.getElementById('vidDesc').innerText = v.description || "";
 
-                document.getElementById('vidSubs').innerText = `${v.subscribersCount || 0} Abonnenten`;
+                document.getElementById('vidSubs').innerText = i18nT('limtube.subsCount', { count: v.subscribersCount || 0 }, `${v.subscribersCount || 0} Abonnenten`);
                 const subBtn = document.getElementById('subBtn');
-                subBtn.innerText = v.isSubscribed ? "Abonniert" : "Abonnieren";
+                subBtn.innerText = v.isSubscribed ? i18nT('limtube.subscribedBtn', {}, "Abonniert") : i18nT('limtube.subscribeBtn', {}, "Abonnieren");
                 subBtn.className = v.isSubscribed ? "btn" : "btn btn-primary";
                 subBtn.style.display = (currentUser && currentUser.username === v.uploaderName) ? 'none' : 'block';
 
@@ -1585,7 +1600,7 @@
 
                 playVideoWithAd();
 
-            } catch (e) { alert("Ladefehler."); navigate('?'); }
+            } catch (e) { alert(i18nT('limtube.loadErrorDot', {}, "Ladefehler.")); navigate('?'); }
         }
 
         async function playVideoWithAd() {
@@ -1616,7 +1631,7 @@
                         skipBtn.style.color = '#888';
 
                         let timeLeft = 10;
-                        skipBtn.innerText = `Überspringen in ${timeLeft}s`;
+                        skipBtn.innerText = i18nT('limtube.skipAdCountdown', { sec: timeLeft }, `Überspringen in ${timeLeft}s`);
 
                         player.on('waiting', () => { isAdBuffering = true; });
                         player.on('playing', () => { isAdBuffering = false; });
@@ -1630,10 +1645,10 @@
                                 skipBtn.disabled = false;
                                 skipBtn.style.background = 'white';
                                 skipBtn.style.color = 'black';
-                                skipBtn.innerText = "Überspringen ▶|";
+                                skipBtn.innerText = i18nT('limtube.skipAdReady', {}, "Überspringen ▶|");
                                 skipBtn.onclick = skipAd;
                             } else {
-                                skipBtn.innerText = `Überspringen in ${timeLeft}s`;
+                                skipBtn.innerText = i18nT('limtube.skipAdCountdown', { sec: timeLeft }, `Überspringen in ${timeLeft}s`);
                             }
                         }, 1000);
 
@@ -1722,11 +1737,11 @@
 
         function renderComments(commentsArr) {
             const cl = document.getElementById('cList');
-            document.getElementById('commentCountTitle').innerText = `Kommentare (${commentsArr.length})`;
+            document.getElementById('commentCountTitle').innerText = i18nT('limtube.commentsTitle', { count: commentsArr.length }, `Kommentare (${commentsArr.length})`);
             cl.innerHTML = "";
 
             if (commentsArr.length === 0) {
-                cl.innerHTML = "<div style='color:#aaa; font-size:14px;'>Noch keine Kommentare.</div>";
+                cl.innerHTML = `<div style='color:#aaa; font-size:14px;'>${i18nT('limtube.noCommentsYet', {}, 'Noch keine Kommentare.')}</div>`;
                 return;
             }
 
@@ -1753,13 +1768,13 @@
             if (res.ok) {
                 const data = await res.json();
                 const subBtn = document.getElementById('subBtn');
-                subBtn.innerText = data.isSubscribed ? "Abonniert" : "Abonnieren";
+                subBtn.innerText = data.isSubscribed ? i18nT('limtube.subscribedBtn', {}, "Abonniert") : i18nT('limtube.subscribeBtn', {}, "Abonnieren");
                 subBtn.className = data.isSubscribed ? "btn" : "btn btn-primary";
 
                 let subText = document.getElementById('vidSubs').innerText;
                 let num = parseInt(subText.split(" ")[0]);
                 num = data.isSubscribed ? num + 1 : Math.max(0, num - 1);
-                document.getElementById('vidSubs').innerText = `${num} Abonnenten`;
+                document.getElementById('vidSubs').innerText = i18nT('limtube.subsCount', { count: num }, `${num} Abonnenten`);
             }
         }
 
@@ -1797,29 +1812,29 @@
         }
 
         async function deleteComment(cId) {
-            if (!confirm("Kommentar löschen?")) return;
+            if (!confirm(i18nT('limtube.confirmDeleteComment', {}, "Kommentar löschen?"))) return;
             const res = await fetch(`${API_DOMAIN}/api/limtube/comment/${currentVideoObj.id}/${cId}`, { ...fetchOptions, method: 'DELETE' });
             if (res.ok) {
                 document.getElementById(`c-${cId}`).remove();
                 currentVideoObj.comments = currentVideoObj.comments.filter(c => c.id !== cId);
-                document.getElementById('commentCountTitle').innerText = `Kommentare (${currentVideoObj.comments.length})`;
+                document.getElementById('commentCountTitle').innerText = i18nT('limtube.commentsTitle', { count: currentVideoObj.comments.length }, `Kommentare (${currentVideoObj.comments.length})`);
             }
         }
 
         async function reportVideo() {
             if (!currentVideoObj) return;
-            const reason = prompt("Warum meldest du das Video?");
+            const reason = prompt(i18nT('limtube.promptReportReason', {}, "Warum meldest du das Video?"));
             if (!reason) return;
             const res = await fetch(`${API_DOMAIN}/api/limtube/video/${currentVideoObj.id}/report`, {
                 ...fetchOptions, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason })
             });
-            alert((await res.json()).message || "Fehler.");
+            alert((await res.json()).message || i18nT('limtube.errDot', {}, "Fehler."));
         }
 
         async function deleteVideo() {
-            if (!currentVideoObj || !confirm("Video unwiderruflich löschen?")) return;
+            if (!currentVideoObj || !confirm(i18nT('limtube.confirmDeleteVideo', {}, "Video unwiderruflich löschen?"))) return;
             const res = await fetch(`${API_DOMAIN}/api/limtube/video/${currentVideoObj.id}`, { ...fetchOptions, method: 'DELETE' });
-            if (res.ok) { alert("Gelöscht."); navigate('?'); }
+            if (res.ok) { alert(i18nT('limtube.deletedToast', {}, "Gelöscht.")); navigate('?'); }
             else { alert((await res.json()).error); }
         }
 
@@ -1839,8 +1854,8 @@
             const status = document.getElementById('upStatus');
             const btn = document.getElementById('doUploadBtn');
 
-            if (!title || title.length < 5) return status.innerHTML = "<span style='color:var(--danger)'>Titel zu kurz!</span>";
-            if (!file) return status.innerHTML = "<span style='color:var(--danger)'>Keine Datei ausgewählt!</span>";
+            if (!title || title.length < 5) return status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errTitleShort', {}, 'Titel zu kurz!')}</span>`;
+            if (!file) return status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errNoFile', {}, 'Keine Datei ausgewählt!')}</span>`;
 
             btn.disabled = true;
             
@@ -1851,7 +1866,7 @@
 
             try {
                 for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
-                    status.innerHTML = `Lade hoch... Teil ${chunkIndex + 1} von ${totalChunks} (Bitte warten)`;
+                    status.innerHTML = i18nT('limtube.uploadingPart', { curr: chunkIndex + 1, total: totalChunks }, `Lade hoch... Teil ${chunkIndex + 1} von ${totalChunks} (Bitte warten)`);
                     
                     const start = chunkIndex * CHUNK_SIZE;
                     const end = Math.min(start + CHUNK_SIZE, file.size);
@@ -1878,12 +1893,12 @@
                     const data = await res.json();
 
                     if (!res.ok) {
-                        throw new Error(data.error || "Fehler beim Upload");
+                        throw new Error(data.error || i18nT('limtube.errUpload', {}, "Fehler beim Upload"));
                     }
 
                     // HTTP 201 bedeutet, der Backend-Server hat alle Chunks zusammengefügt
                     if (res.status === 201) {
-                        status.innerHTML = "<span style='color:var(--accent)'>Erfolgreich! Datei wird verarbeitet...</span>";
+                        status.innerHTML = `<span style='color:var(--accent)'>${i18nT('limtube.uploadSuccessProcessing', {}, 'Erfolgreich! Datei wird verarbeitet...')}</span>`;
                         setTimeout(() => {
                             document.getElementById('upTitle').value = ""; 
                             document.getElementById('upDesc').value = "";
@@ -1896,7 +1911,7 @@
                     }
                 }
             } catch (e) {
-                status.innerHTML = `<span style='color:var(--danger)'>${e.message || 'Netzwerkfehler.'}</span>`;
+                status.innerHTML = `<span style='color:var(--danger)'>${e.message || i18nT('limtube.networkErrorDot', {}, 'Netzwerkfehler.')}</span>`;
                 btn.disabled = false;
             }
         }
@@ -1910,9 +1925,9 @@
             const bar = document.getElementById('ytProgressBar');
             const btn = document.getElementById('doYtBtn');
 
-            if (ytId.length !== 11) return status.innerHTML = "<span style='color:var(--danger)'>ID muss exakt 11 Zeichen lang sein!</span>";
+            if (ytId.length !== 11) return status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errYtIdLen', {}, 'ID muss exakt 11 Zeichen lang sein!')}</span>`;
 
-            status.innerHTML = "Starte Import...";
+            status.innerHTML = i18nT('limtube.startingImport', {}, "Starte Import...");
             btn.disabled = true;
             barBg.style.display = 'block';
             bar.style.width = '0%';
@@ -1937,12 +1952,12 @@
 
                     if (pollData.status === 'started' || pollData.status === 'downloading') {
                         bar.style.width = (pollData.progress || 0) + '%';
-                        status.innerHTML = `Lade herunter... ${pollData.progress || 0}%`;
+                        status.innerHTML = i18nT('limtube.downloadingPct', { pct: pollData.progress || 0 }, `Lade herunter... ${pollData.progress || 0}%`);
                     } else if (pollData.status === 'done') {
                         clearInterval(ytPollInterval);
                         bar.style.width = '100%';
                         bar.style.background = 'var(--accent)';
-                        status.innerHTML = "<span style='color:var(--accent)'>Import erfolgreich!</span>";
+                        status.innerHTML = `<span style='color:var(--accent)'>${i18nT('limtube.importSuccess', {}, 'Import erfolgreich!')}</span>`;
                         setTimeout(() => {
                             btn.disabled = false; barBg.style.display = 'none'; status.innerHTML = '';
                             document.getElementById('ytIdInput').value = '';
@@ -1950,14 +1965,14 @@
                         }, 1500);
                     } else if (pollData.status === 'error') {
                         clearInterval(ytPollInterval);
-                        status.innerHTML = "<span style='color:var(--danger)'>Fehler beim Herunterladen von YouTube.</span>";
+                        status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errYtDownload', {}, 'Fehler beim Herunterladen von YouTube.')}</span>`;
                         btn.disabled = false;
                         barBg.style.display = 'none';
                     }
                 }, 1000);
 
             } catch (e) {
-                status.innerHTML = "<span style='color:var(--danger)'>Netzwerkfehler.</span>";
+                status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.networkErrorDot', {}, 'Netzwerkfehler.')}</span>`;
                 btn.disabled = false;
                 barBg.style.display = 'none';
             }
@@ -1968,7 +1983,7 @@
                 const res = await fetch(`${API_DOMAIN}/api/limtube/dashboard`, fetchOptions);
                 const data = await res.json();
 
-                if (!res.ok) throw new Error("Konnte Dashboard nicht laden.");
+                if (!res.ok) throw new Error(i18nT('limtube.errLoadDashboard', {}, "Konnte Dashboard nicht laden."));
 
                 document.getElementById('dashTotalViews').innerText = data.totalViews;
                 document.getElementById('dashUnpaidViews').innerText = data.unpaidViews;
@@ -1976,8 +1991,9 @@
                 const list = document.getElementById('dashVideoList');
                 list.innerHTML = "";
                 if (data.videos.length === 0) {
-                    list.innerHTML = "<p style='color:#777;'>Du hast noch keine Videos hochgeladen.</p>";
+                    list.innerHTML = `<p style='color:#777;'>${i18nT('limtube.noUploadsYet', {}, 'Du hast noch keine Videos hochgeladen.')}</p>`;
                 } else {
+                    const loc = getLocale();
                     data.videos.forEach(v => {
                         const isPublic = v.visibility === 'public';
                         const isUnlisted = v.visibility === 'unlisted';
@@ -1991,16 +2007,16 @@
                                 </div>
                                 <div>
                                     <div style="font-weight:bold;">${v.title}</div>
-                                    <div style="color:#aaa; font-size:12px;">Aufrufe: ${v.views} | Erstellt: ${new Date(v.createdAt).toLocaleDateString()}</div>
+                                    <div style="color:#aaa; font-size:12px;">${i18nT('limtube.videoMetaLine', { views: v.views, date: new Date(v.createdAt).toLocaleDateString(loc) }, `Aufrufe: ${v.views} | Erstellt: ${new Date(v.createdAt).toLocaleDateString(loc)}`)}</div>
                                 </div>
                             </div>
                             <div style="display:flex; align-items:center; gap:10px;">
                                 <select class="yt-select" onchange="updateVideoVisibility('${v.id}', this.value)">
-                                    <option value="public" ${isPublic ? 'selected' : ''}>🌍 Öffentlich</option>
-                                    <option value="unlisted" ${isUnlisted ? 'selected' : ''}>🔗 Nicht gelistet</option>
-                                    <option value="private" ${isPrivate ? 'selected' : ''}>🔒 Privat</option>
+                                    <option value="public" ${isPublic ? 'selected' : ''}>${i18nT('limtube.visPublicShort', {}, '🌍 Öffentlich')}</option>
+                                    <option value="unlisted" ${isUnlisted ? 'selected' : ''}>${i18nT('limtube.visUnlistedShort', {}, '🔗 Nicht gelistet')}</option>
+                                    <option value="private" ${isPrivate ? 'selected' : ''}>${i18nT('limtube.visPrivateShort', {}, '🔒 Privat')}</option>
                                 </select>
-                                <button class="btn btn-danger" onclick="deleteVideoDash('${v.id}')">Löschen</button>
+                                <button class="btn btn-danger" onclick="deleteVideoDash('${v.id}')">${i18nT('common.delete', {}, 'Löschen')}</button>
                             </div>
                         </div>`;
                     });
@@ -2024,9 +2040,9 @@
                     ...fetchOptions, method: 'PATCH', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ visibility: newVisibility })
                 });
-                if (!res.ok) alert("Konnte Sichtbarkeit nicht ändern.");
+                if (!res.ok) alert(i18nT('limtube.errChangeVisibility', {}, "Konnte Sichtbarkeit nicht ändern."));
             } catch (e) {
-                alert("Netzwerkfehler.");
+                alert(i18nT('limtube.networkErrorDot', {}, "Netzwerkfehler."));
             }
         }
 
@@ -2041,12 +2057,12 @@
                     alert(data.error);
                 }
             } catch (e) {
-                alert("Fehler bei der Auszahlung.");
+                alert(i18nT('limtube.errPayout', {}, "Fehler bei der Auszahlung."));
             }
         }
 
         async function deleteVideoDash(id) {
-            if (!confirm("Video wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden!")) return;
+            if (!confirm(i18nT('limtube.confirmDeleteVideoPerm', {}, "Video wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden!"))) return;
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/video/${id}`, { ...fetchOptions, method: 'DELETE' });
                 if (res.ok) {
@@ -2056,7 +2072,7 @@
                     alert(data.error);
                 }
             } catch (e) {
-                alert("Fehler beim Löschen.");
+                alert(i18nT('limtube.errDelete', {}, "Fehler beim Löschen."));
             }
         }
 
@@ -2085,9 +2101,9 @@
                     <div style="display:flex; align-items:center; justify-content:space-between; background:#121212; padding:15px; border-radius:10px; border:1px solid #333;">
                         <div style="display:flex; flex-direction:column;">
                             <div style="font-weight:bold; color:white; cursor:pointer;" onclick="navigate('?v=${v._id}')">${v.title}</div>
-                            <div style="color:#aaa; font-size:12px;">Uploader: <span style="color:var(--accent);">${v.uploaderName}</span> | Typ: ${v.origin || 'Lokal'}</div>
+                            <div style="color:#aaa; font-size:12px;">${i18nT('limtube.adminVideoMeta', { user: `<span style="color:var(--accent);">${v.uploaderName}</span>`, origin: v.origin || i18nT('limtube.localType', {}, 'Lokal') }, `Uploader: <span style="color:var(--accent);">${v.uploaderName}</span> | Typ: ${v.origin || 'Lokal'}`)}</div>
                         </div>
-                        <button class="btn btn-danger" onclick="deleteVideoDash('${v._id}')">Nuken (Löschen)</button>
+                        <button class="btn btn-danger" onclick="deleteVideoDash('${v._id}')">${i18nT('limtube.nukeBtn', {}, 'Nuken (Löschen)')}</button>
                     </div>`;
                 });
             } catch (e) { }
@@ -2099,17 +2115,17 @@
                 rList.innerHTML = "";
 
                 if (repData.reports.length === 0) {
-                    rList.innerHTML = "<p style='color:#777;'>Keine aktiven Meldungen.</p>";
+                    rList.innerHTML = `<p style='color:#777;'>${i18nT('limtube.noActiveReports', {}, 'Keine aktiven Meldungen.')}</p>`;
                 } else {
                     repData.reports.forEach(r => {
                         rList.innerHTML += `
                         <div style="background:#2a0a0a; padding:15px; border-radius:10px; border:1px solid #500;">
-                            <div style="font-weight:bold; color:#ff4444;">Meldung von ${r.reportedBy}</div>
-                            <div style="margin: 5px 0; font-size:14px;">Grund: ${r.reason}</div>
+                            <div style="font-weight:bold; color:#ff4444;">${i18nT('limtube.reportFrom', { user: r.reportedBy }, `Meldung von ${r.reportedBy}`)}</div>
+                            <div style="margin: 5px 0; font-size:14px;">${i18nT('limtube.reportReason', { reason: r.reason }, `Grund: ${r.reason}`)}</div>
                             <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-    <button class="btn btn-secondary" onclick="navigate('?v=${r.videoId}')">Video prüfen</button>
-    <button class="btn btn-danger" onclick="deleteVideoDash('${r.videoId}')">Video Löschen</button>
-    <button class="btn btn-primary" style="background:#555; color:white; border:none;" onclick="deleteReport('${r._id}')">Meldung verwerfen</button>
+    <button class="btn btn-secondary" onclick="navigate('?v=${r.videoId}')">${i18nT('limtube.checkVideoBtn', {}, 'Video prüfen')}</button>
+    <button class="btn btn-danger" onclick="deleteVideoDash('${r.videoId}')">${i18nT('limtube.deleteVideoBtn', {}, 'Video Löschen')}</button>
+    <button class="btn btn-primary" style="background:#555; color:white; border:none;" onclick="deleteReport('${r._id}')">${i18nT('limtube.dismissReportBtn', {}, 'Meldung verwerfen')}</button>
 </div>
                         </div>`;
                     });
@@ -2123,16 +2139,17 @@
                 aList.innerHTML = "";
 
                 if (adData.ads.length === 0) {
-                    aList.innerHTML = "<p style='color:#777;'>Es sind noch keine Werbevideos im System.</p>";
+                    aList.innerHTML = `<p style='color:#777;'>${i18nT('limtube.noAdsYet', {}, 'Es sind noch keine Werbevideos im System.')}</p>`;
                 } else {
+                    const loc = getLocale();
                     adData.ads.forEach(ad => {
                         aList.innerHTML += `
                         <div style="display:flex; align-items:center; justify-content:space-between; background:#121212; padding:15px; border-radius:10px; border:1px solid #333;">
                             <div style="display:flex; flex-direction:column;">
                                 <div style="font-weight:bold; color:white;">${ad.title}</div>
-                                <div style="color:#aaa; font-size:12px;">Ansichten: ${ad.views || 0} | Upload: ${new Date(ad.createdAt).toLocaleDateString()}</div>
+                                <div style="color:#aaa; font-size:12px;">${i18nT('limtube.adMetaLine', { views: ad.views || 0, date: new Date(ad.createdAt).toLocaleDateString(loc) }, `Ansichten: ${ad.views || 0} | Upload: ${new Date(ad.createdAt).toLocaleDateString(loc)}`)}</div>
                             </div>
-                            <button class="btn btn-danger" onclick="deleteAdVideo('${ad._id}')">Löschen</button>
+                            <button class="btn btn-danger" onclick="deleteAdVideo('${ad._id}')">${i18nT('common.delete', {}, 'Löschen')}</button>
                         </div>`;
                     });
                 }
@@ -2145,40 +2162,40 @@
             const status = document.getElementById('adUpStatus');
             const btn = document.getElementById('adUploadBtn');
 
-            if (!title) return status.innerHTML = "<span style='color:var(--danger)'>Titel fehlt!</span>";
-            if (!file) return status.innerHTML = "<span style='color:var(--danger)'>Kein Video ausgewählt!</span>";
+            if (!title) return status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errMissingTitle', {}, 'Titel fehlt!')}</span>`;
+            if (!file) return status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errNoVideo', {}, 'Kein Video ausgewählt!')}</span>`;
 
             const fd = new FormData();
             fd.append('title', title);
             fd.append('video', file);
 
             btn.disabled = true;
-            status.innerHTML = "Lade Werbung hoch...";
+            status.innerHTML = i18nT('limtube.uploadingAd', {}, "Lade Werbung hoch...");
 
             try {
                 const res = await fetch(`${API_DOMAIN}/api/admin/limtube/ads`, { ...fetchOptions, method: 'POST', body: fd });
                 if (res.ok) {
-                    status.innerHTML = "<span style='color:var(--accent)'>Werbung erfolgreich hochgeladen!</span>";
+                    status.innerHTML = `<span style='color:var(--accent)'>${i18nT('limtube.adUploadSuccess', {}, 'Werbung erfolgreich hochgeladen!')}</span>`;
                     document.getElementById('adTitleInput').value = "";
                     document.getElementById('adFileInput').value = "";
                     loadAdminData();
                 } else {
-                    status.innerHTML = "<span style='color:var(--danger)'>Fehler beim Upload.</span>";
+                    status.innerHTML = `<span style='color:var(--danger)'>${i18nT('limtube.errUploadDot', {}, 'Fehler beim Upload.')}</span>`;
                 }
             } catch (e) {
-                status.innerHTML = "Netzwerkfehler.";
+                status.innerHTML = i18nT('limtube.networkErrorDot', {}, "Netzwerkfehler.");
             }
             btn.disabled = false;
         }
 
         async function deleteAdVideo(id) {
-            if (!confirm("Diese Werbung löschen?")) return;
+            if (!confirm(i18nT('limtube.confirmDeleteAd', {}, "Diese Werbung löschen?"))) return;
             try {
                 const res = await fetch(`${API_DOMAIN}/api/admin/limtube/ads/${id}`, { ...fetchOptions, method: 'DELETE' });
                 if (res.ok) {
                     loadAdminData();
                 } else {
-                    alert("Konnte Werbung nicht löschen.");
+                    alert(i18nT('limtube.errDeleteAd', {}, "Konnte Werbung nicht löschen."));
                 }
             } catch (e) { }
         }
@@ -2205,23 +2222,23 @@
 
             const grid = document.getElementById('profileVideoGrid');
             const plGrid = document.getElementById('profilePlaylistGrid');
-            grid.innerHTML = "<p>Lade Videos...</p>";
+            grid.innerHTML = `<p>${i18nT('limtube.loadingVideos', {}, 'Lade Videos...')}</p>`;
             plGrid.innerHTML = "";
 
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/channel/${username}`, fetchOptions);
                 const data = await res.json();
-                if (!res.ok) throw new Error("Fehler beim Laden.");
+                if (!res.ok) throw new Error(i18nT('limtube.errLoadingDot', {}, "Fehler beim Laden."));
 
-                document.getElementById('profileSubs').innerText = `${data.subscribersCount} Abonnenten`;
+                document.getElementById('profileSubs').innerText = i18nT('limtube.subsCount', { count: data.subscribersCount }, `${data.subscribersCount} Abonnenten`);
                 const subBtn = document.getElementById('profileSubBtn');
-                subBtn.innerText = data.isSubscribed ? "Abonniert" : "Abonnieren";
+                subBtn.innerText = data.isSubscribed ? i18nT('limtube.subscribedBtn', {}, "Abonniert") : i18nT('limtube.subscribeBtn', {}, "Abonnieren");
                 subBtn.className = data.isSubscribed ? "btn" : "btn btn-primary";
                 subBtn.style.display = (currentUser && currentUser.username === username) ? 'none' : 'block';
 
                 grid.innerHTML = "";
                 if (data.videos.length === 0) {
-                    grid.innerHTML = "<p style='color:#777;'>Dieser Kanal hat keine öffentlichen Videos.</p>";
+                    grid.innerHTML = `<p style='color:#777;'>${i18nT('limtube.noPublicVideos', {}, 'Dieser Kanal hat keine öffentlichen Videos.')}</p>`;
                 } else {
                     data.videos.forEach(v => {
                         const visibilityIcon = v.visibility === 'unlisted' ? '🔗 ' : (v.visibility === 'private' ? '🔒 ' : '');
@@ -2232,7 +2249,7 @@
                                     <div class="avatar">${username[0].toUpperCase()}</div>
                                     <div class="meta">
                                         <span class="title">${visibilityIcon}${v.title}</span>
-                                        <span class="uploader">${v.views} Aufrufe</span>
+                                        <span class="uploader">${i18nT('limtube.viewsCount', { count: v.views }, `${v.views} Aufrufe`)}</span>
                                     </div>
                                 </div>
                             </a>`;
@@ -2242,22 +2259,22 @@
                 // Playlists laden
                 plGrid.innerHTML = "";
                 if (!data.playlists || data.playlists.length === 0) {
-                    plGrid.innerHTML = "<p style='color:#777;'>Dieser Kanal hat noch keine öffentlichen Playlists.</p>";
+                    plGrid.innerHTML = `<p style='color:#777;'>${i18nT('limtube.noPublicPlaylists', {}, 'Dieser Kanal hat noch keine öffentlichen Playlists.')}</p>`;
                 } else {
                     data.playlists.forEach(pl => {
                         plGrid.innerHTML += `
                             <div class="playlist-box" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="navigate('?pl=${pl._id}')">
                                 <div>
                                     <h3 class="playlist-title" style="margin:0;">${pl.title}</h3>
-                                    <div style="color:#aaa; font-size:13px; margin-top:5px;">Enthaltene Videos: ${pl.videoIds.length}</div>
+                                    <div style="color:#aaa; font-size:13px; margin-top:5px;">${i18nT('limtube.includedVideos', { count: pl.videoIds.length }, `Enthaltene Videos: ${pl.videoIds.length}`)}</div>
                                 </div>
-                                <button class="btn btn-primary" onclick="event.stopPropagation(); navigate('?pl=${pl._id}')">▶ Ansehen</button>
+                                <button class="btn btn-primary" onclick="event.stopPropagation(); navigate('?pl=${pl._id}')">${i18nT('limtube.watchBtn', {}, '▶ Ansehen')}</button>
                             </div>`;
                     });
                 }
 
             } catch (e) {
-                grid.innerHTML = "<p style='color:var(--danger);'>Kanal konnte nicht geladen werden.</p>";
+                grid.innerHTML = `<p style='color:var(--danger);'>${i18nT('limtube.errLoadChannel', {}, 'Kanal konnte nicht geladen werden.')}</p>`;
             }
         }
 
@@ -2269,34 +2286,34 @@
                 const data = await res.json();
 
                 const subBtn = document.getElementById('profileSubBtn');
-                subBtn.innerText = data.isSubscribed ? "Abonniert" : "Abonnieren";
+                subBtn.innerText = data.isSubscribed ? i18nT('limtube.subscribedBtn', {}, "Abonniert") : i18nT('limtube.subscribeBtn', {}, "Abonnieren");
                 subBtn.className = data.isSubscribed ? "btn" : "btn btn-primary";
 
                 let subText = document.getElementById('profileSubs').innerText;
                 let num = parseInt(subText.split(" ")[0]) || 0;
                 num = data.isSubscribed ? num + 1 : Math.max(0, num - 1);
-                document.getElementById('profileSubs').innerText = `${num} Abonnenten`;
+                document.getElementById('profileSubs').innerText = i18nT('limtube.subsCount', { count: num }, `${num} Abonnenten`);
             }
         }
 
         async function loadPlaylistsView() {
             const container = document.getElementById('playlistsContainer');
-            container.innerHTML = "<p>Lade Playlists...</p>";
+            container.innerHTML = `<p>${i18nT('limtube.loadingPlaylists', {}, 'Lade Playlists...')}</p>`;
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/playlists`, fetchOptions);
                 const data = await res.json();
                 container.innerHTML = "";
 
                 if (data.playlists.length === 0) {
-                    container.innerHTML = "<p style='color:#777; grid-column:1/-1;'>Du hast noch keine Playlists erstellt.</p>";
+                    container.innerHTML = `<p style='color:#777; grid-column:1/-1;'>${i18nT('limtube.noPlaylistsCreated', {}, 'Du hast noch keine Playlists erstellt.')}</p>`;
                     return;
                 }
 
                 data.playlists.forEach(pl => {
                     const playlistId = pl._id;
                     const isPublic = pl.isPublic || false;
-                    const visibilityText = isPublic ? "🌍 Öffentlich" : "🔒 Privat";
-                    const visibilityBtnText = isPublic ? "Auf Privat stellen" : "Öffentlich machen";
+                    const visibilityText = isPublic ? i18nT('limtube.visPublicShort', {}, "🌍 Öffentlich") : i18nT('limtube.visPrivateShort', {}, "🔒 Privat");
+                    const visibilityBtnText = isPublic ? i18nT('limtube.makePrivateBtn', {}, "Auf Privat stellen") : i18nT('limtube.makePublicBtn', {}, "Öffentlich machen");
 
                     container.innerHTML += `
                         <div class="playlist-box" id="pl-${playlistId}">
@@ -2307,20 +2324,20 @@
                             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
                                 <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="navigate('?pl=${playlistId}')">▶</button>
                                 <button class="btn" style="flex:1; justify-content:center; font-size:12px;" onclick="togglePlaylistVisibility('${playlistId}', ${!isPublic})">${visibilityBtnText}</button>
-                                ${isPublic ? `<button class="btn" style="flex:1; justify-content:center; font-size:12px;" onclick="sharePlaylist('${playlistId}')">🔗 Teilen</button>` : ''}
-                                <button class="btn btn-danger" style="flex:1; justify-content:center; font-size:12px;" onclick="deletePlaylist('${playlistId}')">Löschen</button>
+                                ${isPublic ? `<button class="btn" style="flex:1; justify-content:center; font-size:12px;" onclick="sharePlaylist('${playlistId}')">${i18nT('limtube.shareBtn', {}, '🔗 Teilen')}</button>` : ''}
+                                <button class="btn btn-danger" style="flex:1; justify-content:center; font-size:12px;" onclick="deletePlaylist('${playlistId}')">${i18nT('common.delete', {}, 'Löschen')}</button>
                             </div>
                         </div>`;
                 });
             } catch (e) {
-                container.innerHTML = "<p style='color:var(--danger); grid-column:1/-1;'>Fehler beim Laden.</p>";
+                container.innerHTML = `<p style='color:var(--danger); grid-column:1/-1;'>${i18nT('limtube.errLoadingDot', {}, 'Fehler beim Laden.')}</p>`;
             }
         }
 
         async function createPlaylist() {
             const titleInput = document.getElementById('newPlaylistTitle');
             const title = titleInput.value;
-            if (!title) return alert("Bitte Titel eingeben.");
+            if (!title) return alert(i18nT('limtube.enterTitlePrompt', {}, "Bitte Titel eingeben."));
 
             const res = await fetch(`${API_DOMAIN}/api/limtube/playlists`, {
                 ...fetchOptions, method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2330,14 +2347,14 @@
                 titleInput.value = "";
                 loadPlaylistsView();
             } else {
-                alert("Fehler beim Erstellen.");
+                alert(i18nT('limtube.errCreate', {}, "Fehler beim Erstellen."));
             }
         }
 
         async function createPlaylistFromModal() {
             const titleInput = document.getElementById('modalNewPlName');
             const title = titleInput.value;
-            if (!title) return alert("Bitte Titel eingeben.");
+            if (!title) return alert(i18nT('limtube.enterTitlePrompt', {}, "Bitte Titel eingeben."));
 
             const res = await fetch(`${API_DOMAIN}/api/limtube/playlists`, {
                 ...fetchOptions, method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2349,7 +2366,7 @@
                 await togglePlaylistVideo({ checked: true }, data.playlist.id);
                 showPlaylistModal();
             } else {
-                alert("Fehler beim Erstellen.");
+                alert(i18nT('limtube.errCreate', {}, "Fehler beim Erstellen."));
             }
         }
 
@@ -2363,28 +2380,28 @@
                     loadPlaylistsView();
                 }
             } catch (e) {
-                alert("Fehler beim Ändern.");
+                alert(i18nT('limtube.errChange', {}, "Fehler beim Ändern."));
             }
         }
 
         function sharePlaylist(id) {
             const shareUrl = `${window.location.origin}${window.location.pathname}?pl=${id}`;
             navigator.clipboard.writeText(shareUrl).then(() => {
-                alert("Link in die Zwischenablage kopiert! 📋");
+                alert(i18nT('limtube.linkCopied', {}, "Link in die Zwischenablage kopiert! 📋"));
             });
         }
 
         async function deletePlaylist(id) {
-            if (!confirm("Möchtest du diese Playlist wirklich unwiderruflich löschen?")) return;
+            if (!confirm(i18nT('limtube.confirmDeletePlaylist', {}, "Möchtest du diese Playlist wirklich unwiderruflich löschen?"))) return;
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/playlists/${id}`, { ...fetchOptions, method: 'DELETE' });
                 if (res.ok) {
                     document.getElementById(`pl-${id}`).remove();
                 } else {
-                    alert("Fehler beim Löschen.");
+                    alert(i18nT('limtube.errDelete', {}, "Fehler beim Löschen."));
                 }
             } catch (e) {
-                alert("Netzwerkfehler.");
+                alert(i18nT('limtube.networkErrorDot', {}, "Netzwerkfehler."));
             }
         }
 
@@ -2394,7 +2411,7 @@
             const list = document.getElementById('modalPlaylistList');
 
             modal.style.display = 'flex';
-            list.innerHTML = "<div style='padding:16px 24px; color:#aaa;'>Lade Playlists...</div>";
+            list.innerHTML = `<div style='padding:16px 24px; color:#aaa;'>${i18nT('limtube.loadingPlaylists', {}, 'Lade Playlists...')}</div>`;
 
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/playlists`, fetchOptions);
@@ -2402,7 +2419,7 @@
                 list.innerHTML = "";
 
                 if (data.playlists.length === 0) {
-                    list.innerHTML = "<div style='padding:16px 24px; color:#aaa;'>Du hast noch keine Playlists. Erstelle unten eine.</div>";
+                    list.innerHTML = `<div style='padding:16px 24px; color:#aaa;'>${i18nT('limtube.noPlaylistsModal', {}, 'Du hast noch keine Playlists. Erstelle unten eine.')}</div>`;
                     return;
                 }
 
@@ -2418,7 +2435,7 @@
                         </label>`;
                 });
             } catch (e) {
-                list.innerHTML = "<div style='padding:16px 24px; color:var(--danger);'>Fehler beim Laden.</div>";
+                list.innerHTML = `<div style='padding:16px 24px; color:var(--danger);'>${i18nT('limtube.errLoadingDot', {}, 'Fehler beim Laden.')}</div>`;
             }
         }
 
@@ -2436,7 +2453,7 @@
 
                 if (!res.ok) {
                     checkbox.checked = !isAdding;
-                    alert("Aktion konnte nicht ausgeführt werden.");
+                    alert(i18nT('limtube.errActionFailed', {}, "Aktion konnte nicht ausgeführt werden."));
                 }
             } catch (e) {
                 checkbox.checked = !isAdding;
@@ -2469,7 +2486,7 @@
         }
 
         async function deleteReport(reportId) {
-            if (!confirm("Möchtest du diese Meldung wirklich verwerfen? Das Video bleibt online.")) return;
+            if (!confirm(i18nT('limtube.confirmDismissReport', {}, "Möchtest du diese Meldung wirklich verwerfen? Das Video bleibt online."))) return;
 
             try {
                 const res = await fetch(`${API_DOMAIN}/api/limtube/admin/reports/${reportId}`, {
@@ -2482,10 +2499,10 @@
                     loadAdminData();
                 } else {
                     const data = await res.json();
-                    alert(data.error || "Konnte Meldung nicht verwerfen.");
+                    alert(data.error || i18nT('limtube.errDismissReport', {}, "Konnte Meldung nicht verwerfen."));
                 }
             } catch (e) {
-                alert("Netzwerkfehler beim Löschen der Meldung.");
+                alert(i18nT('limtube.errNetDismissReport', {}, "Netzwerkfehler beim Löschen der Meldung."));
             }
         }
 

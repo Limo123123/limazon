@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762194"></script>
-    <script src="/themes/js/security.js?v=1796762194"></script>
-    <script src="/themes/js/i18n.js?v=1796762194"></script>
-    <script src="/themes/js/limo-global.js?v=1796762194" data-page="mail"></script>
+    <script src="/themes/js/config.js?v=1796762506"></script>
+    <script src="/themes/js/security.js?v=1796762506"></script>
+    <script src="/themes/js/i18n.js?v=1796762506"></script>
+    <script src="/themes/js/limo-global.js?v=1796762506" data-page="mail"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Limazon Postfach</title>
+    <title data-i18n="mail.title">Limazon Postfach</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
@@ -46,68 +46,71 @@
     <header class="py-6 flex justify-between items-center z-10 border-b border-slate-800 mb-6">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span class="text-indigo-500">📬</span> Postfach
+                <span class="text-indigo-500">📬</span> <span data-i18n="mail.heading">Postfach</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1">Nachrichten & System-Belohnungen</p>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="mail.subtitle">Nachrichten & System-Belohnungen</p>
         </div>
-        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg">Zurück</button>
+        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg" data-i18n="common.back">Zurück</button>
     </header>
 
     <main class="flex-grow space-y-6 z-0">
         
         <div id="admin-panel" class="glass p-5 rounded-2xl shadow-xl border-l-4 border-l-rose-500 hidden">
-            <h2 class="text-sm uppercase text-rose-400 font-bold mb-4 tracking-wider flex items-center gap-2">
+            <h2 class="text-sm uppercase text-rose-400 font-bold mb-4 tracking-wider flex items-center gap-2" data-i18n="mail.newSystemMail">
                 🛠️ Neue System-Mail
             </h2>
             
             <div class="space-y-4">
                 <div>
-                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider">Empfänger</label>
+                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider" data-i18n="mail.recipientLabel">Empfänger</label>
                     <select id="mail-target" class="input-dark w-full p-3 rounded-xl text-sm font-medium">
-                        <option value="active">Aktive Spieler (letzte 7 Tage)</option>
-                        <option value="all">An absolut alle User</option>
-                        <option value="single">Spezieller User</option>
+                        <option value="active" data-i18n="mail.targetActive">Aktive Spieler (letzte 7 Tage)</option>
+                        <option value="all" data-i18n="mail.targetAll">An absolut alle User</option>
+                        <option value="single" data-i18n="mail.targetSingle">Spezieller User</option>
                     </select>
                 </div>
                 
                 <div id="mail-target-name-container" class="hidden">
-                    <input type="text" id="mail-target-name" placeholder="Username eingeben" class="input-dark w-full p-3 rounded-xl text-sm font-medium">
+                    <input type="text" id="mail-target-name" data-i18n-placeholder="mail.usernamePlaceholder" placeholder="Username eingeben" class="input-dark w-full p-3 rounded-xl text-sm font-medium">
                 </div>
 
                 <div>
-                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider">Betreff</label>
-                    <input type="text" id="mail-subject" placeholder="z.B. Entschuldigung für den Ausfall!" class="input-dark w-full p-3 rounded-xl text-sm font-medium">
+                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider" data-i18n="mail.subjectLabel">Betreff</label>
+                    <input type="text" id="mail-subject" data-i18n-placeholder="mail.subjectPlaceholder" placeholder="z.B. Entschuldigung für den Ausfall!" class="input-dark w-full p-3 rounded-xl text-sm font-medium">
                 </div>
 
                 <div>
-                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider">Nachricht</label>
-                    <textarea id="mail-content" rows="4" placeholder="Schreibe deine Nachricht..." class="input-dark w-full p-3 rounded-xl text-sm font-medium"></textarea>
+                    <label class="text-xs text-slate-400 font-bold mb-1 block uppercase tracking-wider" data-i18n="mail.messageLabel">Nachricht</label>
+                    <textarea id="mail-content" rows="4" data-i18n-placeholder="mail.messagePlaceholder" placeholder="Schreibe deine Nachricht..." class="input-dark w-full p-3 rounded-xl text-sm font-medium"></textarea>
                 </div>
 
                 <div class="bg-rose-500/10 border border-rose-500/20 p-4 rounded-xl">
-                    <h3 class="text-xs uppercase text-amber-400 font-bold mb-3 tracking-wider flex items-center gap-2">
+                    <h3 class="text-xs uppercase text-amber-400 font-bold mb-3 tracking-wider flex items-center gap-2" data-i18n="mail.attachRewardsHeading">
                         🎁 Belohnungen anhängen (Optional)
                     </h3>
                     <div class="grid grid-cols-3 gap-2">
-                        <input type="number" id="mail-reward-money" placeholder="Geld ($)" class="input-dark w-full p-2 rounded-lg text-xs font-mono text-center">
-                        <input type="number" id="mail-reward-tokens" placeholder="Tokens (T)" class="input-dark w-full p-2 rounded-lg text-xs font-mono text-center">
-                        <input type="text" id="mail-reward-badge" placeholder="Badge-ID" class="input-dark w-full p-2 rounded-lg text-xs text-center">
+                        <input type="number" id="mail-reward-money" data-i18n-placeholder="mail.rewardMoneyPlaceholder" placeholder="Geld ($)" class="input-dark w-full p-2 rounded-lg text-xs font-mono text-center">
+                        <input type="number" id="mail-reward-tokens" data-i18n-placeholder="mail.rewardTokensPlaceholder" placeholder="Tokens (T)" class="input-dark w-full p-2 rounded-lg text-xs font-mono text-center">
+                        <input type="text" id="mail-reward-badge" data-i18n-placeholder="mail.rewardBadgePlaceholder" placeholder="Badge-ID" class="input-dark w-full p-2 rounded-lg text-xs text-center">
                     </div>
                 </div>
 
                 <button onclick="sendAdminMail()" class="w-full bg-rose-600 text-white font-bold p-3 rounded-xl hover:bg-rose-500 transition shadow-lg shadow-rose-600/20 active:scale-95 flex items-center justify-center gap-2 text-sm">
-                    <span>📨</span> System-Mail absenden
+                    <span>📨</span> <span data-i18n="mail.sendBtn">System-Mail absenden</span>
                 </button>
             </div>
         </div>
 
         <div id="inbox-container" class="space-y-4">
-            <p class="text-center text-slate-500 text-sm font-medium py-8">Lade E-Mails...</p>
+            <p class="text-center text-slate-500 text-sm font-medium py-8" data-i18n="mail.loadingMails">Lade E-Mails...</p>
         </div>
 
     </main>
 
     <script>
+        const i18nT = (key, vars, fallback) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : (fallback || key));
+        const getLocale = () => (window.LIMO_I18N?.getLanguage() === 'en' ? 'en-US' : 'de-DE');
+
         const API_BASE = window.LIMO_API + '/api';
         const fetchOptions = { credentials: 'include', headers: { 'Content-Type': 'application/json' } };
 
@@ -125,50 +128,53 @@
         async function init() {
             try {
                 const authRes = await fetch(`${API_BASE}/auth/me`, fetchOptions);
-                if (!authRes.ok) return alert("Bitte einloggen.");
+                if (!authRes.ok) return alert(i18nT('mail.pleaseLogin', {}, "Bitte einloggen."));
                 const user = await authRes.json();
+                window.LIMO_I18N?.syncFromUser(user);
                 
                 if (user.isRealAdmin) document.getElementById('admin-panel').classList.remove('hidden');
-                loadMails();
+                await loadMails();
+                window.addEventListener('limazon:languagechange', () => loadMails());
             } catch (e) { console.error("Init Error:", e); }
         }
 
         async function loadMails() {
             const container = document.getElementById('inbox-container');
+            const loc = getLocale();
             try {
                 const res = await fetch(`${API_BASE}/mail/inbox`, fetchOptions);
                 const data = await res.json();
 
                 container.innerHTML = '';
                 if (!data.mails || data.mails.length === 0) {
-                    container.innerHTML = '<div class="glass p-8 rounded-xl text-center text-slate-400 text-sm font-medium border border-slate-800">Dein Postfach ist leer. 📭</div>';
+                    container.innerHTML = `<div class="glass p-8 rounded-xl text-center text-slate-400 text-sm font-medium border border-slate-800">${i18nT('mail.emptyInbox', {}, 'Dein Postfach ist leer. 📭')}</div>`;
                     return;
                 }
 
                 data.mails.forEach(mail => {
                     const isUnread = !mail.isRead;
-                    const dateStr = new Date(mail.createdAt).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    const dateStr = new Date(mail.createdAt).toLocaleString(loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
                     
                     let rewardHtml = '';
                     if (mail.rewards) {
                         if (mail.isClaimed) {
                             rewardHtml = `
                                 <div class="mt-4 bg-slate-800/50 border border-slate-700 p-3 rounded-xl text-center opacity-70">
-                                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">✅ Belohnung eingelöst</span>
+                                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider">${i18nT('mail.rewardClaimed', {}, '✅ Belohnung eingelöst')}</span>
                                 </div>`;
                         } else {
                             // Erstelle einen kleinen Text, was drin ist
                             let rewardDetails = [];
-                            if(mail.rewards.money) rewardDetails.push(`<span class="text-emerald-400 font-mono">$${mail.rewards.money.toLocaleString('de-DE')}</span>`);
+                            if(mail.rewards.money) rewardDetails.push(`<span class="text-emerald-400 font-mono">$${mail.rewards.money.toLocaleString(loc)}</span>`);
                             if(mail.rewards.tokens) rewardDetails.push(`<span class="text-amber-400 font-mono">${mail.rewards.tokens} Tokens</span>`);
                             if(mail.rewards.badge) rewardDetails.push(`<span class="text-purple-400">Badge</span>`);
 
                             rewardHtml = `
                                 <div class="mt-4 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-xl text-center shadow-inner">
-                                    <p class="text-sm font-bold text-white mb-1">🎁 Belohnung verfügbar!</p>
-                                    <p class="text-xs text-slate-300 mb-3">Enthält: ${rewardDetails.join(' • ')}</p>
+                                    <p class="text-sm font-bold text-white mb-1">${i18nT('mail.rewardAvailable', {}, '🎁 Belohnung verfügbar!')}</p>
+                                    <p class="text-xs text-slate-300 mb-3">${i18nT('mail.containsLabel', { items: rewardDetails.join(' • ') }, `Enthält: ${rewardDetails.join(' • ')}`)}</p>
                                     <button class="bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-emerald-500 transition active:scale-95 text-sm shadow-lg shadow-emerald-600/20 w-full" onclick="claimReward('${mail._id}')">
-                                        Jetzt einlösen
+                                        ${i18nT('mail.claimNowBtn', {}, 'Jetzt einlösen')}
                                     </button>
                                 </div>`;
                         }
@@ -202,7 +208,7 @@
                 });
 
             } catch (e) {
-                container.innerHTML = '<p class="text-center text-red-500 font-bold">Fehler beim Laden.</p>';
+                container.innerHTML = `<p class="text-center text-red-500 font-bold">${i18nT('mail.errLoad', {}, 'Fehler beim Laden.')}</p>`;
             }
         }
 
@@ -215,16 +221,16 @@
                     alert(data.message);
                     loadMails(); // Lade neu, um den Status auf "eingelöst" zu setzen
                 } else {
-                    alert("Fehler: " + data.error);
+                    alert(i18nT('mail.errPrefix', { msg: data.error }, "Fehler: " + data.error));
                 }
             } catch (e) {
-                alert("Fehler beim Einlösen.");
+                alert(i18nT('mail.errClaim', {}, "Fehler beim Einlösen."));
             }
         }
 
         // Für Admins
         async function sendAdminMail() {
-            if(!confirm("Mail wirklich absenden?")) return;
+            if(!confirm(i18nT('mail.confirmSend', {}, "Mail wirklich absenden?"))) return;
 
             let target = document.getElementById('mail-target').value;
             if (target === 'single') target = document.getElementById('mail-target-name').value.trim();
@@ -232,7 +238,7 @@
             const subject = document.getElementById('mail-subject').value.trim();
             const content = document.getElementById('mail-content').value.trim();
 
-            if(!subject || !content) return alert("Betreff und Nachricht dürfen nicht leer sein!");
+            if(!subject || !content) return alert(i18nT('mail.errEmptyFields', {}, "Betreff und Nachricht dürfen nicht leer sein!"));
 
             const money = parseInt(document.getElementById('mail-reward-money').value) || 0;
             const tokens = parseInt(document.getElementById('mail-reward-tokens').value) || 0;
@@ -255,7 +261,7 @@
 
             const btn = document.querySelector('#admin-panel button');
             const ogText = btn.innerHTML;
-            btn.innerHTML = "Sende...";
+            btn.innerHTML = i18nT('mail.sendingBtn', {}, "Sende...");
             btn.disabled = true;
 
             try {
@@ -265,7 +271,7 @@
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
-                alert(res.ok ? "Erfolg: " + data.message : "Fehler: " + data.error);
+                alert(res.ok ? i18nT('mail.successPrefix', { msg: data.message }, "Erfolg: " + data.message) : i18nT('mail.errPrefix', { msg: data.error }, "Fehler: " + data.error));
                 
                 if(res.ok) {
                     document.getElementById('mail-subject').value = '';
@@ -276,7 +282,7 @@
                     loadMails(); // Damit der Admin seine eigene Mail sieht (falls 'all' gewählt)
                 }
             } catch (e) {
-                alert("Verbindungsfehler beim Versenden.");
+                alert(i18nT('mail.errConnSend', {}, "Verbindungsfehler beim Versenden."));
             } finally {
                 btn.innerHTML = ogText;
                 btn.disabled = false;

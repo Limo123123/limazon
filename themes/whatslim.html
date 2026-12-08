@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762194"></script>
-    <script src="/themes/js/security.js?v=1796762194"></script>
-    <script src="/themes/js/i18n.js?v=1796762194"></script>
-    <script src="/themes/js/limo-global.js?v=1796762194" data-page="whatslim"></script>
+    <script src="/themes/js/config.js?v=1796762506"></script>
+    <script src="/themes/js/security.js?v=1796762506"></script>
+    <script src="/themes/js/i18n.js?v=1796762506"></script>
+    <script src="/themes/js/limo-global.js?v=1796762506" data-page="whatslim"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Whatslim - Limazon Messenger</title>
+    <title data-i18n="whatslim.title">Whatslim - Limazon Messenger</title>
     <style>
         :root {
             --bg-dark: #121212;
@@ -113,24 +113,24 @@
 
     <div id="sidebar">
         <div class="header">
-            <h2 onclick="window.location.href='/index.html'">⬅️ Portal</h2>
-            <small id="my-username" style="color: var(--primary);">Laden...</small>
+            <h2 onclick="window.location.href='/index.html'" data-i18n="whatslim.portalBack">⬅️ Portal</h2>
+            <small id="my-username" style="color: var(--primary);" data-i18n="common.loading">Laden...</small>
         </div>
         
         <div class="tabs">
-            <div class="tab active" id="tab-single" onclick="switchTab('single')">Privat</div>
-            <div class="tab" id="tab-group" onclick="switchTab('group')">Gruppe</div>
+            <div class="tab active" id="tab-single" onclick="switchTab('single')" data-i18n="whatslim.tabPrivate">Privat</div>
+            <div class="tab" id="tab-group" onclick="switchTab('group')" data-i18n="whatslim.tabGroup">Gruppe</div>
         </div>
 
         <div class="new-chat-box" id="form-single">
-            <input type="text" id="new-single-input" placeholder="Benutzername...">
-            <button onclick="startSingleChat()">Chat starten</button>
+            <input type="text" id="new-single-input" data-i18n-placeholder="whatslim.usernamePlaceholder" placeholder="Benutzername...">
+            <button onclick="startSingleChat()" data-i18n="whatslim.startChatBtn">Chat starten</button>
         </div>
 
         <div class="new-chat-box" id="form-group" style="display: none;">
-            <input type="text" id="group-name-input" placeholder="Gruppenname...">
-            <input type="text" id="group-users-input" placeholder="User1, User2...">
-            <button onclick="startGroupChat()">Gruppe gründen</button>
+            <input type="text" id="group-name-input" data-i18n-placeholder="whatslim.groupNamePlaceholder" placeholder="Gruppenname...">
+            <input type="text" id="group-users-input" data-i18n-placeholder="whatslim.groupUsersPlaceholder" placeholder="User1, User2...">
+            <button onclick="startGroupChat()" data-i18n="whatslim.createGroupBtn">Gruppe gründen</button>
         </div>
 
         <div id="chat-list"></div>
@@ -139,43 +139,46 @@
     <div id="chat-area">
         <div id="chat-header" style="display: none;">
             <div class="chat-header-title">
-                <button class="btn-back" onclick="closeMobileChat()" title="Zurück zur Übersicht">🔙</button>
+                <button class="btn-back" onclick="closeMobileChat()" data-i18n-title="whatslim.backOverviewTitle" title="Zurück zur Übersicht">🔙</button>
                 <span id="active-chat-icon">👤</span>
                 <span id="active-chat-name">Partner Name</span>
             </div>
             <div class="header-actions">
-                <button class="btn-icon" id="btn-settings" style="display: none;" onclick="toggleGroupSettings()" title="Gruppeneinstellungen">⚙️</button>
-                <button class="btn-delete" id="btn-delete-chat" onclick="deleteActiveChat()">Löschen</button>
+                <button class="btn-icon" id="btn-settings" style="display: none;" onclick="toggleGroupSettings()" data-i18n-title="whatslim.groupSettingsTitle" title="Gruppeneinstellungen">⚙️</button>
+                <button class="btn-delete" id="btn-delete-chat" onclick="deleteActiveChat()" data-i18n="common.delete">Löschen</button>
             </div>
         </div>
 
         <!-- Settings Panel für Gruppen -->
         <div id="group-settings">
             <div class="setting-row">
-                <input type="text" id="set-group-name" placeholder="Neuer Name">
+                <input type="text" id="set-group-name" data-i18n-placeholder="whatslim.newNamePlaceholder" placeholder="Neuer Name">
                 <button onclick="renameGroup()">✎</button>
             </div>
             <div class="setting-row">
-                <input type="text" id="set-add-user" placeholder="User hinzufügen">
+                <input type="text" id="set-add-user" data-i18n-placeholder="whatslim.addUserPlaceholder" placeholder="User hinzufügen">
                 <button onclick="addToGroup()">+</button>
             </div>
             <div class="setting-row">
-                <input type="text" id="set-kick-user" placeholder="Benutzer kicken">
+                <input type="text" id="set-kick-user" data-i18n-placeholder="whatslim.kickUserPlaceholder" placeholder="Benutzer kicken">
                 <button class="btn-red" onclick="removeFromGroup()">✕</button>
             </div>
         </div>
 
         <div id="messages-container">
-            <div class="placeholder-text">Wähle einen Chat aus oder starte einen neuen.</div>
+            <div class="placeholder-text" data-i18n="whatslim.selectChatPlaceholder">Wähle einen Chat aus oder starte einen neuen.</div>
         </div>
 
         <div id="input-area" style="display: none;">
-            <input type="text" id="message-input" placeholder="Nachricht..." onkeypress="handleKeyPress(event)">
+            <input type="text" id="message-input" data-i18n-placeholder="whatslim.messagePlaceholder" placeholder="Nachricht..." onkeypress="handleKeyPress(event)">
             <button onclick="sendMessage()">➤</button>
         </div>
     </div>
 
     <script>
+        const i18nT = (key, vars, fallback) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : (fallback || key));
+        const getLocale = () => (window.LIMO_I18N?.getLanguage() === 'en' ? 'en-US' : 'de-DE');
+
         const API_URL = window.LIMO_API + '/api'; 
         
         let myUsername = '';
@@ -190,12 +193,22 @@
                 const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
                 if (!res.ok) { window.location.href = '/index.html'; return; }
                 const data = await res.json();
+                window.LIMO_I18N?.syncFromUser(data);
                 myUsername = data.username;
                 myUserId = data.userId;
                 document.getElementById('my-username').innerText = myUsername;
                 
-                loadChatList();
-                setInterval(loadChatList, 8000); 
+                await loadChatList();
+                setInterval(loadChatList, 8000);
+                window.addEventListener('limazon:languagechange', () => {
+                    loadChatList();
+                    if (currentChatId) {
+                        const btnDelete = document.getElementById('btn-delete-chat');
+                        if (btnDelete) btnDelete.innerText = isCurrentChatGroup ? i18nT('whatslim.leaveBtn', {}, 'Verlassen') : i18nT('common.delete', {}, 'Löschen');
+                        lastMessageCount = 0;
+                        loadMessages();
+                    }
+                });
             } catch (err) { console.error("Init Fehler:", err); }
         }
 
@@ -214,12 +227,13 @@
                 const chatListEl = document.getElementById('chat-list');
                 chatListEl.innerHTML = '';
 
+                const loc = getLocale();
                 data.chats.forEach(chat => {
                     const div = document.createElement('div');
                     div.className = `chat-item ${currentChatId === chat.chatId ? 'active' : ''}`;
                     div.onclick = () => openChat(chat.chatId, chat.displayName, chat.isGroup);
                     
-                    const timeStr = new Date(chat.lastUpdate).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                    const timeStr = new Date(chat.lastUpdate).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
                     const icon = chat.isGroup ? '👥' : '👤';
 
                     div.innerHTML = `
@@ -249,7 +263,7 @@
                 const partnerName = data.chat.participantNames.find(n => n.toLowerCase() !== myUsername.toLowerCase()) || targetUsername;
                 loadChatList();
                 openChat(data.chat._id, partnerName, false);
-            } catch (err) { alert("Fehler beim Starten."); }
+            } catch (err) { alert(i18nT('whatslim.errStartChat', {}, "Fehler beim Starten.")); }
         }
 
         async function startGroupChat() {
@@ -271,7 +285,7 @@
                 document.getElementById('group-users-input').value = '';
                 loadChatList();
                 openChat(data.chat._id, groupName, true);
-            } catch (err) { alert("Fehler beim Erstellen der Gruppe."); }
+            } catch (err) { alert(i18nT('whatslim.errCreateGroup', {}, "Fehler beim Erstellen der Gruppe.")); }
         }
 
         function openChat(chatId, displayName, isGroup) {
@@ -287,7 +301,7 @@
             document.getElementById('active-chat-icon').innerText = isGroup ? '👥' : '👤';
             
             const btnDelete = document.getElementById('btn-delete-chat');
-            btnDelete.innerText = isGroup ? 'Verlassen' : 'Löschen';
+            btnDelete.innerText = isGroup ? i18nT('whatslim.leaveBtn', {}, 'Verlassen') : i18nT('common.delete', {}, 'Löschen');
 
             const btnSettings = document.getElementById('btn-settings');
             btnSettings.style.display = isGroup ? 'block' : 'none';
@@ -316,7 +330,7 @@
             document.getElementById('chat-header').style.display = 'none';
             document.getElementById('input-area').style.display = 'none';
             document.getElementById('group-settings').style.display = 'none';
-            document.getElementById('messages-container').innerHTML = '<div class="placeholder-text">Wähle einen Chat aus oder starte einen neuen.</div>';
+            document.getElementById('messages-container').innerHTML = `<div class="placeholder-text">${i18nT('whatslim.selectChatPlaceholder', {}, 'Wähle einen Chat aus oder starte einen neuen.')}</div>`;
             
             document.querySelectorAll('.chat-item').forEach(el => el.classList.remove('active'));
         }
@@ -341,7 +355,7 @@
                 document.getElementById('set-group-name').value = '';
                 document.getElementById('active-chat-name').innerText = newName;
                 loadChatList(); loadMessages();
-            } catch (err) { alert("Fehler beim Umbenennen."); }
+            } catch (err) { alert(i18nT('whatslim.errRenameGroup', {}, "Fehler beim Umbenennen.")); }
         }
 
         async function addToGroup() {
@@ -358,13 +372,13 @@
                 
                 document.getElementById('set-add-user').value = '';
                 loadMessages();
-            } catch (err) { alert("Fehler beim Hinzufügen."); }
+            } catch (err) { alert(i18nT('whatslim.errAddUser', {}, "Fehler beim Hinzufügen.")); }
         }
 
         async function removeFromGroup() {
             const targetUsername = document.getElementById('set-kick-user').value.trim();
             if (!targetUsername) return;
-            if(!confirm(`Willst du ${targetUsername} wirklich aus der Gruppe werfen?`)) return;
+            if(!confirm(i18nT('whatslim.confirmKick', { user: targetUsername }, `Willst du ${targetUsername} wirklich aus der Gruppe werfen?`))) return;
             try {
                 const res = await fetch(`${API_URL}/whatslim/group/${currentChatId}/remove`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -375,7 +389,7 @@
                 
                 document.getElementById('set-kick-user').value = '';
                 loadMessages();
-            } catch (err) { alert("Fehler beim Kicken."); }
+            } catch (err) { alert(i18nT('whatslim.errKickUser', {}, "Fehler beim Kicken.")); }
         }
 
         /* --- NACHRICHTEN LOGIK --- */
@@ -397,21 +411,22 @@
             const container = document.getElementById('messages-container');
             container.innerHTML = '';
             let lastDateStr = null;
+            const loc = getLocale();
 
             messages.forEach(msg => {
                 const msgDate = new Date(msg.timestamp);
-                const currentDateStr = msgDate.toLocaleDateString('de-DE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const currentDateStr = msgDate.toLocaleDateString(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
                 
                 if (currentDateStr !== lastDateStr) {
                     const dateDiv = document.createElement('div');
                     dateDiv.className = 'date-divider';
                     
-                    const todayStr = new Date().toLocaleDateString('de-DE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                    const todayStr = new Date().toLocaleDateString(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
                     const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-                    const yesterdayStr = yesterday.toLocaleDateString('de-DE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                    const yesterdayStr = yesterday.toLocaleDateString(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
-                    if (currentDateStr === todayStr) dateDiv.innerText = "Heute";
-                    else if (currentDateStr === yesterdayStr) dateDiv.innerText = "Gestern";
+                    if (currentDateStr === todayStr) dateDiv.innerText = i18nT('whatslim.today', {}, "Heute");
+                    else if (currentDateStr === yesterdayStr) dateDiv.innerText = i18nT('whatslim.yesterday', {}, "Gestern");
                     else dateDiv.innerText = currentDateStr;
 
                     container.appendChild(dateDiv);
@@ -429,7 +444,7 @@
 
                 const isMe = msg.senderId === myUserId || msg.senderUsername.toLowerCase() === myUsername.toLowerCase();
                 div.className = `message ${isMe ? 'out' : 'in'}`;
-                const timeStr = msgDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                const timeStr = msgDate.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
                 
                 let senderHtml = '';
                 if (!isMe && isCurrentChatGroup) {
@@ -454,7 +469,7 @@
             const tempDiv = document.createElement('div');
             tempDiv.className = 'message out';
             tempDiv.style.opacity = '0.7';
-            const timeStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            const timeStr = new Date().toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' });
             tempDiv.innerHTML = `<div class="msg-content">${escapeHTML(content)}</div><span class="msg-time">${timeStr} ⏳</span>`;
             container.appendChild(tempDiv);
             scrollToBottom();
@@ -469,7 +484,7 @@
                 loadMessages(); loadChatList(); 
             } catch (err) {
                 tempDiv.style.color = "red";
-                tempDiv.querySelector('.msg-time').innerText = "Fehler!";
+                tempDiv.querySelector('.msg-time').innerText = i18nT('whatslim.errSendShort', {}, "Fehler!");
             }
         }
 
@@ -479,7 +494,9 @@
 
         async function deleteActiveChat() {
             if (!currentChatId) return;
-            const actionStr = isCurrentChatGroup ? "Diese Gruppe wirklich verlassen?" : "Möchtest du diesen Chat wirklich unwiderruflich löschen?";
+            const actionStr = isCurrentChatGroup
+                ? i18nT('whatslim.confirmLeaveGroup', {}, "Diese Gruppe wirklich verlassen?")
+                : i18nT('whatslim.confirmDeleteChat', {}, "Möchtest du diesen Chat wirklich unwiderruflich löschen?");
             
             if (!confirm(actionStr)) return;
 
@@ -488,7 +505,7 @@
                 
                 closeMobileChat(); // Nutzt die gleiche Logik wie der Zurück-Button zum Aufräumen
                 loadChatList();
-            } catch(e) { alert("Fehler beim Löschen/Verlassen."); }
+            } catch(e) { alert(i18nT('whatslim.errDeleteChat', {}, "Fehler beim Löschen/Verlassen.")); }
         }
 
         init();
