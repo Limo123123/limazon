@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762803"></script>
-    <script src="/themes/js/security.js?v=1796762803"></script>
-    <script src="/themes/js/i18n.js?v=1796762803"></script>
-    <script src="/themes/js/limo-global.js?v=1796762803" data-page="standesamt"></script>
+    <script src="/themes/js/config.js?v=1796763005"></script>
+    <script src="/themes/js/security.js?v=1796763005"></script>
+    <script src="/themes/js/i18n.js?v=1796763005"></script>
+    <script src="/themes/js/limo-global.js?v=1796763005" data-page="standesamt"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Limazon Standesamt</title>
+    <title data-i18n="standesamt.title">Limazon Standesamt</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
@@ -55,11 +55,11 @@
     <header class="py-6 flex justify-between items-center z-10 border-b border-slate-800 mb-6">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span class="text-rose-500">💒</span> Standesamt
+                <span class="text-rose-500">💒</span> <span data-i18n="standesamt.heading">Standesamt</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1">Die Steuerklasse 3 erwartet dich</p>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="standesamt.subtitle">Die Steuerklasse 3 erwartet dich</p>
         </div>
-        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg">Zurück</button>
+        <button onclick="window.history.back()" data-i18n="standesamt.backBtn" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg">Zurück</button>
     </header>
 
     <main class="flex-grow space-y-6 z-0">
@@ -67,138 +67,160 @@
         <div class="glass p-5 rounded-2xl shadow-xl relative overflow-hidden border-t-4 border-t-rose-500">
             <div class="absolute -right-10 -top-10 text-9xl opacity-5 drop-shadow-2xl pointer-events-none">💍</div>
             
-            <h2 class="text-sm uppercase text-rose-400 font-bold mb-2 tracking-wider flex items-center gap-2">
+            <h2 class="text-sm uppercase text-rose-400 font-bold mb-2 tracking-wider flex items-center gap-2" data-i18n="standesamt.proposeHeading">
                 Antrag stellen
             </h2>
             <p class="text-xs text-slate-400 mb-5 leading-relaxed">
-                <span class="text-emerald-400 font-bold">Tipp:</span> Polygamie ist erlaubt! Jede Heirat verringert die Steuerlast durch Ehegattensplitting.
+                <span class="text-emerald-400 font-bold" data-i18n="standesamt.tipLabel">Tipp:</span> <span data-i18n="standesamt.polygamyTip">Polygamie ist erlaubt! Jede Heirat verringert die Steuerlast durch Ehegattensplitting.</span>
             </p>
             
             <div class="space-y-4 relative z-10">
                 <div class="relative">
                     <span class="absolute left-4 top-3 text-slate-400 font-bold">@</span>
-                    <input type="text" id="target-username" placeholder="Username" class="input-dark w-full p-3 pl-8 rounded-xl text-sm font-medium" autocomplete="off">
+                    <input type="text" id="target-username" placeholder="Username" data-i18n-placeholder="standesamt.usernamePlaceholder" class="input-dark w-full p-3 pl-8 rounded-xl text-sm font-medium" autocomplete="off">
                 </div>
                 
                 <select id="ring-select" class="input-dark w-full p-3 rounded-xl text-sm font-medium appearance-none">
-                    <option value="">-- Ring auswählen --</option>
+                    <option value="" data-i18n="standesamt.selectRingOption">-- Ring auswählen --</option>
                 </select>
                 
-                <button onclick="propose()" class="w-full bg-rose-600 text-white font-bold p-4 rounded-xl hover:bg-rose-500 transition shadow-lg shadow-rose-600/20 active:scale-95 flex items-center justify-center gap-2">
+                <button onclick="propose()" data-i18n="standesamt.proposeBtn" class="w-full bg-rose-600 text-white font-bold p-4 rounded-xl hover:bg-rose-500 transition shadow-lg shadow-rose-600/20 active:scale-95 flex items-center justify-center gap-2">
                     Auf die Knie gehen 🧎
                 </button>
             </div>
         </div>
 
         <div class="glass p-5 rounded-2xl shadow-xl">
-            <h2 class="text-sm uppercase text-rose-400 font-bold mb-4 tracking-wider flex items-center gap-2">
+            <h2 class="text-sm uppercase text-rose-400 font-bold mb-4 tracking-wider flex items-center gap-2" data-i18n="standesamt.openProposalsHeading">
                 💌 Offene Anträge
             </h2>
             <div id="incoming-list" class="space-y-3">
-                <p class="text-slate-500 text-sm text-center py-4">Lade Akten...</p>
+                <p class="text-slate-500 text-sm text-center py-4" data-i18n="standesamt.loadingFiles">Lade Akten...</p>
             </div>
         </div>
 
         <div class="glass p-5 rounded-2xl shadow-xl">
             <div class="flex justify-between items-start mb-4">
-                <h2 class="text-sm uppercase text-rose-400 font-bold tracking-wider flex items-center gap-2">
+                <h2 class="text-sm uppercase text-rose-400 font-bold tracking-wider flex items-center gap-2" data-i18n="standesamt.yourMarriagesHeading">
                     👪 Deine Ehen
                 </h2>
-                <div id="tax-badge" class="hidden bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded text-[10px] font-bold tracking-wider uppercase">
+                <div id="tax-badge" data-i18n="standesamt.taxClassBadge" class="hidden bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded text-[10px] font-bold tracking-wider uppercase">
                     Steuerklasse 3
                 </div>
             </div>
             
             <div id="spouses-list" class="space-y-3">
-                <p class="text-slate-500 text-sm text-center py-4">Lade Akten...</p>
+                <p class="text-slate-500 text-sm text-center py-4" data-i18n="standesamt.loadingFiles">Lade Akten...</p>
             </div>
         </div>
 
     </main>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_BASE = window.LIMO_API + '/api';
         const fetchOpts = { credentials: 'include', headers: { 'Content-Type': 'application/json' } };
+        let lastStatusData = null;
+
+        function renderStatusData(data) {
+            if (!data) return;
+            const loc = getLocale();
+
+            // Ringe ins Select laden (Auswahl beibehalten)
+            const select = document.getElementById('ring-select');
+            const prevVal = select.value;
+            select.innerHTML = `<option value="">${i18nT('standesamt.selectRingOption', null, '-- Ring auswählen --')}</option>`;
+            for (const [key, ring] of Object.entries(data.rings || {})) {
+                select.innerHTML += `<option value="${key}">${ring.icon} ${ring.name} - $${ring.price.toLocaleString(loc)}</option>`;
+            }
+            if (prevVal) select.value = prevVal;
+
+            // Anträge rendern
+            const inbox = document.getElementById('incoming-list');
+            inbox.innerHTML = '';
+            if (data.incoming.length === 0) {
+                inbox.innerHTML = `<p class="text-slate-500 text-sm text-center py-2 border border-dashed border-slate-700 rounded-lg">${i18nT('standesamt.noProposals', null, 'Niemand hat dir einen Antrag gemacht. 💔')}</p>`;
+            }
+            
+            data.incoming.forEach(p => {
+                const dateStr = new Date(p.createdAt).toLocaleDateString(loc);
+                const ringLine = i18nT('standesamt.ringDateLine', { icon: p.ringDetails.icon, name: p.ringDetails.name, date: dateStr }, `Ring: ${p.ringDetails.icon} ${p.ringDetails.name} • ${dateStr}`);
+                inbox.innerHTML += `
+                    <div class="bg-slate-800/50 border border-rose-500/30 p-4 rounded-xl relative overflow-hidden">
+                        <div class="absolute right-2 top-2 text-4xl opacity-10">💍</div>
+                        <p class="text-sm text-slate-300 mb-1">
+                            <strong class="text-white font-bold text-lg">${p.senderName}</strong> ${i18nT('standesamt.asksYou', null, 'fragt dich!')}
+                        </p>
+                        <p class="text-xs text-slate-400 font-mono mb-4">
+                            ${ringLine}
+                        </p>
+                        <div class="flex gap-2 relative z-10">
+                            <button onclick="respond('${p._id}', 'accept')" class="flex-1 bg-emerald-600/20 text-emerald-400 border border-emerald-600/50 py-2 rounded-lg font-bold text-sm hover:bg-emerald-600 hover:text-white transition active:scale-95">${i18nT('standesamt.acceptBtn', null, 'JA!')}</button>
+                            <button onclick="respond('${p._id}', 'decline')" class="flex-1 bg-slate-700 text-slate-300 border border-slate-600 py-2 rounded-lg font-bold text-sm hover:bg-rose-600 hover:text-white hover:border-rose-600 transition active:scale-95">${i18nT('standesamt.declineBtn', null, 'Nein')}</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Ehepartner rendern
+            const spousesList = document.getElementById('spouses-list');
+            spousesList.innerHTML = '';
+            
+            const taxBadge = document.getElementById('tax-badge');
+            if (data.spouses.length > 0) {
+                taxBadge.classList.remove('hidden');
+            } else {
+                taxBadge.classList.add('hidden');
+            }
+
+            if (data.spouses.length === 0) {
+                spousesList.innerHTML = `<p class="text-slate-500 text-sm text-center py-2 border border-dashed border-slate-700 rounded-lg">${i18nT('standesamt.happySingle', null, 'Du bist glücklicher Single. 🧘‍♂️')}</p>`;
+            }
+
+            data.spouses.forEach(s => {
+                const dateStr = new Date(s.date).toLocaleDateString(loc);
+                const spouseLine = i18nT('standesamt.spouseSinceLine', { ring: s.ring, date: dateStr }, `${s.ring} • Seit: ${dateStr}`);
+                spousesList.innerHTML += `
+                    <div class="bg-slate-800/50 border border-slate-700 p-4 rounded-xl flex justify-between items-center group hover:border-rose-500/50 transition">
+                        <div>
+                            <h3 class="text-white font-bold flex items-center gap-2">
+                                <span class="text-rose-500">💖</span> ${s.name}
+                            </h3>
+                            <p class="text-[11px] text-slate-400 font-mono mt-1">
+                                ${spouseLine}
+                            </p>
+                        </div>
+                        <button data-id="${s.id}" data-name="${encodeURIComponent(s.name || '')}" onclick="divorce(this.dataset.id, decodeURIComponent(this.dataset.name))" class="bg-rose-500/10 text-rose-400 border border-rose-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-600 hover:text-white transition active:scale-95 whitespace-nowrap">
+                            ${i18nT('standesamt.divorceBtn', null, 'Scheidung')}
+                        </button>
+                    </div>
+                `;
+            });
+        }
 
         async function loadData() {
+            fetch(`${API_BASE}/auth/me`, { credentials: 'include' })
+                .then(r => r.ok ? r.json() : null)
+                .then(u => { if (u) window.LIMO_I18N?.syncFromUser(u); })
+                .catch(() => {});
+
             try {
                 const res = await fetch(`${API_BASE}/standesamt/status`, fetchOpts);
                 if (!res.ok) {
-                    showToast("Bitte logge dich ein.", "error");
+                    showToast(i18nT('standesamt.pleaseLogin', null, 'Bitte logge dich ein.'), "error");
                     return;
                 }
                 const data = await res.json();
-
-                // Ringe ins Select laden
-                const select = document.getElementById('ring-select');
-                if (select.options.length <= 1) { 
-                    for (const [key, ring] of Object.entries(data.rings)) {
-                        select.innerHTML += `<option value="${key}">${ring.icon} ${ring.name} - $${ring.price.toLocaleString('de-DE')}</option>`;
-                    }
-                }
-
-                // Anträge rendern
-                const inbox = document.getElementById('incoming-list');
-                inbox.innerHTML = '';
-                if (data.incoming.length === 0) {
-                    inbox.innerHTML = '<p class="text-slate-500 text-sm text-center py-2 border border-dashed border-slate-700 rounded-lg">Niemand hat dir einen Antrag gemacht. 💔</p>';
-                }
-                
-                data.incoming.forEach(p => {
-                    const dateStr = new Date(p.createdAt).toLocaleDateString('de-DE');
-                    inbox.innerHTML += `
-                        <div class="bg-slate-800/50 border border-rose-500/30 p-4 rounded-xl relative overflow-hidden">
-                            <div class="absolute right-2 top-2 text-4xl opacity-10">💍</div>
-                            <p class="text-sm text-slate-300 mb-1">
-                                <strong class="text-white font-bold text-lg">${p.senderName}</strong> fragt dich!
-                            </p>
-                            <p class="text-xs text-slate-400 font-mono mb-4">
-                                Ring: ${p.ringDetails.icon} ${p.ringDetails.name} • ${dateStr}
-                            </p>
-                            <div class="flex gap-2 relative z-10">
-                                <button onclick="respond('${p._id}', 'accept')" class="flex-1 bg-emerald-600/20 text-emerald-400 border border-emerald-600/50 py-2 rounded-lg font-bold text-sm hover:bg-emerald-600 hover:text-white transition active:scale-95">JA!</button>
-                                <button onclick="respond('${p._id}', 'decline')" class="flex-1 bg-slate-700 text-slate-300 border border-slate-600 py-2 rounded-lg font-bold text-sm hover:bg-rose-600 hover:text-white hover:border-rose-600 transition active:scale-95">Nein</button>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                // Ehepartner rendern
-                const spousesList = document.getElementById('spouses-list');
-                spousesList.innerHTML = '';
-                
-                const taxBadge = document.getElementById('tax-badge');
-                if (data.spouses.length > 0) {
-                    taxBadge.classList.remove('hidden');
-                } else {
-                    taxBadge.classList.add('hidden');
-                }
-
-                if (data.spouses.length === 0) {
-                    spousesList.innerHTML = '<p class="text-slate-500 text-sm text-center py-2 border border-dashed border-slate-700 rounded-lg">Du bist glücklicher Single. 🧘‍♂️</p>';
-                }
-
-                data.spouses.forEach(s => {
-                    const dateStr = new Date(s.date).toLocaleDateString('de-DE');
-                    spousesList.innerHTML += `
-                        <div class="bg-slate-800/50 border border-slate-700 p-4 rounded-xl flex justify-between items-center group hover:border-rose-500/50 transition">
-                            <div>
-                                <h3 class="text-white font-bold flex items-center gap-2">
-                                    <span class="text-rose-500">💖</span> ${s.name}
-                                </h3>
-                                <p class="text-[11px] text-slate-400 font-mono mt-1">
-                                    ${s.ring} • Seit: ${dateStr}
-                                </p>
-                            </div>
-                            <button data-id="${s.id}" data-name="${encodeURIComponent(s.name || '')}" onclick="divorce(this.dataset.id, decodeURIComponent(this.dataset.name))" class="bg-rose-500/10 text-rose-400 border border-rose-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-600 hover:text-white transition active:scale-95 whitespace-nowrap">
-                                Scheidung
-                            </button>
-                        </div>
-                    `;
-                });
-
+                lastStatusData = data;
+                renderStatusData(data);
             } catch (e) {
-                showToast("Fehler beim Laden der Akten.", "error");
+                showToast(i18nT('standesamt.errLoadFiles', null, 'Fehler beim Laden der Akten.'), "error");
             }
         }
 
@@ -206,11 +228,10 @@
             const target = document.getElementById('target-username').value.trim();
             const ring = document.getElementById('ring-select').value;
             
-            if (!target || !ring) return showToast("Bitte wähle eine Person und einen Ring.", "error");
+            if (!target || !ring) return showToast(i18nT('standesamt.errSelectPersonRing', null, 'Bitte wähle eine Person und einen Ring.'), "error");
 
             const btn = document.querySelector('button[onclick="propose()"]');
-            const ogText = btn.innerHTML;
-            btn.innerHTML = `<span class="animate-spin">⏳</span> Kaufe Ring...`;
+            btn.innerHTML = `<span class="animate-spin">⏳</span> ${i18nT('standesamt.buyingRingBtn', null, 'Kaufe Ring...')}`;
             btn.disabled = true;
 
             try {
@@ -228,9 +249,9 @@
                     showToast(data.error, "error");
                 }
             } catch (e) { 
-                showToast("Der Ring ist ins Gulli gefallen.", "error"); 
+                showToast(i18nT('standesamt.errRingFell', null, 'Der Ring ist ins Gulli gefallen.'), "error"); 
             } finally {
-                btn.innerHTML = ogText;
+                btn.innerHTML = i18nT('standesamt.proposeBtn', null, 'Auf die Knie gehen 🧎');
                 btn.disabled = false;
             }
         }
@@ -249,12 +270,12 @@
                     showToast(data.error, "error");
                 }
             } catch (e) { 
-                showToast("Fehler bei der Antwort.", "error"); 
+                showToast(i18nT('standesamt.errRespond', null, 'Fehler bei der Antwort.'), "error"); 
             }
         }
 
         async function divorce(targetId, name) {
-            if (!confirm(`Willst du dich wirklich von ${name} scheiden lassen? Das kostet $25.000 Anwaltsgebühren und landet in den LNN News!`)) return;
+            if (!confirm(i18nT('standesamt.confirmDivorce', { name }, `Willst du dich wirklich von ${name} scheiden lassen? Das kostet $25.000 Anwaltsgebühren und landet in den LNN News!`))) return;
             
             try {
                 const res = await fetch(`${API_BASE}/standesamt/divorce`, {
@@ -269,7 +290,7 @@
                     showToast(data.error, "error");
                 }
             } catch (e) { 
-                showToast("Die Anwälte streiken.", "error"); 
+                showToast(i18nT('standesamt.errLawyersStrike', null, 'Die Anwälte streiken.'), "error"); 
             }
         }
 
@@ -285,6 +306,10 @@
                 setTimeout(() => toast.remove(), 300);
             }, 4000);
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (lastStatusData) renderStatusData(lastStatusData);
+        });
 
         window.onload = loadData;
     </script>
