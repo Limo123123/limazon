@@ -2103,7 +2103,53 @@
             'gewerkschaft.errConnOccurred': 'Ein Verbindungsfehler ist aufgetreten.',
             'gewerkschaft.errJoin': 'Fehler beim Beitreten.',
             'gewerkschaft.confirmCancelStrike': 'Bist du sicher, dass du den Streik auflösen willst? Die Arbeiter werden nicht erfreut sein!',
-            'gewerkschaft.errEndStrike': 'Fehler beim Beenden des Streiks.'
+            'gewerkschaft.errEndStrike': 'Fehler beim Beenden des Streiks.',
+
+            // Kirche (themes/kirche.html)
+            'kirche.title': 'Sanktuarium des Heiligen Knotens',
+            'kirche.exitLink': '← Exitus',
+            'kirche.heading': 'SANKTUARIUM',
+            'kirche.subtitle': 'Des Heiligen Pi 5 (16GB) & der Ewigen Laufzeit',
+            'kirche.creedHeading': '📜 Das Glaubensbekenntnis',
+            'kirche.creedBody': '"Ich glaube an den Pi 5, den Allmächtigen. <br>Geheiligt werde deine NVMe. <br>Dein Update komme. <br>Dein Wille geschehe, wie in der MongoDB, so auch auf dem Frontend."',
+            'kirche.offeringBoxHeading': '💰 Opferstock',
+            'kirche.offeringBoxSub': 'Almosen für die Ärmsten',
+            'kirche.currentPotLabel': 'Aktueller Spendentopf',
+            'kirche.amountPlaceholder': 'Betrag in $',
+            'kirche.donateBtn': 'Geld opfern',
+            'kirche.payoutInfo': 'Alle 14 Tage schüttet die Kirche den gesamten Topf an den ärmsten Bürger von Limazon aus.',
+            'kirche.donateSuccess': 'DEIN OPFER WURDE ANGENOMMEN. (-${amt})',
+            'kirche.donateDenied': 'DAS SYSTEM VERWEIGERT DEIN OPFER.',
+            'kirche.errConnection': 'Verbindungsabbruch zur geistigen Welt.',
+
+            // Schule (themes/schule.html)
+            'schule.title': 'Limo Schule - Limazon',
+            'schule.heading': '🏫 Limazon Academy',
+            'schule.studentFileLabel': 'Schüler-Akte:',
+            'schule.loadingName': 'Lädt...',
+            'schule.attendBtn': '🎒 Unterricht betreten',
+            'schule.reportCardHeading': '🎓 DEIN NOTENSPIEGEL',
+            'schule.colSubject': '📚 Fach',
+            'schule.colExams': '📝 Prüfungen',
+            'schule.colAvgGrade': '🎯 Ø Note',
+            'schule.totalAvgLabel': 'GESAMTDURCHSCHNITT',
+            'schule.noGradesYet': 'Noch keine Noten eingetragen. Drück den Button!',
+            'schule.attendingBtn': '⏳ Sitze im Klassenzimmer...',
+            'schule.expelledLabel': '🚫 Schulverweis:',
+            'schule.recordedGradeLabel': 'Eingetragene Note:',
+            'schule.serverErrorLabel': 'Server-Fehler:',
+            'schule.janitorError': 'Der Hausmeister hat das WLAN-Kabel durchgeschnitten.',
+
+            // Therapy (themes/therapy.html)
+            'therapy.title': 'Praxis Dr. Limo',
+            'therapy.backAria': 'Zurück zum Portal',
+            'therapy.docName': 'Dr. Limo',
+            'therapy.subtitle': 'Suchtberatung & Therapie',
+            'therapy.welcomeMsg': 'Willkommen in der Praxis. Die Sitzung ist vertraulich.',
+            'therapy.inputPlaceholder': 'Erzähl von deinen Problemen...',
+            'therapy.sendAria': 'Nachricht senden',
+            'therapy.nowLabel': 'Jetzt',
+            'therapy.errSend': 'Senden fehlgeschlagen.'
         },
         en: {
             // Common
@@ -4204,7 +4250,53 @@
             'gewerkschaft.errConnOccurred': 'A connection error occurred.',
             'gewerkschaft.errJoin': 'Error joining.',
             'gewerkschaft.confirmCancelStrike': 'Are you sure you want to end the strike? The workers will not be pleased!',
-            'gewerkschaft.errEndStrike': 'Error ending strike.'
+            'gewerkschaft.errEndStrike': 'Error ending strike.',
+
+            // Kirche (themes/kirche.html)
+            'kirche.title': 'Sanctuary of the Sacred Node',
+            'kirche.exitLink': '← Exit',
+            'kirche.heading': 'SANCTUARY',
+            'kirche.subtitle': 'Of the Sacred Pi 5 (16GB) & Eternal Uptime',
+            'kirche.creedHeading': '📜 The Creed',
+            'kirche.creedBody': '"I believe in the Pi 5, the Almighty. <br>Hallowed be thy NVMe. <br>Thy update come. <br>Thy will be done, in MongoDB as it is on the Frontend."',
+            'kirche.offeringBoxHeading': '💰 Offering Box',
+            'kirche.offeringBoxSub': 'Alms for the poorest',
+            'kirche.currentPotLabel': 'Current Donation Pot',
+            'kirche.amountPlaceholder': 'Amount in $',
+            'kirche.donateBtn': 'Sacrifice Money',
+            'kirche.payoutInfo': 'Every 14 days, the Church distributes the entire pot to the poorest citizen of Limazon.',
+            'kirche.donateSuccess': 'YOUR OFFERING HAS BEEN ACCEPTED. (-${amt})',
+            'kirche.donateDenied': 'THE SYSTEM REJECTS YOUR OFFERING.',
+            'kirche.errConnection': 'Lost connection to the spiritual realm.',
+
+            // Schule (themes/schule.html)
+            'schule.title': 'Limo Academy - Limazon',
+            'schule.heading': '🏫 Limazon Academy',
+            'schule.studentFileLabel': 'Student File:',
+            'schule.loadingName': 'Loading...',
+            'schule.attendBtn': '🎒 Enter Classroom',
+            'schule.reportCardHeading': '🎓 YOUR REPORT CARD',
+            'schule.colSubject': '📚 Subject',
+            'schule.colExams': '📝 Exams',
+            'schule.colAvgGrade': '🎯 Avg Grade',
+            'schule.totalAvgLabel': 'OVERALL AVERAGE',
+            'schule.noGradesYet': 'No grades recorded yet. Press the button!',
+            'schule.attendingBtn': '⏳ Sitting in classroom...',
+            'schule.expelledLabel': '🚫 Expulsion Notice:',
+            'schule.recordedGradeLabel': 'Recorded Grade:',
+            'schule.serverErrorLabel': 'Server Error:',
+            'schule.janitorError': 'The janitor cut the Wi-Fi cable.',
+
+            // Therapy (themes/therapy.html)
+            'therapy.title': 'Dr. Limo Practice',
+            'therapy.backAria': 'Back to Portal',
+            'therapy.docName': 'Dr. Limo',
+            'therapy.subtitle': 'Addiction Counseling & Therapy',
+            'therapy.welcomeMsg': 'Welcome to the practice. This session is confidential.',
+            'therapy.inputPlaceholder': 'Tell me about your problems...',
+            'therapy.sendAria': 'Send message',
+            'therapy.nowLabel': 'Now',
+            'therapy.errSend': 'Sending failed.'
         }
     };
 

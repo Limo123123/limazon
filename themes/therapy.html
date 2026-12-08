@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763430"></script>
-    <script src="/themes/js/security.js?v=1796763430"></script>
-    <script src="/themes/js/i18n.js?v=1796763430"></script>
-    <script src="/themes/js/limo-global.js?v=1796763430" data-page="therapy"></script>
+    <script src="/themes/js/config.js?v=1796763548"></script>
+    <script src="/themes/js/security.js?v=1796763548"></script>
+    <script src="/themes/js/i18n.js?v=1796763548"></script>
+    <script src="/themes/js/limo-global.js?v=1796763548" data-page="therapy"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praxis Dr. Limo</title>
+    <title data-i18n="therapy.title">Praxis Dr. Limo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -54,18 +54,18 @@
 <body>
 
     <header class="glass-header flex items-center p-4 sticky top-0 z-10">
-        <a href="../index.html" class="text-slate-400 hover:text-white mr-4 transition-colors">
+        <a href="../index.html" data-i18n-aria="therapy.backAria" aria-label="Zurück zum Portal" class="text-slate-400 hover:text-white mr-4 transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
         </a>
         <div class="w-10 h-10 bg-cyan-900 rounded-full flex items-center justify-center text-xl mr-3 border border-cyan-700">🛋️</div>
         <div>
-            <h1 class="font-bold text-lg leading-tight">Dr. Limo</h1>
-            <p class="text-xs text-cyan-400">Suchtberatung & Therapie</p>
+            <h1 class="font-bold text-lg leading-tight" data-i18n="therapy.docName">Dr. Limo</h1>
+            <p class="text-xs text-cyan-400" data-i18n="therapy.subtitle">Suchtberatung & Therapie</p>
         </div>
     </header>
 
     <div class="chat-container" id="chatBox">
-        <div class="text-center text-slate-500 text-xs my-4">Willkommen in der Praxis. Die Sitzung ist vertraulich.</div>
+        <div id="welcome-msg" data-i18n="therapy.welcomeMsg" class="text-center text-slate-500 text-xs my-4">Willkommen in der Praxis. Die Sitzung ist vertraulich.</div>
         </div>
 
     <div class="px-5 pb-2">
@@ -75,13 +75,20 @@
     </div>
 
     <div class="input-area">
-        <input type="text" id="messageInput" class="chat-input" placeholder="Erzähl von deinen Problemen..." autocomplete="off">
-        <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+        <input type="text" id="messageInput" class="chat-input" placeholder="Erzähl von deinen Problemen..." data-i18n-placeholder="therapy.inputPlaceholder" autocomplete="off">
+        <button id="sendBtn" class="send-btn" onclick="sendMessage()" data-i18n-aria="therapy.sendAria" aria-label="Nachricht senden">
             <svg class="w-5 h-5 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
         </button>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_BASE = window.LIMO_API;
         const chatBox = document.getElementById('chatBox');
         const messageInput = document.getElementById('messageInput');
@@ -90,6 +97,7 @@
         
         let currentUser = null;
         let lastMessageCount = 0;
+        let lastMessages = null;
         let pollInterval;
 
         // Start
@@ -109,6 +117,7 @@
                 const res = await fetch(`${API_BASE}/api/auth/me`, { credentials: 'include' });
                 if (!res.ok) throw new Error("Nicht eingeloggt");
                 currentUser = await res.json();
+                window.LIMO_I18N?.syncFromUser(currentUser);
             } catch (e) {
                 window.location.href = '../index.html';
             }
@@ -121,6 +130,7 @@
                 
                 if (data.messages && data.messages.length > lastMessageCount) {
                     lastMessageCount = data.messages.length;
+                    lastMessages = data.messages;
                     renderMessages(data.messages);
                     
                     // Wenn die letzte Nachricht vom Bot war, den Typing-Indikator verstecken
@@ -133,19 +143,20 @@
         }
 
         function renderMessages(messages) {
-            // Behalte die Willkommens-Nachricht (das erste Kind-Element)
-            const welcomeText = chatBox.children[0].outerHTML;
-            chatBox.innerHTML = welcomeText;
+            // Behalte die Willkommens-Nachricht mit aktuellem i18n Text
+            chatBox.innerHTML = `<div id="welcome-msg" data-i18n="therapy.welcomeMsg" class="text-center text-slate-500 text-xs my-4">${i18nT('therapy.welcomeMsg', null, 'Willkommen in der Praxis. Die Sitzung ist vertraulich.')}</div>`;
 
+            const loc = getLocale();
+            const docName = i18nT('therapy.docName', null, 'Dr. Limo');
             messages.forEach(msg => {
                 const isMe = msg.senderId === currentUser.userId;
-                const time = new Date(msg.timestamp).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                const time = new Date(msg.timestamp).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
                 
                 const div = document.createElement('div');
                 div.className = `msg ${isMe ? 'msg-user' : 'msg-doc'}`;
                 
                 // Falls es der Arzt ist, füge "Dr. Limo" als kleinen Namenstitel hinzu
-                const nameLabel = !isMe ? `<div class="text-[10px] text-cyan-400 font-bold mb-1">Dr. Limo</div>` : '';
+                const nameLabel = !isMe ? `<div class="text-[10px] text-cyan-400 font-bold mb-1">${docName}</div>` : '';
                 
                 div.innerHTML = `
                     ${nameLabel}
@@ -169,7 +180,7 @@
             // Lokale Nachricht rendern
             const tempDiv = document.createElement('div');
             tempDiv.className = 'msg msg-user';
-            tempDiv.innerHTML = `<div>${content}</div><div class="msg-time text-sky-200">Jetzt</div>`;
+            tempDiv.innerHTML = `<div>${content}</div><div class="msg-time text-sky-200">${i18nT('therapy.nowLabel', null, 'Jetzt')}</div>`;
             chatBox.appendChild(tempDiv);
             scrollToBottom();
 
@@ -186,7 +197,7 @@
                 // Das finale Laden passiert übers Polling
             } catch (e) {
                 typingIndicator.style.display = 'none';
-                alert("Senden fehlgeschlagen.");
+                alert(i18nT('therapy.errSend', null, 'Senden fehlgeschlagen.'));
             } finally {
                 sendBtn.disabled = false;
                 messageInput.focus();
@@ -201,6 +212,10 @@
         function startPolling() {
             pollInterval = setInterval(loadChat, 3000);
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (lastMessages) renderMessages(lastMessages);
+        });
     </script>
 </body>
 </html>

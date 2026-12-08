@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763430"></script>
-    <script src="/themes/js/security.js?v=1796763430"></script>
-    <script src="/themes/js/i18n.js?v=1796763430"></script>
-    <script src="/themes/js/limo-global.js?v=1796763430" data-page="schule"></script>
+    <script src="/themes/js/config.js?v=1796763548"></script>
+    <script src="/themes/js/security.js?v=1796763548"></script>
+    <script src="/themes/js/i18n.js?v=1796763548"></script>
+    <script src="/themes/js/limo-global.js?v=1796763548" data-page="schule"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limo Schule - Limazon</title>
+    <title data-i18n="schule.title">Limo Schule - Limazon</title>
     <style>
         :root {
             --bg-base: #090e11;
@@ -217,28 +217,28 @@
     <div class="container">
         <!-- HEADER -->
         <div class="header">
-            <h1>🏫 Limazon Academy</h1>
-            <p>Schüler-Akte: <span id="student-name" class="student-name">Lädt...</span></p>
+            <h1 data-i18n="schule.heading">🏫 Limazon Academy</h1>
+            <p><span data-i18n="schule.studentFileLabel">Schüler-Akte:</span> <span id="student-name" class="student-name" data-i18n="schule.loadingName">Lädt...</span></p>
         </div>
 
         <!-- ACTION -->
         <div class="action-panel">
-            <button class="btn-attend" onclick="attendClass()" id="btn-attend">🎒 Unterricht betreten</button>
+            <button class="btn-attend" onclick="attendClass()" id="btn-attend" data-i18n="schule.attendBtn">🎒 Unterricht betreten</button>
             <div id="event-box"></div>
         </div>
 
         <!-- ZEUGNIS -->
         <div class="zeugnis-panel">
             <div class="zeugnis-header">
-                <h2>🎓 DEIN NOTENSPIEGEL</h2>
+                <h2 data-i18n="schule.reportCardHeading">🎓 DEIN NOTENSPIEGEL</h2>
             </div>
             
             <table>
                 <thead>
                     <tr>
-                        <th>📚 Fach</th>
-                        <th>📝 Prüfungen</th>
-                        <th style="text-align: right;">🎯 Ø Note</th>
+                        <th data-i18n="schule.colSubject">📚 Fach</th>
+                        <th data-i18n="schule.colExams">📝 Prüfungen</th>
+                        <th style="text-align: right;" data-i18n="schule.colAvgGrade">🎯 Ø Note</th>
                     </tr>
                 </thead>
                 <tbody id="zeugnis-body">
@@ -257,14 +257,20 @@
             </table>
 
             <div class="zeugnis-footer">
-                <span>GESAMTDURCHSCHNITT</span>
+                <span data-i18n="schule.totalAvgLabel">GESAMTDURCHSCHNITT</span>
                 <span id="total-average" class="avg-number">-</span>
             </div>
         </div>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+
         const API_URL = window.LIMO_API + '/api'; 
+        let lastZeugnisData = null;
+        let lastEventState = null;
         
         // 1. Initialisierung und Auth-Check
         async function init() {
@@ -275,6 +281,7 @@
                     return;
                 }
                 const data = await res.json();
+                window.LIMO_I18N?.syncFromUser(data);
                 document.getElementById('student-name').innerText = data.username.toUpperCase();
                 
                 loadZeugnis();
@@ -283,56 +290,99 @@
             }
         }
 
+        function renderZeugnis(data) {
+            if (!data) return;
+            const tbody = document.getElementById('zeugnis-body');
+            tbody.innerHTML = '';
+
+            if (data.zeugnis.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color: #8696a0; background: transparent; padding: 40px;">${i18nT('schule.noGradesYet', null, 'Noch keine Noten eingetragen. Drück den Button!')}</td></tr>`;
+                document.getElementById('total-average').innerText = '-';
+                return;
+            }
+
+            data.zeugnis.forEach(fach => {
+                const tr = document.createElement('tr');
+                
+                let gradeHtml = '<span style="color: #5c6b73;">-</span>';
+                if (fach.average !== null) {
+                    let gradeClass = 'grade-ok';
+                    if (fach.average <= 2.5) gradeClass = 'grade-good';
+                    else if (fach.average >= 4.5) gradeClass = 'grade-bad';
+                    
+                    gradeHtml = `<span class="${gradeClass}">${fach.average}</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td>${fach.subject}</td>
+                    <td style="color: #8696a0;">${fach.count}</td>
+                    <td>${gradeHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Gesamtdurchschnitt färben
+            const avgEl = document.getElementById('total-average');
+            if (data.totalAverage !== null) {
+                let avgClass = 'grade-ok';
+                if (data.totalAverage <= 2.5) avgClass = 'grade-good';
+                else if (data.totalAverage >= 4.5) avgClass = 'grade-bad';
+                
+                avgEl.innerHTML = `<span class="${avgClass}">${data.totalAverage}</span>`;
+            } else {
+                avgEl.innerText = '-';
+            }
+        }
+
         // 2. Zeugnis laden
         async function loadZeugnis() {
             try {
                 const res = await fetch(`${API_URL}/school/zeugnis`, { credentials: 'include' });
                 const data = await res.json();
-                
-                const tbody = document.getElementById('zeugnis-body');
-                tbody.innerHTML = '';
-
-                if (data.zeugnis.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color: #8696a0; background: transparent; padding: 40px;">Noch keine Noten eingetragen. Drück den Button!</td></tr>';
-                    document.getElementById('total-average').innerText = '-';
-                    return;
-                }
-
-                data.zeugnis.forEach(fach => {
-                    const tr = document.createElement('tr');
-                    
-                    let gradeHtml = '<span style="color: #5c6b73;">-</span>';
-                    if (fach.average !== null) {
-                        let gradeClass = 'grade-ok';
-                        if (fach.average <= 2.5) gradeClass = 'grade-good';
-                        else if (fach.average >= 4.5) gradeClass = 'grade-bad';
-                        
-                        gradeHtml = `<span class="${gradeClass}">${fach.average}</span>`;
-                    }
-
-                    tr.innerHTML = `
-                        <td>${fach.subject}</td>
-                        <td style="color: #8696a0;">${fach.count}</td>
-                        <td>${gradeHtml}</td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-
-                // Gesamtdurchschnitt färben
-                const avgEl = document.getElementById('total-average');
-                if (data.totalAverage !== null) {
-                    let avgClass = 'grade-ok';
-                    if (data.totalAverage <= 2.5) avgClass = 'grade-good';
-                    else if (data.totalAverage >= 4.5) avgClass = 'grade-bad';
-                    
-                    avgEl.innerHTML = `<span class="${avgClass}">${data.totalAverage}</span>`;
-                } else {
-                    avgEl.innerText = '-';
-                }
-
+                lastZeugnisData = data;
+                renderZeugnis(data);
             } catch (err) {
                 console.error("Zeugnis Ladefehler:", err);
             }
+        }
+
+        function renderEventBox() {
+            if (!lastEventState) return;
+            const eventBox = document.getElementById('event-box');
+            eventBox.style.display = 'block';
+            eventBox.className = '';
+
+            if (lastEventState.kind === 'api_error') {
+                eventBox.classList.add('event-error');
+                eventBox.innerHTML = `<strong>${i18nT('schule.expelledLabel', null, '🚫 Schulverweis:')}</strong><br>${lastEventState.error}`;
+                return;
+            }
+            if (lastEventState.kind === 'network_error') {
+                eventBox.classList.add('event-error');
+                eventBox.innerHTML = `<strong>${i18nT('schule.serverErrorLabel', null, 'Server-Fehler:')}</strong> ${i18nT('schule.janitorError', null, 'Der Hausmeister hat das WLAN-Kabel durchgeschnitten.')}`;
+                return;
+            }
+
+            const data = lastEventState.data;
+            let cssClass = 'event-task'; // Default
+            if (data.eventType === 'hit') cssClass = 'event-hit';
+            if (data.eventType === 'late') cssClass = 'event-late';
+            if (data.eventType === 'free') cssClass = 'event-free';
+            if (data.eventType === 'trip') cssClass = 'event-free'; // Casino Ausflug = Blau
+            if (data.eventType === 'ppp') cssClass = 'event-task';  // Viral gehen = Grün
+
+            eventBox.classList.add(cssClass);
+            
+            let gradeText = '';
+            if (data.grade !== null) {
+                let gColor = '#f1c40f'; // Gelb
+                if (data.grade <= 2) gColor = '#2ecc71'; // Grün
+                if (data.grade >= 5) gColor = '#ff4757'; // Rot
+                
+                gradeText = `<div class="grade-badge">${i18nT('schule.recordedGradeLabel', null, 'Eingetragene Note:')} <span style="color: ${gColor};">${data.grade}</span></div>`;
+            }
+            
+            eventBox.innerHTML = `<div>${data.message}</div> ${gradeText}`;
         }
 
         // 3. Am Unterricht teilnehmen
@@ -341,7 +391,7 @@
             const eventBox = document.getElementById('event-box');
             
             btn.disabled = true;
-            btn.innerText = "⏳ Sitze im Klassenzimmer...";
+            btn.innerText = i18nT('schule.attendingBtn', null, '⏳ Sitze im Klassenzimmer...');
             eventBox.style.display = 'none';
             eventBox.className = '';
 
@@ -353,34 +403,13 @@
                 });
 
                 const data = await res.json();
-                
-                eventBox.style.display = 'block';
 
                 if (!res.ok) {
-                    // Cooldown oder Fehler
-                    eventBox.classList.add('event-error');
-                    eventBox.innerHTML = `<strong>🚫 Schulverweis:</strong><br>${data.error}`;
+                    lastEventState = { kind: 'api_error', error: data.error };
+                    renderEventBox();
                 } else {
-                    // Erfolgreiches Event
-                    let cssClass = 'event-task'; // Default
-                    if (data.eventType === 'hit') cssClass = 'event-hit';
-                    if (data.eventType === 'late') cssClass = 'event-late';
-                    if (data.eventType === 'free') cssClass = 'event-free';
-                    if (data.eventType === 'trip') cssClass = 'event-free'; // Casino Ausflug = Blau
-                    if (data.eventType === 'ppp') cssClass = 'event-task';  // Viral gehen = Grün
-
-                    eventBox.classList.add(cssClass);
-                    
-                    let gradeText = '';
-                    if (data.grade !== null) {
-                        let gColor = '#f1c40f'; // Gelb
-                        if (data.grade <= 2) gColor = '#2ecc71'; // Grün
-                        if (data.grade >= 5) gColor = '#ff4757'; // Rot
-                        
-                        gradeText = `<div class="grade-badge">Eingetragene Note: <span style="color: ${gColor};">${data.grade}</span></div>`;
-                    }
-                    
-                    eventBox.innerHTML = `<div>${data.message}</div> ${gradeText}`;
+                    lastEventState = { kind: 'success', data };
+                    renderEventBox();
 
                     // Zeugnis neu laden, um die neue Note live anzuzeigen
                     if (data.grade !== null) {
@@ -388,14 +417,18 @@
                     }
                 }
             } catch (err) {
-                eventBox.style.display = 'block';
-                eventBox.classList.add('event-error');
-                eventBox.innerHTML = `<strong>Server-Fehler:</strong> Der Hausmeister hat das WLAN-Kabel durchgeschnitten.`;
+                lastEventState = { kind: 'network_error' };
+                renderEventBox();
             } finally {
                 btn.disabled = false;
-                btn.innerText = "🎒 Unterricht betreten";
+                btn.innerText = i18nT('schule.attendBtn', null, '🎒 Unterricht betreten');
             }
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (lastZeugnisData) renderZeugnis(lastZeugnisData);
+            if (lastEventState) renderEventBox();
+        });
 
         init();
     </script>
