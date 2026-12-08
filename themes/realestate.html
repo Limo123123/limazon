@@ -3,10 +3,10 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796757226"></script>
-    <script src="/themes/js/security.js?v=1796757226"></script>
-    <script src="/themes/js/i18n.js?v=1796757226"></script>
-    <script src="/themes/js/limo-global.js?v=1796757226" data-page="realestate"></script>
+    <script src="/themes/js/config.js?v=1796757411"></script>
+    <script src="/themes/js/security.js?v=1796757411"></script>
+    <script src="/themes/js/i18n.js?v=1796757411"></script>
+    <script src="/themes/js/limo-global.js?v=1796757411" data-page="realestate"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -87,15 +87,15 @@
     <div class="max-w-6xl mx-auto">
         <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
             <div>
-                <a href="/index.html"
+                <a href="/index.html" data-i18n="realestate.backPortal"
                     class="text-[10px] text-blue-400 hover:text-blue-300 tracking-widest uppercase font-bold transition-colors">←
                     Zurück zum Portal</a>
-                <h1 class="text-4xl md:text-6xl font-bold text-white mt-2 tracking-tighter">Immobilien<span
+                <h1 class="text-4xl md:text-6xl font-bold text-white mt-2 tracking-tighter" data-i18n-html="realestate.headingHtml">Immobilien<span
                         class="text-blue-500">.</span></h1>
             </div>
             <div class="glass-panel px-8 py-4 rounded-2xl border-t border-white/10 flex items-center gap-4">
                 <div>
-                    <span class="text-[10px] text-gray-500 uppercase font-black block tracking-widest">Verfügbares
+                    <span class="text-[10px] text-gray-500 uppercase font-black block tracking-widest" data-i18n="realestate.availableCapital">Verfügbares
                         Kapital</span>
                     <span id="user-balance" class="text-2xl md:text-3xl font-black text-white">$0.00</span>
                 </div>
@@ -107,14 +107,14 @@
 
         <div id="invites-section" class="hidden mb-12">
             <h2 class="text-xl font-bold text-yellow-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <span>✉️</span> Neue WG-Einladungen
+                <span>✉️</span> <span data-i18n="realestate.newInvites">Neue WG-Einladungen</span>
             </h2>
             <div id="invites-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             </div>
         </div>
 
         <div id="my-home-section" class="hidden mb-16">
-            <h2 class="text-xl font-bold text-blue-400 uppercase tracking-widest mb-4">Aktueller Wohnsitz</h2>
+            <h2 class="text-xl font-bold text-blue-400 uppercase tracking-widest mb-4" data-i18n="realestate.currentResidence">Aktueller Wohnsitz</h2>
             <div
                 class="glass-panel p-6 md:p-10 rounded-3xl border-l-4 border-blue-500 flex flex-col lg:flex-row gap-10 items-center relative overflow-hidden">
                 <div id="my-home-icon" class="text-9xl p-8 bg-black/40 rounded-3xl shadow-inner relative z-10">🏡</div>
@@ -122,8 +122,8 @@
                 <div class="flex-1 relative z-10 w-full">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <h3 id="my-home-name" class="text-4xl font-black text-white mb-1">Laden...</h3>
-                            <p id="my-home-role-badge"
+                            <h3 id="my-home-name" class="text-4xl font-black text-white mb-1" data-i18n="common.loading">Laden...</h3>
+                            <p id="my-home-role-badge" data-i18n="realestate.roleBadge"
                                 class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-blue-500/20 text-blue-400 border border-blue-500/30">
                                 Rolle</p>
                         </div>
@@ -133,29 +133,29 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="bg-black/30 p-4 rounded-2xl border border-white/5">
-                            <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Tresor-Schutz</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1" data-i18n="realestate.vaultProtection">Tresor-Schutz</span>
                             <span id="my-home-protection" class="text-2xl font-black text-green-400">0%</span>
                         </div>
                         <div class="bg-black/30 p-4 rounded-2xl border border-white/5">
-                            <span
+                            <span data-i18n="realestate.regenBonus"
                                 class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Regenerations-Bonus</span>
                             <span id="my-home-energy" class="text-2xl font-black text-yellow-400">x1.0</span>
                         </div>
                         <div class="bg-black/30 p-4 rounded-2xl border border-white/5">
-                            <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Miete p.P. / 24h</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1" data-i18n="realestate.rentPerPerson">Miete p.P. / 24h</span>
                             <span id="my-home-rent" class="text-2xl font-black text-red-400">$0</span>
                         </div>
                     </div>
 
                     <div id="owner-actions-container" class="hidden mt-6 flex gap-4">
-                        <button onclick="sellHouse()"
+                        <button onclick="sellHouse()" data-i18n="realestate.sellHouseBtn"
                             class="px-6 py-2 bg-orange-600 hover:bg-orange-500 border border-orange-400 text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-orange-900/20">
                             🏠 Immobilie an Makler verkaufen (75% Erstattung)
                         </button>
                     </div>
 
                     <div id="leave-btn-container" class="hidden mt-6">
-                        <button onclick="removeUser()"
+                        <button onclick="removeUser()" data-i18n="realestate.leaveWgBtn"
                             class="px-6 py-2 bg-red-900/30 hover:bg-red-900/50 border border-red-500/50 text-red-200 text-xs font-bold rounded-xl transition-all">Auszug
                             aus der WG bestätigen</button>
                     </div>
@@ -164,7 +164,7 @@
                 <div id="wg-management"
                     class="hidden w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-white/10 pt-8 lg:pt-0 lg:pl-10 relative z-10">
                     <h4 class="font-bold text-white mb-4 flex items-center justify-between">
-                        <span>👥 Mitbewohner</span>
+                        <span data-i18n="realestate.roommatesTitle">👥 Mitbewohner</span>
                         <span id="slots-info" class="text-[10px] bg-white/5 px-2 py-1 rounded text-gray-400">Slots:
                             0/0</span>
                     </h4>
@@ -173,11 +173,11 @@
                     </div>
 
                     <div class="bg-black/40 p-4 rounded-2xl border border-white/5">
-                        <span class="text-[10px] text-gray-500 uppercase font-bold block mb-2">Jemanden einladen</span>
+                        <span class="text-[10px] text-gray-500 uppercase font-bold block mb-2" data-i18n="realestate.inviteSomeone">Jemanden einladen</span>
                         <div class="flex gap-2">
-                            <input type="text" id="invite-username" placeholder="Spielername..."
+                            <input type="text" id="invite-username" placeholder="Spielername..." data-i18n-placeholder="realestate.playerNamePlaceholder"
                                 class="input-holo flex-1 px-4 py-2 rounded-xl text-sm">
-                            <button onclick="inviteRoommate()"
+                            <button onclick="inviteRoommate()" data-i18n="realestate.sendBtn"
                                 class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-bold uppercase transition-all shadow-lg shadow-blue-900/20">Senden</button>
                         </div>
                     </div>
@@ -186,7 +186,7 @@
         </div>
 
         <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-white border-l-4 border-blue-600 pl-4">Immobilienmarkt</h2>
+            <h2 class="text-2xl font-bold text-white border-l-4 border-blue-600 pl-4" data-i18n="realestate.marketTitle">Immobilienmarkt</h2>
             <div class="text-xs text-gray-500 font-mono">Real Estate Protocol v2.1</div>
         </div>
 
@@ -196,6 +196,7 @@
 
     <script>
         const API_BASE_URL = window.LIMO_API;
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
 
         async function fetchAuth(url, options = {}) {
             options.credentials = 'include';
@@ -219,6 +220,7 @@
                 const meRes = await fetchAuth(`${API_BASE_URL}/api/auth/me`);
                 if (meRes.ok) {
                     const user = await meRes.json();
+                    window.LIMO_I18N?.syncFromUser(user);
                     document.getElementById('user-balance').innerText = `$${user.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
                     window.currentUserId = user.userId;
                 }
@@ -255,20 +257,20 @@
                         
                         <div class="space-y-2 mb-8">
                             <div class="flex justify-between text-[11px] uppercase tracking-widest font-bold">
-                                <span class="text-gray-500">🛡️ Tresor-Schutz</span>
+                                <span class="text-gray-500">${i18nT('realestate.marketVault', '🛡️ Tresor-Schutz')}</span>
                                 <span class="text-green-400">${Math.round(h.protection * 100)}%</span>
                             </div>
                             <div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
                                 <div class="bg-green-500 h-full" style="width: ${h.protection * 100}%"></div>
                             </div>
                             <div class="flex justify-between text-[11px] uppercase tracking-widest font-bold pt-2">
-                                <span class="text-gray-500">👥 Max. Bewohner</span>
-                                <span class="text-blue-400">${h.maxRoommates + 1} Personen</span>
+                                <span class="text-gray-500">${i18nT('realestate.marketMaxResidents', '👥 Max. Bewohner')}</span>
+                                <span class="text-blue-400">${i18nT('realestate.personsCount', `${h.maxRoommates + 1} Personen`, { count: h.maxRoommates + 1 })}</span>
                             </div>
                         </div>
 
                         <button onclick="buyHouse('${h.id}')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl transition-all shadow-lg shadow-blue-900/20 uppercase tracking-widest text-xs">
-                            Erwerben: $${h.price.toLocaleString()}
+                            ${i18nT('realestate.buyBtn', `Erwerben: $${h.price.toLocaleString()}`, { price: h.price.toLocaleString() })}
                         </button>
                     </div>
                 `;
@@ -296,7 +298,7 @@
             document.getElementById('my-home-rent').innerText = `$${splitRent.toLocaleString()}`;
 
             const roleEl = document.getElementById('my-home-role-badge');
-            roleEl.innerText = data.isOwner ? "Eigentümer" : "Mitbewohner";
+            roleEl.innerText = data.isOwner ? i18nT('realestate.ownerRole', "Eigentümer") : i18nT('realestate.roommateRole', "Mitbewohner");
             roleEl.className = data.isOwner ?
                 "inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-yellow-500/20 text-yellow-400 border border-yellow-500/30" :
                 "inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-blue-500/20 text-blue-400 border border-blue-500/30";
@@ -305,18 +307,18 @@
                 document.getElementById('wg-management').classList.remove('hidden');
                 document.getElementById('leave-btn-container').classList.add('hidden');
                 document.getElementById('owner-actions-container').classList.remove('hidden');
-                document.getElementById('slots-info').innerText = `Besetzt: ${data.roommates.length} / ${details.maxRoommates}`;
+                document.getElementById('slots-info').innerText = i18nT('realestate.slotsUsed', `Besetzt: ${data.roommates.length} / ${details.maxRoommates}`, { used: data.roommates.length, max: details.maxRoommates });
 
                 const rList = document.getElementById('roommate-list');
                 rList.innerHTML = '';
                 if (data.roommates.length === 0) {
-                    rList.innerHTML = '<p class="text-xs text-gray-600 py-4 text-center">Keine Untermieter vorhanden.</p>';
+                    rList.innerHTML = `<p class="text-xs text-gray-600 py-4 text-center">${i18nT('realestate.noRoommates', 'Keine Untermieter vorhanden.')}</p>`;
                 } else {
                     data.roommates.forEach(r => {
                         rList.innerHTML += `
                             <div class="bg-white/5 px-4 py-3 rounded-xl text-xs flex justify-between items-center text-white border border-white/5 group">
                                 <span class="font-bold">@${r.username}</span>
-                                <button onclick="removeUser('${r._id}')" class="opacity-0 group-hover:opacity-100 transition-opacity text-red-500 hover:text-red-400 font-black tracking-widest uppercase text-[10px]">Kick</button>
+                                <button onclick="removeUser('${r._id}')" class="opacity-0 group-hover:opacity-100 transition-opacity text-red-500 hover:text-red-400 font-black tracking-widest uppercase text-[10px]">${i18nT('realestate.kickBtn', 'Kick')}</button>
                             </div>`;
                     });
                 }
@@ -340,19 +342,19 @@
                 list.innerHTML += `
                     <div class="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-center border-l-4 border-yellow-500 gap-4 bg-yellow-500/5">
                         <div class="text-center sm:text-left">
-                            <p class="text-sm font-bold text-white">Einladung von <span class="text-yellow-400">@${inv.ownerName}</span></p>
-                            <p class="text-xs text-gray-500">Möchtest du in das Objekt "${inv.houseName}" einziehen?</p>
+                            <p class="text-sm font-bold text-white">${i18nT('realestate.inviteFromHtml', `Einladung von <span class="text-yellow-400">@${inv.ownerName}</span>`, { owner: inv.ownerName })}</p>
+                            <p class="text-xs text-gray-500">${i18nT('realestate.inviteMoveIn', `Möchtest du in das Objekt "${inv.houseName}" einziehen?`, { house: inv.houseName })}</p>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="respondInvite('${inv._id}', 'accept')" class="bg-green-600 hover:bg-green-500 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all">Einziehen</button>
-                            <button onclick="respondInvite('${inv._id}', 'decline')" class="bg-white/10 hover:bg-white/20 text-gray-300 px-5 py-2 rounded-xl text-xs font-bold transition-all">Ablehnen</button>
+                            <button onclick="respondInvite('${inv._id}', 'accept')" class="bg-green-600 hover:bg-green-500 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all">${i18nT('realestate.acceptInvite', 'Einziehen')}</button>
+                            <button onclick="respondInvite('${inv._id}', 'decline')" class="bg-white/10 hover:bg-white/20 text-gray-300 px-5 py-2 rounded-xl text-xs font-bold transition-all">${i18nT('realestate.declineInvite', 'Ablehnen')}</button>
                         </div>
                     </div>`;
             });
         }
 
         async function buyHouse(houseId) {
-            if (!confirm("Immobilie kaufen? Dein aktueller Wohnsitz wird automatisch gekündigt/verkauft.")) return;
+            if (!confirm(i18nT('realestate.confirmBuy', "Immobilie kaufen? Dein aktueller Wohnsitz wird automatisch gekündigt/verkauft."))) return;
             const res = await fetchAuth(`${API_BASE_URL}/api/realestate/buy`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -388,7 +390,7 @@
         }
 
         async function sellHouse() {
-            if (!confirm("Möchtest du dein Haus wirklich verkaufen? Du erhältst 75% des Kaufpreises zurück. Deine Mitbewohner werden sofort obdachlos!")) return;
+            if (!confirm(i18nT('realestate.confirmSell', "Möchtest du dein Haus wirklich verkaufen? Du erhältst 75% des Kaufpreises zurück. Deine Mitbewohner werden sofort obdachlos!"))) return;
 
             try {
                 const res = await fetchAuth(`${API_BASE_URL}/api/realestate/sell`, { method: 'POST' });
@@ -403,7 +405,7 @@
         }
 
         async function removeUser(targetUserId = null) {
-            const msg = targetUserId ? "Diesen Mitbewohner wirklich vor die Tür setzen?" : "Möchtest du die WG wirklich verlassen?";
+            const msg = targetUserId ? i18nT('realestate.confirmKick', "Diesen Mitbewohner wirklich vor die Tür setzen?") : i18nT('realestate.confirmLeave', "Möchtest du die WG wirklich verlassen?");
             if (!confirm(msg)) return;
 
             const res = await fetchAuth(`${API_BASE_URL}/api/realestate/wg/remove`, {
@@ -412,7 +414,7 @@
                 body: JSON.stringify({ targetUserId })
             });
             if (res.ok) location.reload();
-            else showLocalAlert("Fehler beim WG-Update", true);
+            else showLocalAlert(i18nT('realestate.wgUpdateError', "Fehler beim WG-Update"), true);
         }
     </script></body>
 
