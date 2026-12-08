@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763548"></script>
-    <script src="/themes/js/security.js?v=1796763548"></script>
-    <script src="/themes/js/i18n.js?v=1796763548"></script>
-    <script src="/themes/js/limo-global.js?v=1796763548" data-page="wanted"></script>
+    <script src="/themes/js/config.js?v=1796763820"></script>
+    <script src="/themes/js/security.js?v=1796763820"></script>
+    <script src="/themes/js/i18n.js?v=1796763820"></script>
+    <script src="/themes/js/limo-global.js?v=1796763820" data-page="wanted"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
-    <title>Limazon Bounty Hub</title>
+    <title data-i18n="wanted.title">Limazon Bounty Hub</title>
     <style>
         :root {
             --bg: #0d1117; --panel: #161b22; --border: #30363d;
@@ -49,31 +49,40 @@
 <body>
 
     <div class="header">
-        <h1>Dead or Alive</h1>
-        <p>Gerechtigkeit ist teuer, aber Rache ist unbezahlbar.</p>
+        <h1 data-i18n="wanted.heading">Dead or Alive</h1>
+        <p data-i18n="wanted.subtitle">Gerechtigkeit ist teuer, aber Rache ist unbezahlbar.</p>
     </div>
 
     <div class="grid">
         <div class="main-content">
-            <h2 style="color: var(--blue);">Most Wanted (Globale Liste)</h2>
+            <h2 style="color: var(--blue);" data-i18n="wanted.mostWantedHeading">Most Wanted (Globale Liste)</h2>
             <div id="bountyList" class="poster-list">
                 </div>
         </div>
 
         <div class="sidebar">
             <div class="sidebar-box">
-                <h2>Deine Rechnung offen</h2>
-                <p style="font-size: 11px; color: #8b949e;">Die letzten 3 Diebe, die dich beklaut haben:</p>
+                <h2 data-i18n="wanted.openScoreHeading">Deine Rechnung offen</h2>
+                <p style="font-size: 11px; color: #8b949e;" data-i18n="wanted.recentThievesSub">Die letzten 3 Diebe, die dich beklaut haben:</p>
                 <div id="attackerList">
                     </div>
             </div>
             
-            <a href="/index.html" style="color: var(--blue); text-decoration: none; display: block; margin-top: 20px; font-size: 14px;">← Zurück zum Hauptmenü</a>
+            <a href="/index.html" style="color: var(--blue); text-decoration: none; display: block; margin-top: 20px; font-size: 14px;" data-i18n="wanted.backMain">← Zurück zum Hauptmenü</a>
         </div>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N && window.LIMO_I18N.getLang && window.LIMO_I18N.getLang() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_BASE = window.LIMO_API + '/api';
+        let lastBountiesData = null;
+        let lastAttackersData = null;
 
         function escapeHtml(str) {
             if (!str) return '';
@@ -83,64 +92,82 @@
         }
 
         async function init() {
+            try {
+                const meRes = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+                if (meRes.ok) {
+                    const meData = await meRes.json();
+                    window.LIMO_I18N?.syncFromUser(meData);
+                }
+            } catch (_) { /* ignore */ }
             loadMostWanted();
             loadRecentAttackers();
         }
 
+        function renderMostWanted() {
+            if (!lastBountiesData) return;
+            const list = document.getElementById('bountyList');
+            const loc = getLocale();
+            if (!lastBountiesData.bounties || lastBountiesData.bounties.length === 0) {
+                list.innerHTML = `<p class="empty">${i18nT('wanted.emptyBounties')}</p>`;
+                return;
+            }
+
+            list.innerHTML = lastBountiesData.bounties.map(b => `
+                <div class="poster">
+                    <div class="label">${i18nT('wanted.posterBadge')}</div>
+                    <div class="avatar">👤</div>
+                    <h3>${escapeHtml(b.username)}</h3>
+                    <div class="amount">$${Number(b.pool || 0).toLocaleString(loc)}</div>
+                    <div class="attacker-info">${i18nT('wanted.lastIncreased', { date: new Date(b.updatedAt).toLocaleDateString(loc) })}</div>
+                    <button style="margin-top:10px; width: 100%;" data-target-id="${b.targetUserId}" data-username="${encodeURIComponent(b.username || '')}" onclick="quickBounty(this.dataset.targetId, decodeURIComponent(this.dataset.username))">${i18nT('wanted.raiseBountyBtn')}</button>
+                </div>
+            `).join('');
+        }
+
         // 1. Most Wanted laden
         async function loadMostWanted() {
-            const list = document.getElementById('bountyList');
             try {
                 const res = await fetch(`${API_BASE}/bounty/most-wanted`);
-                const data = await res.json();
-                
-                if (data.bounties.length === 0) {
-                    list.innerHTML = '<p class="empty">Momentan sind keine Kopfgelder ausgesetzt. Limazon ist (zu) friedlich.</p>';
-                    return;
-                }
-
-                list.innerHTML = data.bounties.map(b => `
-                    <div class="poster">
-                        <div class="label">Wanted</div>
-                        <div class="avatar">👤</div>
-                        <h3>${escapeHtml(b.username)}</h3>
-                        <div class="amount">$${b.pool.toLocaleString()}</div>
-                        <div class="attacker-info">Zuletzt erhöht: ${new Date(b.updatedAt).toLocaleDateString()}</div>
-                        <button style="margin-top:10px; width: 100%;" data-target-id="${b.targetUserId}" data-username="${encodeURIComponent(b.username || '')}" onclick="quickBounty(this.dataset.targetId, decodeURIComponent(this.dataset.username))">Kopfgeld erhöhen</button>
-                    </div>
-                `).join('');
+                lastBountiesData = await res.json();
+                renderMostWanted();
             } catch (e) { console.error(e); }
+        }
+
+        function renderRecentAttackers() {
+            if (!lastAttackersData) return;
+            const list = document.getElementById('attackerList');
+            const loc = getLocale();
+
+            if (!lastAttackersData.attackers || lastAttackersData.attackers.length === 0) {
+                list.innerHTML = `<p class="empty">${i18nT('wanted.emptyAttackers')}</p>`;
+                return;
+            }
+
+            list.innerHTML = [...lastAttackersData.attackers].reverse().map(a => `
+                <div class="attacker-item">
+                    <div class="attacker-name">${escapeHtml(a.name)}</div>
+                    <div class="attacker-info">${i18nT('wanted.stoleAmount', { amt: Number(a.amount || 0).toLocaleString(loc) })}</div>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="amt-${a.id}" placeholder="${i18nT('wanted.amountPlaceholder')}" min="1000" value="5000">
+                        <button data-id="${a.id}" data-name="${encodeURIComponent(a.name || '')}" onclick="placeBounty(this.dataset.id, decodeURIComponent(this.dataset.name))">${i18nT('wanted.placeBtn')}</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         // 2. Eigene Angreifer laden
         async function loadRecentAttackers() {
-            const list = document.getElementById('attackerList');
             try {
                 const res = await fetch(`${API_BASE}/bounty/attackers`, { credentials: 'include' });
-                const data = await res.json();
-
-                if (!data.attackers || data.attackers.length === 0) {
-                    list.innerHTML = '<p class="empty">Bisher wurdest du nicht ausgeraubt. Glückspilz!</p>';
-                    return;
-                }
-
-                list.innerHTML = data.attackers.reverse().map(a => `
-                    <div class="attacker-item">
-                        <div class="attacker-name">${escapeHtml(a.name)}</div>
-                        <div class="attacker-info">Hat dir $${a.amount.toLocaleString()} geklaut</div>
-                        <div style="display: flex; gap: 5px;">
-                            <input type="number" id="amt-${a.id}" placeholder="Betrag" min="1000" value="5000">
-                            <button data-id="${a.id}" data-name="${encodeURIComponent(a.name || '')}" onclick="placeBounty(this.dataset.id, decodeURIComponent(this.dataset.name))">Setzen</button>
-                        </div>
-                    </div>
-                `).join('');
+                lastAttackersData = await res.json();
+                renderRecentAttackers();
             } catch (e) { console.error(e); }
         }
 
         // 3. Kopfgeld setzen
         async function placeBounty(targetId, name) {
             const amount = document.getElementById(`amt-${targetId}`).value;
-            if (!confirm(`Möchtest du wirklich $${amount} Kopfgeld auf ${name} aussetzen?`)) return;
+            if (!confirm(i18nT('wanted.confirmPlace', { amt: amount, name }))) return;
 
             try {
                 const res = await fetch(`${API_BASE}/bounty/place`, {
@@ -152,18 +179,18 @@
                 const result = await res.json();
                 
                 if (result.error) {
-                    alert("Fehler: " + result.error);
+                    alert(i18nT('wanted.errPrefix') + result.error);
                 } else {
                     alert(result.message);
                     loadMostWanted();
                     loadRecentAttackers();
                 }
-            } catch (e) { alert("Serverfehler"); }
+            } catch (e) { alert(i18nT('wanted.errServer')); }
         }
 
         // Hilfsfunktion für Erhöhung in der Liste
         function quickBounty(id, name) {
-            const amt = prompt(`Wie viel Kopfgeld möchtest du auf ${name} zusätzlich aussetzen? (Min. 1000)`, "5000");
+            const amt = prompt(i18nT('wanted.promptQuickBounty', { name }), "5000");
             if (amt) {
                 // Ein Dummy-Element-ID-Trick um placeBounty wiederzuverwenden
                 const tempInput = document.createElement('input');
@@ -174,6 +201,11 @@
                 document.body.removeChild(tempInput);
             }
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            renderMostWanted();
+            renderRecentAttackers();
+        });
 
         init();
     </script>

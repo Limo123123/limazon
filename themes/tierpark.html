@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763548"></script>
-    <script src="/themes/js/security.js?v=1796763548"></script>
-    <script src="/themes/js/i18n.js?v=1796763548"></script>
-    <script src="/themes/js/limo-global.js?v=1796763548" data-page="tierpark"></script>
+    <script src="/themes/js/config.js?v=1796763820"></script>
+    <script src="/themes/js/security.js?v=1796763820"></script>
+    <script src="/themes/js/i18n.js?v=1796763820"></script>
+    <script src="/themes/js/limo-global.js?v=1796763820" data-page="tierpark"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Limazon Tierpark</title>
+    <title data-i18n="tierpark.title">Limazon Tierpark</title>
     <script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -46,63 +46,90 @@
     <header class="py-6 flex justify-between items-center z-10 border-b border-slate-800 mb-6">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span class="text-emerald-500">🌳</span> Tierpark
+                <span class="text-emerald-500">🌳</span> <span data-i18n="tierpark.heading">Tierpark</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1">Lass deine Tiere auf der Wiese spielen</p>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="tierpark.subtitle">Lass deine Tiere auf der Wiese spielen</p>
         </div>
-        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg">Zurück</button>
+        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg" data-i18n="tierpark.backBtn">Zurück</button>
     </header>
 
     <main class="flex-grow space-y-6 z-0">
         
         <div class="glass p-5 rounded-2xl shadow-xl">
-            <h2 class="text-sm uppercase text-emerald-400 font-bold mb-4 tracking-wider flex items-center gap-2">
+            <h2 class="text-sm uppercase text-emerald-400 font-bold mb-4 tracking-wider flex items-center gap-2" data-i18n="tierpark.entranceHeading">
                 🎟️ Park-Eingang
             </h2>
             
             <select id="pet-select" class="w-full bg-slate-900 border border-slate-700 text-white p-3 rounded-xl text-sm mb-4 focus:outline-none focus:border-emerald-500 transition font-medium appearance-none">
-                <option value="">Lade deine Tiere...</option>
+                <option value="" data-i18n="tierpark.loadingPets">Lade deine Tiere...</option>
             </select>
             
             <div class="flex gap-3">
                 <button onclick="sendToPark()" class="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-500 transition shadow-lg shadow-emerald-600/20 active:scale-95 text-sm flex justify-center items-center gap-2">
-                    <span>🐾</span> Reinlassen
+                    <span>🐾</span> <span data-i18n="tierpark.letInBtn">Reinlassen</span>
                 </button>
                 <button onclick="callHome()" class="flex-1 bg-rose-500/20 text-rose-400 border border-rose-500/50 font-bold py-3 rounded-xl hover:bg-rose-500 hover:text-white transition active:scale-95 text-sm flex justify-center items-center gap-2">
-                    <span>🏠</span> Heim rufen
+                    <span>🏠</span> <span data-i18n="tierpark.callHomeBtn">Heim rufen</span>
                 </button>
             </div>
         </div>
 
         <div class="glass p-5 rounded-2xl shadow-xl">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-sm uppercase text-emerald-400 font-bold tracking-wider">Live-Wiese</h2>
+                <h2 class="text-sm uppercase text-emerald-400 font-bold tracking-wider" data-i18n="tierpark.liveMeadow">Live-Wiese</h2>
                 <button onclick="observeAnimals()" class="bg-blue-500/20 text-blue-400 border border-blue-500/50 text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-blue-500 hover:text-white transition active:scale-95 flex items-center gap-1">
-                    <span>👀</span> Beobachten
+                    <span>👀</span> <span data-i18n="tierpark.observeBtn">Beobachten</span>
                 </button>
             </div>
             
             <div id="park-wiese" class="park-wiese rounded-xl min-h-[250px] p-5 flex flex-wrap gap-4 justify-center items-center relative overflow-hidden border border-green-700/50">
                 <p class="text-green-900 font-bold text-lg drop-shadow-sm flex items-center gap-2">
-                    <span class="animate-spin">⏳</span> Lade Park...
+                    <span class="animate-spin">⏳</span> <span data-i18n="tierpark.loadingPark">Lade Park...</span>
                 </p>
             </div>
         </div>
 
         <div class="glass p-5 rounded-2xl shadow-xl">
-            <h2 class="text-sm uppercase text-emerald-400 font-bold mb-4 tracking-wider flex items-center gap-2">
+            <h2 class="text-sm uppercase text-emerald-400 font-bold mb-4 tracking-wider flex items-center gap-2" data-i18n="tierpark.parkRadioHeading">
                 📻 Park-Funk
             </h2>
             <div id="event-log" class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 max-h-48 overflow-y-auto hide-scroll text-sm font-mono space-y-3">
-                <p class="text-slate-500 text-center py-2">Warte auf Ereignisse...</p>
+                <p class="text-slate-500 text-center py-2" data-i18n="tierpark.waitingEvents">Warte auf Ereignisse...</p>
             </div>
         </div>
 
     </main>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N && window.LIMO_I18N.getLang && window.LIMO_I18N.getLang() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_BASE = window.LIMO_API + '/api';
         const fetchOpts = { credentials: 'include', headers: { 'Content-Type': 'application/json' } };
+        let lastMyPets = null;
+        let lastParkPets = null;
+
+        function renderMyPetsDropdown() {
+            if (lastMyPets === null) return;
+            const select = document.getElementById('pet-select');
+            const prevVal = select.value;
+            if (!lastMyPets || lastMyPets.length === 0) {
+                select.innerHTML = `<option value="">${i18nT('tierpark.noPetsOwned')}</option>`;
+                select.disabled = true;
+                return;
+            }
+            select.innerHTML = `<option value="">${i18nT('tierpark.selectPetOption')}</option>`;
+            lastMyPets.forEach(pet => {
+                const status = pet.isDying ? ' ' + i18nT('tierpark.petVeryHungry') : ' ' + i18nT('tierpark.petFullPct', { pct: pet.hunger });
+                select.innerHTML += `<option value="${pet.id}">${pet.icon} ${pet.name}${status}</option>`;
+            });
+            select.disabled = false;
+            if (prevVal) select.value = prevVal;
+        }
 
         // 1. Eigene Tiere für das Dropdown laden
         async function loadMyPetsForDropdown() {
@@ -110,41 +137,30 @@
             try {
                 const res = await fetch(`${API_BASE}/pets/my`, fetchOpts);
                 const { pets } = await res.json();
-
-                if (!pets || pets.length === 0) {
-                    select.innerHTML = '<option value="">Du besitzt keine Tiere.</option>';
-                    select.disabled = true;
-                    return;
-                }
-
-                select.innerHTML = '<option value="">-- Wähle ein Tier aus --</option>';
-                pets.forEach(pet => {
-                    const status = pet.isDying ? ' (Sehr Hungrig!)' : ` (${pet.hunger}% Satt)`;
-                    select.innerHTML += `<option value="${pet.id}">${pet.icon} ${pet.name} ${status}</option>`;
-                });
-                select.disabled = false;
+                lastMyPets = pets || [];
+                renderMyPetsDropdown();
             } catch (e) {
-                select.innerHTML = '<option value="">Fehler beim Laden.</option>';
+                select.innerHTML = `<option value="">${i18nT('tierpark.errLoading')}</option>`;
             }
         }
 
         // 2. Tier in den Park schicken
         async function sendToPark() {
             const petId = document.getElementById('pet-select').value;
-            if (!petId) return alert("Bitte wähle zuerst ein Tier aus!");
+            if (!petId) return alert(i18nT('tierpark.alertSelectPet'));
 
             try {
                 const resEquip = await fetch(`${API_BASE}/pets/equip`, { ...fetchOpts, method: 'POST', body: JSON.stringify({ petId }) });
-                if (!resEquip.ok) return alert("Fehler beim Ausrüsten des Tiers.");
+                if (!resEquip.ok) return alert(i18nT('tierpark.errEquipPet'));
 
                 const resToggle = await fetch(`${API_BASE}/park/toggle`, { ...fetchOpts, method: 'POST' });
                 const data = await resToggle.json();
                 
                 if(resToggle.ok) {
-                    alert("Erfolg: Dein Tier ist jetzt auf der Wiese!");
+                    alert(i18nT('tierpark.sentToParkSuccess'));
                     loadPark(); 
                 } else alert(data.error);
-            } catch (e) { alert("Verbindung fehlgeschlagen."); }
+            } catch (e) { alert(i18nT('tierpark.errConnFailed')); }
         }
 
         // 3. Tier zurückholen
@@ -157,10 +173,33 @@
                     if (data.inPark === true) {
                         await fetch(`${API_BASE}/park/toggle`, { ...fetchOpts, method: 'POST' });
                     }
-                    alert("Dein Tier wurde nach Hause geholt!");
+                    alert(i18nT('tierpark.calledHomeSuccess'));
                     loadPark();
                 } else alert(data.error);
-            } catch (e) { alert("Fehler beim Zurückrufen."); }
+            } catch (e) { alert(i18nT('tierpark.errCallHome')); }
+        }
+
+        function renderPark() {
+            if (lastParkPets === null) return;
+            const wiese = document.getElementById('park-wiese');
+            if (lastParkPets.length === 0) {
+                wiese.innerHTML = `<p class="text-green-900 font-bold text-center">${i18nT('tierpark.parkEmptyHtml')}</p>`;
+                return;
+            }
+
+            wiese.innerHTML = '';
+            lastParkPets.forEach(p => {
+                // Zufälliges Delay für die Float-Animation, damit sie nicht synchron hüpfen
+                const delay = (Math.random() * 2).toFixed(2);
+                
+                wiese.innerHTML += `
+                    <div class="bg-white/95 text-slate-900 p-3 rounded-2xl text-center w-24 shadow-xl border-b-4 border-slate-300 animate-float" style="animation-delay: ${delay}s">
+                        <span class="text-4xl block mb-1 drop-shadow-md">${p.petIcon}</span>
+                        <div class="text-[11px] font-bold truncate leading-tight">${p.petName}</div>
+                        <div class="text-[9px] text-slate-500 truncate uppercase tracking-wider mt-1">${p.username}</div>
+                    </div>
+                `;
+            });
         }
 
         // 4. Die Wiese laden
@@ -168,28 +207,10 @@
             const wiese = document.getElementById('park-wiese');
             try {
                 const res = await fetch(`${API_BASE}/park/pets`, fetchOpts);
-                const pets = await res.json();
-
-                if (pets.length === 0) {
-                    wiese.innerHTML = '<p class="text-green-900 font-bold text-center">Der Park ist leer.<br><span class="text-sm font-normal opacity-80">Schick ein Tier rein!</span></p>';
-                    return;
-                }
-
-                wiese.innerHTML = '';
-                pets.forEach(p => {
-                    // Zufälliges Delay für die Float-Animation, damit sie nicht synchron hüpfen
-                    const delay = (Math.random() * 2).toFixed(2);
-                    
-                    wiese.innerHTML += `
-                        <div class="bg-white/95 text-slate-900 p-3 rounded-2xl text-center w-24 shadow-xl border-b-4 border-slate-300 animate-float" style="animation-delay: ${delay}s">
-                            <span class="text-4xl block mb-1 drop-shadow-md">${p.petIcon}</span>
-                            <div class="text-[11px] font-bold truncate leading-tight">${p.petName}</div>
-                            <div class="text-[9px] text-slate-500 truncate uppercase tracking-wider mt-1">${p.username}</div>
-                        </div>
-                    `;
-                });
+                lastParkPets = await res.json();
+                renderPark();
             } catch (e) {
-                wiese.innerHTML = '<p class="text-red-800 font-bold">Störung im Park.</p>';
+                wiese.innerHTML = `<p class="text-red-800 font-bold">${i18nT('tierpark.parkDisturbance')}</p>`;
             }
         }
 
@@ -202,14 +223,17 @@
                 
                 if(res.ok) {
                     if(data.message.includes("komplett leer") && isAuto) return;
-                    if(log.innerHTML.includes("Warte auf Ereignisse")) log.innerHTML = '';
+                    if(log.dataset.hasEvents !== '1') {
+                        log.innerHTML = '';
+                        log.dataset.hasEvents = '1';
+                    }
 
                     const entry = document.createElement('div');
                     entry.className = 'border-b border-slate-800/50 pb-3 flex gap-3 items-start animate-[fadeIn_0.3s_ease-out]';
                     entry.innerHTML = `
                         <span class="text-2xl mt-1">${data.icon || '🐾'}</span>
                         <div>
-                            <span class="text-emerald-400 text-[10px] font-bold tracking-wider">[${new Date().toLocaleTimeString()}]</span>
+                            <span class="text-emerald-400 text-[10px] font-bold tracking-wider">[${new Date().toLocaleTimeString(getLocale())}]</span>
                             <p class="text-slate-300 mt-0.5 leading-snug">${data.message}</p>
                         </div>
                     `;
@@ -220,12 +244,20 @@
                     if(!isAuto) alert(data.error); 
                 }
             } catch (e) { 
-                if(!isAuto) alert("Du konntest nichts erkennen."); 
+                if(!isAuto) alert(i18nT('tierpark.couldNotObserve')); 
             }
         }
 
         // Start-Logik mit Random-Events
-        window.onload = () => {
+        window.onload = async () => {
+            try {
+                const meRes = await fetch(`${API_BASE}/auth/me`, { credentials: 'include' });
+                if (meRes.ok) {
+                    const meData = await meRes.json();
+                    window.LIMO_I18N?.syncFromUser(meData);
+                }
+            } catch (_) { /* ignore */ }
+
             loadMyPetsForDropdown();
             loadPark();
             
@@ -237,6 +269,11 @@
                 if (Math.random() > 0.5) observeAnimals(true);
             }, 30000);
         };
+
+        window.addEventListener('limazon:languagechange', () => {
+            renderMyPetsDropdown();
+            renderPark();
+        });
     </script>
 </body>
 </html>

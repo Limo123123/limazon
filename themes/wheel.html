@@ -3,14 +3,14 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763548"></script>
-    <script src="/themes/js/security.js?v=1796763548"></script>
-    <script src="/themes/js/i18n.js?v=1796763548"></script>
-    <script src="/themes/js/limo-global.js?v=1796763548" data-page="wheel"></script>
+    <script src="/themes/js/config.js?v=1796763820"></script>
+    <script src="/themes/js/security.js?v=1796763820"></script>
+    <script src="/themes/js/i18n.js?v=1796763820"></script>
+    <script src="/themes/js/limo-global.js?v=1796763820" data-page="wheel"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limazon Glücksräder mit Winwheel.js</title>
+    <title data-i18n="wheel.title">Limazon Glücksräder mit Winwheel.js</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -44,16 +44,16 @@
 <body class="bg-gray-200 font-roboto">
 
     <header class="bg-purple-600 p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
-        <a href="limazon.html" class="text-white text-xl font-bold hover:text-yellow-300">Zurück zu Limazon</a>
-        <div class="text-white text-2xl font-bold">Glücksrad Paradies</div>
+        <a href="limazon.html" class="text-white text-xl font-bold hover:text-yellow-300" data-i18n="wheel.backLimazon">Zurück zu Limazon</a>
+        <div class="text-white text-2xl font-bold" data-i18n="wheel.brandTitle">Glücksrad Paradies</div>
         <div class="flex items-center space-x-2 md:space-x-4">
-            <div id="wheel-user-info" class="text-white text-sm md:text-base">Hallo, <span id="wheel-customer-name" class="font-semibold">Gast</span><span id="wheel-user-tokens-display" class="ml-2 hidden">(<i class="fas fa-coins text-yellow-300"></i> <span id="wheel-user-tokens">0</span> Tokens)</span></div>
+            <div id="wheel-user-info" class="text-white text-sm md:text-base"><span data-i18n="wheel.helloPrefix">Hallo, </span><span id="wheel-customer-name" class="font-semibold">Gast</span><span id="wheel-user-tokens-display" class="ml-2 hidden">(<i class="fas fa-coins text-yellow-300"></i> <span id="wheel-user-tokens">0</span> <span data-i18n="wheel.tokensSuffix">Tokens</span>)</span></div>
             <div id="wheel-auth-buttons">
-                <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm" onclick="openAuthModal('login')">Login</button>
-                <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm" onclick="openAuthModal('register')">Registrieren</button>
+                <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm" onclick="openAuthModal('login')" data-i18n="wheel.loginBtn">Login</button>
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm" onclick="openAuthModal('register')" data-i18n="wheel.registerBtn">Registrieren</button>
             </div>
             <div id="wheel-user-actions" class="hidden">
-                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm" onclick="logout()">Logout</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm" onclick="logout()" data-i18n="wheel.logoutBtn">Logout</button>
             </div>
         </div>
     </header>
@@ -61,42 +61,42 @@
     <main class="p-4">
         <div id="main-content-wheels" class="hidden">
             <div class="mb-6 flex justify-center space-x-4">
-                <button id="tab-public-wheels" class="px-4 py-2 bg-blue-500 text-white rounded hover:opacity-80" onclick="showView('public')">Öffentliche Räder</button>
-                <button id="tab-my-wheels" class="px-4 py-2 bg-gray-500 text-white rounded hover:opacity-80" onclick="showView('my')">Meine Räder</button>
-                <button id="tab-create-wheel" class="px-4 py-2 bg-green-500 text-white rounded hover:opacity-80" onclick="showView('create')">Neues Rad erstellen</button>
+                <button id="tab-public-wheels" class="px-4 py-2 bg-blue-500 text-white rounded hover:opacity-80" onclick="showView('public')" data-i18n="wheel.tabPublic">Öffentliche Räder</button>
+                <button id="tab-my-wheels" class="px-4 py-2 bg-gray-500 text-white rounded hover:opacity-80" onclick="showView('my')" data-i18n="wheel.tabMy">Meine Räder</button>
+                <button id="tab-create-wheel" class="px-4 py-2 bg-green-500 text-white rounded hover:opacity-80" onclick="showView('create')" data-i18n="wheel.tabCreate">Neues Rad erstellen</button>
             </div>
             <div class="mb-4 flex justify-center">
-                <input type="text" id="share-code-input" placeholder="Share-Code eingeben..." class="p-2 border rounded-l">
-                <button onclick="loadSharedWheel()" class="bg-yellow-500 text-black p-2 rounded-r hover:bg-yellow-600">Rad per Code öffnen</button>
+                <input type="text" id="share-code-input" data-i18n-placeholder="wheel.shareCodePlaceholder" placeholder="Share-Code eingeben..." class="p-2 border rounded-l">
+                <button onclick="loadSharedWheel()" class="bg-yellow-500 text-black p-2 rounded-r hover:bg-yellow-600" data-i18n="wheel.openSharedBtn">Rad per Code öffnen</button>
             </div>
             <div id="view-public-wheels" class="view-container">
-                <h2 class="text-xl font-bold mb-3">Öffentliche Glücksräder</h2>
+                <h2 class="text-xl font-bold mb-3" data-i18n="wheel.publicHeading">Öffentliche Glücksräder</h2>
                 <div id="public-wheels-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
             <div id="view-my-wheels" class="view-container hidden">
-                <h2 class="text-xl font-bold mb-3">Meine Glücksräder</h2>
+                <h2 class="text-xl font-bold mb-3" data-i18n="wheel.myHeading">Meine Glücksräder</h2>
                 <div id="my-wheels-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
             <div id="view-create-wheels" class="view-container hidden bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
-                <h2 id="wheel-form-title" class="text-xl font-bold mb-4">Neues Glücksrad erstellen</h2>
+                <h2 id="wheel-form-title" class="text-xl font-bold mb-4" data-i18n="wheel.createHeading">Neues Glücksrad erstellen</h2>
                 <input type="hidden" id="wheel-edit-id">
-                <div class="mb-3"><label for="wheel-name" class="block text-sm font-medium text-gray-700">Name (3-50 Z.):</label><input type="text" id="wheel-name" class="mt-1 block w-full p-2 border rounded-md shadow-sm" maxlength="50" required></div>
-                <div class="mb-3"><label for="wheel-description" class="block text-sm font-medium text-gray-700">Beschreibung:</label><textarea id="wheel-description" rows="2" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></textarea></div>
-                <div class="mb-3"><label for="wheel-spin-cost" class="block text-sm font-medium text-gray-700">Kosten/Dreh:</label><input type="number" id="wheel-spin-cost" value="1" min="0" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></div>
-                <div class="mb-3"><label for="wheel-creation-cost" class="block text-sm font-medium text-gray-700">Erstellkosten:</label><input type="number" id="wheel-creation-cost" value="0" min="0" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></div>
-                <div class="mb-3"><label class="flex items-center"><input type="checkbox" id="wheel-is-public" class="form-checkbox h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"><span class="ml-2 text-sm text-gray-700">Öffentliches Rad</span></label></div>
-                <h3 class="text-md font-semibold mb-2 mt-4">Segmente (min. 2, max. 12)</h3>
+                <div class="mb-3"><label for="wheel-name" class="block text-sm font-medium text-gray-700" data-i18n="wheel.labelName">Name (3-50 Z.):</label><input type="text" id="wheel-name" class="mt-1 block w-full p-2 border rounded-md shadow-sm" maxlength="50" required></div>
+                <div class="mb-3"><label for="wheel-description" class="block text-sm font-medium text-gray-700" data-i18n="wheel.labelDesc">Beschreibung:</label><textarea id="wheel-description" rows="2" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></textarea></div>
+                <div class="mb-3"><label for="wheel-spin-cost" class="block text-sm font-medium text-gray-700" data-i18n="wheel.labelSpinCost">Kosten/Dreh:</label><input type="number" id="wheel-spin-cost" value="1" min="0" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></div>
+                <div class="mb-3"><label for="wheel-creation-cost" class="block text-sm font-medium text-gray-700" data-i18n="wheel.labelCreationCost">Erstellkosten:</label><input type="number" id="wheel-creation-cost" value="0" min="0" class="mt-1 block w-full p-2 border rounded-md shadow-sm"></div>
+                <div class="mb-3"><label class="flex items-center"><input type="checkbox" id="wheel-is-public" class="form-checkbox h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500"><span class="ml-2 text-sm text-gray-700" data-i18n="wheel.labelPublic">Öffentliches Rad</span></label></div>
+                <h3 class="text-md font-semibold mb-2 mt-4" data-i18n="wheel.segmentsHeading">Segmente (min. 2, max. 12)</h3>
                 <div id="wheel-segments-editor" class="space-y-3"></div>
-                <button type="button" onclick="addWheelSegmentField()" class="mt-3 text-sm bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">Segment +</button>
+                <button type="button" onclick="addWheelSegmentField()" class="mt-3 text-sm bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded" data-i18n="wheel.addSegmentBtn">Segment +</button>
                 <div class="mt-6 flex justify-end space-x-3">
-                    <button type="button" onclick="cancelWheelEdit()" class="px-4 py-2 border rounded-md text-sm">Abbrechen</button>
-                    <button type="button" id="save-wheel-button" onclick="saveWheel()" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm text-white bg-purple-600 hover:bg-purple-700">Speichern</button>
+                    <button type="button" onclick="cancelWheelEdit()" class="px-4 py-2 border rounded-md text-sm" data-i18n="wheel.cancelBtn">Abbrechen</button>
+                    <button type="button" id="save-wheel-button" onclick="saveWheel()" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm text-white bg-purple-600 hover:bg-purple-700" data-i18n="wheel.saveBtn">Speichern</button>
                 </div>
                 <p id="wheel-form-message" class="text-sm mt-3"></p>
             </div>
         </div>
         <div id="login-prompt-wheels" class="text-center mt-10">
-            <p class="text-lg text-gray-700">Bitte anmelden.</p>
+            <p class="text-lg text-gray-700" data-i18n="wheel.pleaseLogin">Bitte anmelden.</p>
         </div>
     </main>
 
@@ -105,9 +105,9 @@
             <button class="absolute top-2 right-3 text-gray-600 hover:text-red-600 text-2xl" onclick="closeAuthModal()">×</button>
             <h2 id="auth-modal-title" class="text-2xl font-bold mb-6 text-center">Login</h2>
             <form id="auth-form" onsubmit="handleAuthFormSubmit(event)">
-                <div class="mb-4"><label for="auth-username" class="block text-sm font-medium text-gray-700 mb-1">Benutzername</label><input type="text" id="auth-username" name="username" required class="w-full px-3 py-2 border rounded-md shadow-sm"></div>
-                <div class="mb-6"><label for="auth-password" class="block text-sm font-medium text-gray-700 mb-1">Passwort</label><input type="password" id="auth-password" name="password" required class="w-full px-3 py-2 border rounded-md shadow-sm"></div>
-                <div class="mb-4"><label class="flex items-center"><input type="checkbox" id="auth-remember-me" name="rememberMe" class="form-checkbox"><span class="ml-2 text-sm text-gray-600">Angemeldet bleiben</span></label></div>
+                <div class="mb-4"><label for="auth-username" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="wheel.labelUsername">Benutzername</label><input type="text" id="auth-username" name="username" required class="w-full px-3 py-2 border rounded-md shadow-sm"></div>
+                <div class="mb-6"><label for="auth-password" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="wheel.labelPassword">Passwort</label><input type="password" id="auth-password" name="password" required class="w-full px-3 py-2 border rounded-md shadow-sm"></div>
+                <div class="mb-4"><label class="flex items-center"><input type="checkbox" id="auth-remember-me" name="rememberMe" class="form-checkbox"><span class="ml-2 text-sm text-gray-600" data-i18n="wheel.rememberMe">Angemeldet bleiben</span></label></div>
                 <p id="auth-error-message" class="text-red-500 text-sm mb-4 hidden"></p>
                 <button id="auth-submit-button" type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded flex items-center justify-center"><span class="button-text">Login</span><span class="button-spinner hidden"></span></button>
             </form>
@@ -122,83 +122,87 @@
             <div class="relative w-[320px] h-[320px] mx-auto">
                 <div class="wheel-canvas-pointer"></div>
                 <canvas id="wheelCanvas" width="320" height="320" class="block">
-                    <p>Canvas nicht unterstützt.</p>
+                    <p data-i18n="wheel.canvasUnsupported">Canvas nicht unterstützt.</p>
                 </canvas>
             </div>
-            <p class="mt-4 text-sm">Kosten pro Dreh: <span id="wheel-spin-modal-cost">?</span> Tokens</p>
-            <button id="wheel-spin-button" onclick="spinTheWheel()" class="mt-6 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full text-lg disabled:opacity-50"><i class="fas fa-sync-alt mr-2"></i>DREHEN!</button>
+            <p class="mt-4 text-sm"><span data-i18n="wheel.spinModalCostPre">Kosten pro Dreh: </span><span id="wheel-spin-modal-cost">?</span><span data-i18n="wheel.spinModalCostPost"> Tokens</span></p>
+            <button id="wheel-spin-button" onclick="spinTheWheel()" class="mt-6 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full text-lg disabled:opacity-50"><i class="fas fa-sync-alt mr-2"></i><span data-i18n="wheel.spinBtn">DREHEN!</span></button>
             <p id="wheel-spin-result-message" class="text-lg font-semibold mt-6"></p>
         </div>
     </div>
 
     <div id="share-code-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden z-[100]">
         <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md text-center">
-            <h2 class="text-xl font-bold mb-4">Glücksrad teilen</h2>
-            <p class="mb-2">Teile diesen Code:</p>
+            <h2 class="text-xl font-bold mb-4" data-i18n="wheel.shareModalTitle">Glücksrad teilen</h2>
+            <p class="mb-2" data-i18n="wheel.shareModalSubtitle">Teile diesen Code:</p>
             <input type="text" id="share-code-display" readonly class="w-full p-2 border rounded bg-gray-100 text-center font-mono mb-3">
-            <button onclick="copyShareCode()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mb-4">Kopieren</button><br>
-            <button onclick="document.getElementById('share-code-modal').classList.add('hidden')" class="text-sm text-gray-600 hover:text-gray-800">Schließen</button>
+            <button onclick="copyShareCode()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded mb-4" data-i18n="wheel.copyBtn">Kopieren</button><br>
+            <button onclick="document.getElementById('share-code-modal').classList.add('hidden')" class="text-sm text-gray-600 hover:text-gray-800" data-i18n="wheel.closeBtn">Schließen</button>
         </div>
     </div>
     <div id="toast-container" class="fixed bottom-0 right-0 p-4 space-y-2 z-[200]"></div>
 
-    <footer class="mt-12 text-center text-gray-500 text-sm">
+    <footer class="mt-12 text-center text-gray-500 text-sm" data-i18n="wheel.footerText">
         © 2025 Limazon Universe
     </footer>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
         const WHEELS_LOG_PREFIX = "[Wheels FE]";
         const WHEELS_API_URL = window.LIMO_API + `/api`;
         let wheelLoggedInUser = null, currentAuthModeWheels = 'login', currentOpenWheelData = null, currentEditWheelId = null, theWheel = null, wheelSpinning = false;
+        let lastPublicWheels = null, lastMyWheels = null;
 
-        function updateWheelLoginStatusUI() { const c = document.getElementById('wheel-customer-name'), tD = document.getElementById('wheel-user-tokens-display'), t = document.getElementById('wheel-user-tokens'), aB = document.getElementById('wheel-auth-buttons'), uA = document.getElementById('wheel-user-actions'), mC = document.getElementById('main-content-wheels'), lP = document.getElementById('login-prompt-wheels'); if (wheelLoggedInUser) { c && (c.textContent = wheelLoggedInUser.username); t && (t.textContent = wheelLoggedInUser.tokens || 0); tD && tD.classList.remove('hidden'); aB && aB.classList.add('hidden'); uA && uA.classList.remove('hidden'); mC && mC.classList.remove('hidden'); lP && lP.classList.add('hidden') } else { c && (c.textContent = 'Gast'); tD && tD.classList.add('hidden'); aB && aB.classList.remove('hidden'); uA && uA.classList.add('hidden'); mC && mC.classList.add('hidden'); lP && lP.classList.remove('hidden') } }
-        async function checkWheelLoginStatus() { try { const r = await fetch(`${WHEELS_API_URL}/auth/me`, { credentials: 'include' }); wheelLoggedInUser = r.ok ? await r.json() : null } catch (e) { console.error(`${WHEELS_LOG_PREFIX} LS Error:`, e); wheelLoggedInUser = null } updateWheelLoginStatusUI() }
-        function openAuthModal(m = 'login') { currentAuthModeWheels = m; const o = document.getElementById('auth-modal'), t = o.querySelector('#auth-modal-title'), s = o.querySelector('#auth-submit-button'), bT = s.querySelector('.button-text'), sp = s.querySelector('.button-spinner'), swT = o.querySelector('#auth-switch-text'), swB = o.querySelector('#auth-switch-button'), eE = o.querySelector('#auth-error-message'); o.querySelector('#auth-username').value = ''; o.querySelector('#auth-password').value = ''; o.querySelector('#auth-remember-me').checked = false; eE.classList.add('hidden'); eE.textContent = ''; s.disabled = false; sp.classList.add('hidden'); if (m === 'login') { t.textContent = 'Login'; bT.textContent = 'Login'; swT.textContent = 'Noch kein Konto? '; swB.textContent = 'Registrieren' } else { t.textContent = 'Registrieren'; bT.textContent = 'Registrieren'; swT.textContent = 'Konto vorhanden? '; swB.textContent = 'Einloggen' } o.classList.remove('hidden') }
+        function updateWheelLoginStatusUI() { const c = document.getElementById('wheel-customer-name'), tD = document.getElementById('wheel-user-tokens-display'), t = document.getElementById('wheel-user-tokens'), aB = document.getElementById('wheel-auth-buttons'), uA = document.getElementById('wheel-user-actions'), mC = document.getElementById('main-content-wheels'), lP = document.getElementById('login-prompt-wheels'); if (wheelLoggedInUser) { c && (c.textContent = wheelLoggedInUser.username); t && (t.textContent = wheelLoggedInUser.tokens || 0); tD && tD.classList.remove('hidden'); aB && aB.classList.add('hidden'); uA && uA.classList.remove('hidden'); mC && mC.classList.remove('hidden'); lP && lP.classList.add('hidden') } else { c && (c.textContent = i18nT('wheel.guest')); tD && tD.classList.add('hidden'); aB && aB.classList.remove('hidden'); uA && uA.classList.add('hidden'); mC && mC.classList.add('hidden'); lP && lP.classList.remove('hidden') } }
+        async function checkWheelLoginStatus() { try { const r = await fetch(`${WHEELS_API_URL}/auth/me`, { credentials: 'include' }); wheelLoggedInUser = r.ok ? await r.json() : null; if (wheelLoggedInUser) window.LIMO_I18N?.syncFromUser(wheelLoggedInUser); } catch (e) { console.error(`${WHEELS_LOG_PREFIX} LS Error:`, e); wheelLoggedInUser = null } updateWheelLoginStatusUI() }
+        function openAuthModal(m = 'login') { currentAuthModeWheels = m; const o = document.getElementById('auth-modal'), t = o.querySelector('#auth-modal-title'), s = o.querySelector('#auth-submit-button'), bT = s.querySelector('.button-text'), sp = s.querySelector('.button-spinner'), swT = o.querySelector('#auth-switch-text'), swB = o.querySelector('#auth-switch-button'), eE = o.querySelector('#auth-error-message'); o.querySelector('#auth-username').value = ''; o.querySelector('#auth-password').value = ''; o.querySelector('#auth-remember-me').checked = false; eE.classList.add('hidden'); eE.textContent = ''; s.disabled = false; sp.classList.add('hidden'); if (m === 'login') { t.textContent = i18nT('wheel.loginBtn'); bT.textContent = i18nT('wheel.loginBtn'); swT.textContent = i18nT('wheel.noAccountQ') + ' '; swB.textContent = i18nT('wheel.registerBtn') } else { t.textContent = i18nT('wheel.registerBtn'); bT.textContent = i18nT('wheel.registerBtn'); swT.textContent = i18nT('wheel.hasAccountQ') + ' '; swB.textContent = i18nT('wheel.loginNowBtn') } o.classList.remove('hidden') }
         function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden') }
         function switchAuthMode() { openAuthModal(currentAuthModeWheels === 'login' ? 'register' : 'login') }
-        async function handleAuthFormSubmit(ev) { ev.preventDefault(); const f = ev.target, u = f.username.value, p = f.password.value, rM = f.rememberMe.checked, ep = currentAuthModeWheels === 'login' ? 'login' : 'register', sB = document.getElementById('auth-submit-button'), bT = sB.querySelector('.button-text'), sp = sB.querySelector('.button-spinner'), eM = document.getElementById('auth-error-message'); bT.textContent = 'Sende...'; sp.classList.remove('hidden'); sB.disabled = true; eM.classList.add('hidden'); try { const r = await fetch(`${WHEELS_API_URL}/auth/${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p, rememberMe: rM }), credentials: 'include' }), res = await r.json(); if (!r.ok) throw Error(res.error || `Fehler (${r.status})`); showWheelsToast(res.message || `${currentAuthModeWheels === 'login' ? 'Login' : 'Reg.'} ok!`); closeAuthModal(); if (currentAuthModeWheels === 'login' && res.user) { wheelLoggedInUser = res.user; updateWheelLoginStatusUI(); showView('public') } else if (currentAuthModeWheels === 'register') openAuthModal('login') } catch (e) { eM.textContent = e.message || 'Fehler.'; eM.classList.remove('hidden') } finally { bT.textContent = currentAuthModeWheels === 'login' ? 'Login' : 'Registrieren'; sp.classList.add('hidden'); sB.disabled = false } }
-        async function logout() { try { await fetch(`${WHEELS_API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); showWheelsToast("Ausgeloggt.") } catch (e) { showWheelsToast("Logout Fehler.", true) } finally { wheelLoggedInUser = null; updateWheelLoginStatusUI(); showView('public') } }
+        async function handleAuthFormSubmit(ev) { ev.preventDefault(); const f = ev.target, u = f.username.value, p = f.password.value, rM = f.rememberMe.checked, ep = currentAuthModeWheels === 'login' ? 'login' : 'register', sB = document.getElementById('auth-submit-button'), bT = sB.querySelector('.button-text'), sp = sB.querySelector('.button-spinner'), eM = document.getElementById('auth-error-message'); bT.textContent = i18nT('wheel.sendingBtn'); sp.classList.remove('hidden'); sB.disabled = true; eM.classList.add('hidden'); try { const r = await fetch(`${WHEELS_API_URL}/auth/${ep}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p, rememberMe: rM }), credentials: 'include' }), res = await r.json(); if (!r.ok) throw Error(res.error || `${i18nT('wheel.errPrefix')} (${r.status})`); showWheelsToast(res.message || `${currentAuthModeWheels === 'login' ? i18nT('wheel.loginBtn') : 'Reg.'} ok!`); closeAuthModal(); if (currentAuthModeWheels === 'login' && res.user) { wheelLoggedInUser = res.user; window.LIMO_I18N?.syncFromUser(wheelLoggedInUser); updateWheelLoginStatusUI(); showView('public') } else if (currentAuthModeWheels === 'register') openAuthModal('login') } catch (e) { eM.textContent = e.message || i18nT('wheel.errGeneric'); eM.classList.remove('hidden') } finally { bT.textContent = currentAuthModeWheels === 'login' ? i18nT('wheel.loginBtn') : i18nT('wheel.registerBtn'); sp.classList.add('hidden'); sB.disabled = false } }
+        async function logout() { try { await fetch(`${WHEELS_API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); showWheelsToast(i18nT('wheel.loggedOut')) } catch (e) { showWheelsToast(i18nT('wheel.logoutErr'), true) } finally { wheelLoggedInUser = null; updateWheelLoginStatusUI(); showView('public') } }
         function showWheelsToast(msg, isErr = false, dur = 3000) { const c = document.getElementById('toast-container'); if (!c) return; const t = document.createElement('div'); t.className = `p-3 rounded shadow-md text-white ${isErr ? 'bg-red-500' : 'bg-green-500'}`; t.textContent = msg; c.appendChild(t); t.style.opacity = '0'; requestAnimationFrame(() => { t.style.transition = 'opacity .5s'; t.style.opacity = '1' }); setTimeout(() => { t.style.opacity = '0'; t.addEventListener('transitionend', () => t.remove()) }, dur) }
-        function showView(vName, editId = null) { document.querySelectorAll('.view-container').forEach(vc => vc.classList.add('hidden')); document.querySelectorAll('#main-content-wheels > div:first-child > button[id^="tab-"]').forEach(t => { t.classList.remove('bg-blue-700', 'font-semibold', 'ring-2', 'ring-blue-400', 'bg-green-700', 'ring-green-400', 'bg-gray-700', 'ring-gray-400'); t.classList.add('hover:opacity-80'); if (t.id === 'tab-public-wheels') t.classList.add('bg-blue-500'); else if (t.id === 'tab-my-wheels') t.classList.add('bg-gray-500'); else if (t.id === 'tab-create-wheel') t.classList.add('bg-green-500') }); const aVC = document.getElementById(`view-${vName}-wheels`); if (aVC) { aVC.classList.remove('hidden') } else { document.getElementById('view-public-wheels').classList.remove('hidden'); vName = 'public' } const aTB = document.getElementById(`tab-${vName}-wheels`); if (aTB) { aTB.classList.remove('hover:opacity-80'); aTB.classList.add('font-semibold', 'ring-2'); if (vName === 'public') { aTB.classList.replace('bg-blue-500', 'bg-blue-700'); aTB.classList.add('ring-blue-400') } else if (vName === 'my') { aTB.classList.replace('bg-gray-500', 'bg-gray-700'); aTB.classList.add('ring-gray-400') } else if (vName === 'create') { aTB.classList.replace('bg-green-500', 'bg-green-700'); aTB.classList.add('ring-green-400') } } if (vName === 'public') loadPublicWheels(); else if (vName === 'my') { if (!wheelLoggedInUser) { openAuthModal('login'); showWheelsToast("Login für 'Meine Räder'.", true); showView('public'); return } loadMyWheels() } else if (vName === 'create') { if (!wheelLoggedInUser) { openAuthModal('login'); showWheelsToast("Login zum Erstellen.", true); showView('public'); return } if (editId) loadWheelForEditing(editId); else resetAndShowWheelForm() } }
-        async function loadPublicWheels() { const lD = document.getElementById('public-wheels-list'); lD.innerHTML = '<p>Lade...</p>'; try { const r = await fetch(`${WHEELS_API_URL}/wheels/public`); if (!r.ok) throw Error(r.status); renderWheelList((await r.json()).wheels, lD, false) } catch (e) { lD.innerHTML = `<p class=text-red-500>Fehler: ${e.message}</p>` } }
-        async function loadMyWheels() { if (!wheelLoggedInUser) return; const lD = document.getElementById('my-wheels-list'); lD.innerHTML = '<p>Lade...</p>'; try { const r = await fetch(`${WHEELS_API_URL}/wheels/my`, { credentials: 'include' }); if (!r.ok) throw Error(r.status); renderWheelList((await r.json()).wheels, lD, true) } catch (e) { lD.innerHTML = `<p class=text-red-500>Fehler: ${e.message}</p>` } }
-        async function loadSharedWheel() { const c = document.getElementById('share-code-input').value.trim(); if (!c) return showWheelsToast("Code eingeben.", true); try { const r = await fetch(`${WHEELS_API_URL}/wheels/shared/${c}`); if (!r.ok) throw Error((await r.json().catch(() => ({ error: "Unbek. Fehler" }))).error || r.status); const { wheel } = await r.json(); if (wheel) { openWheelSpinModal(wheel); document.getElementById('share-code-input').value = '' } else throw Error("Rad nicht da.") } catch (e) { showWheelsToast(`Fehler: ${e.message}`, true) } }
-        function renderWheelList(W, C, iM) { C.innerHTML = ''; if (!W || !W.length) { C.innerHTML = `<p class="text-gray-500 col-span-full">${iM ? 'Keine eigenen.' : 'Keine öffentl.'}</p>`; return } W.forEach(w => { const c = document.createElement('div'); c.className = 'wheel-card flex flex-col justify-between'; c.innerHTML = `<div><h3 class="text-lg font-semibold">${w.name}</h3>${!iM && w.creatorUsername ? `<p class="text-xs text-gray-500">Von: ${w.creatorUsername}</p>` : ''}<p class="text-sm text-gray-600">${w.description || ''}</p><p class="text-sm font-medium">Kosten: ${w.spinCost} <i class="fas fa-coins text-yellow-500"></i></p></div><div class="mt-3 flex ${iM ? 'justify-between' : 'justify-end'}">${iM ? `<div class=space-x-1><button class="text-xs bg-yellow-500 hover:bg-yellow-600 text-black px-2 py-1 rounded" onclick="showView('create','${w._id}')">Bearb.</button><button class="text-xs bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" data-id="${w._id}" data-name="${encodeURIComponent(w.name || '')}" onclick="deleteWheel(this.dataset.id, decodeURIComponent(this.dataset.name))">Lösch.</button><button class="text-xs bg-blue-400 hover:bg-blue-500 text-white px-2 py-1 rounded" onclick="showShareCodeModal('${w.shareCode}')">Teilen</button></div>` : ''}<button class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded" onclick="openWheelSpinModalById('${w._id}')">Drehen!</button></div>`; C.appendChild(c) }) }
+        function showView(vName, editId = null) { document.querySelectorAll('.view-container').forEach(vc => vc.classList.add('hidden')); document.querySelectorAll('#main-content-wheels > div:first-child > button[id^="tab-"]').forEach(t => { t.classList.remove('bg-blue-700', 'font-semibold', 'ring-2', 'ring-blue-400', 'bg-green-700', 'ring-green-400', 'bg-gray-700', 'ring-gray-400'); t.classList.add('hover:opacity-80'); if (t.id === 'tab-public-wheels') t.classList.add('bg-blue-500'); else if (t.id === 'tab-my-wheels') t.classList.add('bg-gray-500'); else if (t.id === 'tab-create-wheel') t.classList.add('bg-green-500') }); const aVC = document.getElementById(`view-${vName}-wheels`); if (aVC) { aVC.classList.remove('hidden') } else { document.getElementById('view-public-wheels').classList.remove('hidden'); vName = 'public' } const aTB = document.getElementById(`tab-${vName}-wheels`); if (aTB) { aTB.classList.remove('hover:opacity-80'); aTB.classList.add('font-semibold', 'ring-2'); if (vName === 'public') { aTB.classList.replace('bg-blue-500', 'bg-blue-700'); aTB.classList.add('ring-blue-400') } else if (vName === 'my') { aTB.classList.replace('bg-gray-500', 'bg-gray-700'); aTB.classList.add('ring-gray-400') } else if (vName === 'create') { aTB.classList.replace('bg-green-500', 'bg-green-700'); aTB.classList.add('ring-green-400') } } if (vName === 'public') loadPublicWheels(); else if (vName === 'my') { if (!wheelLoggedInUser) { openAuthModal('login'); showWheelsToast(i18nT('wheel.loginForMy'), true); showView('public'); return } loadMyWheels() } else if (vName === 'create') { if (!wheelLoggedInUser) { openAuthModal('login'); showWheelsToast(i18nT('wheel.loginForCreate'), true); showView('public'); return } if (editId) loadWheelForEditing(editId); else resetAndShowWheelForm() } }
+        async function loadPublicWheels() { const lD = document.getElementById('public-wheels-list'); lD.innerHTML = `<p>${i18nT('wheel.loading')}</p>`; try { const r = await fetch(`${WHEELS_API_URL}/wheels/public`); if (!r.ok) throw Error(r.status); lastPublicWheels = (await r.json()).wheels; renderWheelList(lastPublicWheels, lD, false) } catch (e) { lD.innerHTML = `<p class=text-red-500>${i18nT('wheel.errPrefix')}: ${e.message}</p>` } }
+        async function loadMyWheels() { if (!wheelLoggedInUser) return; const lD = document.getElementById('my-wheels-list'); lD.innerHTML = `<p>${i18nT('wheel.loading')}</p>`; try { const r = await fetch(`${WHEELS_API_URL}/wheels/my`, { credentials: 'include' }); if (!r.ok) throw Error(r.status); lastMyWheels = (await r.json()).wheels; renderWheelList(lastMyWheels, lD, true) } catch (e) { lD.innerHTML = `<p class=text-red-500>${i18nT('wheel.errPrefix')}: ${e.message}</p>` } }
+        async function loadSharedWheel() { const c = document.getElementById('share-code-input').value.trim(); if (!c) return showWheelsToast(i18nT('wheel.enterCodeToast'), true); try { const r = await fetch(`${WHEELS_API_URL}/wheels/shared/${c}`); if (!r.ok) throw Error((await r.json().catch(() => ({ error: i18nT('wheel.unknownErr') }))).error || r.status); const { wheel } = await r.json(); if (wheel) { openWheelSpinModal(wheel); document.getElementById('share-code-input').value = '' } else throw Error(i18nT('wheel.wheelNotFound')) } catch (e) { showWheelsToast(`${i18nT('wheel.errPrefix')}: ${e.message}`, true) } }
+        function renderWheelList(W, C, iM) { C.innerHTML = ''; if (!W || !W.length) { C.innerHTML = `<p class="text-gray-500 col-span-full">${iM ? i18nT('wheel.noOwnWheels') : i18nT('wheel.noPublicWheels')}</p>`; return } W.forEach(w => { const c = document.createElement('div'); c.className = 'wheel-card flex flex-col justify-between'; c.innerHTML = `<div><h3 class="text-lg font-semibold">${w.name}</h3>${!iM && w.creatorUsername ? `<p class="text-xs text-gray-500">${i18nT('wheel.byCreator', { name: w.creatorUsername })}</p>` : ''}<p class="text-sm text-gray-600">${w.description || ''}</p><p class="text-sm font-medium">${i18nT('wheel.costLabel')} ${w.spinCost} <i class="fas fa-coins text-yellow-500"></i></p></div><div class="mt-3 flex ${iM ? 'justify-between' : 'justify-end'}">${iM ? `<div class=space-x-1><button class="text-xs bg-yellow-500 hover:bg-yellow-600 text-black px-2 py-1 rounded" onclick="showView('create','${w._id}')">${i18nT('wheel.editShortBtn')}</button><button class="text-xs bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" data-id="${w._id}" data-name="${encodeURIComponent(w.name || '')}" onclick="deleteWheel(this.dataset.id, decodeURIComponent(this.dataset.name))">${i18nT('wheel.deleteShortBtn')}</button><button class="text-xs bg-blue-400 hover:bg-blue-500 text-white px-2 py-1 rounded" onclick="showShareCodeModal('${w.shareCode}')">${i18nT('wheel.shareShortBtn')}</button></div>` : ''}<button class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded" onclick="openWheelSpinModalById('${w._id}')">${i18nT('wheel.spinShortBtn')}</button></div>`; C.appendChild(c) }) }
         function showShareCodeModal(c) { const m = document.getElementById('share-code-modal'); m.querySelector('#share-code-display').value = c; m.classList.remove('hidden') }
-        function copyShareCode() { navigator.clipboard.writeText(document.getElementById('share-code-display').value).then(() => showWheelsToast("Kopiert!", false, 2000)).catch(() => showWheelsToast('Kopierfehler.', true)) }
+        function copyShareCode() { navigator.clipboard.writeText(document.getElementById('share-code-display').value).then(() => showWheelsToast(i18nT('wheel.copiedToast'), false, 2000)).catch(() => showWheelsToast(i18nT('wheel.copyErrToast'), true)) }
         const MAX_SEGMENTS = 50, MIN_SEGMENTS = 2;
-        function resetAndShowWheelForm(d = null) { currentEditWheelId = d?._id; document.getElementById('wheel-form-title').textContent = d ? 'Rad bearbeiten' : 'Neues Rad'; document.getElementById('wheel-edit-id').value = d?._id || ''; document.getElementById('wheel-name').value = d?.name || ''; document.getElementById('wheel-description').value = d?.description || ''; document.getElementById('wheel-spin-cost').value = d?.spinCost ?? 1; document.getElementById('wheel-creation-cost').value = d?.creationCostPaid ?? 0; document.getElementById('wheel-is-public').checked = d ? (d.isPublic ?? true) : false; const e = document.getElementById('wheel-segments-editor'); e.innerHTML = ''; (d?.segments?.length >= MIN_SEGMENTS ? d.segments : [{ text: 'Gewinn A', color: '#FFD700' }, { text: 'Niete', color: '#C0C0C0' }]).forEach(s => addWheelSegmentField(s.text, s.color)); document.getElementById('wheel-form-message').textContent = '' }
+        function resetAndShowWheelForm(d = null) { currentEditWheelId = d?._id; document.getElementById('wheel-form-title').textContent = d ? i18nT('wheel.editHeading') : i18nT('wheel.newWheelShort'); document.getElementById('wheel-edit-id').value = d?._id || ''; document.getElementById('wheel-name').value = d?.name || ''; document.getElementById('wheel-description').value = d?.description || ''; document.getElementById('wheel-spin-cost').value = d?.spinCost ?? 1; document.getElementById('wheel-creation-cost').value = d?.creationCostPaid ?? 0; document.getElementById('wheel-is-public').checked = d ? (d.isPublic ?? true) : false; const e = document.getElementById('wheel-segments-editor'); e.innerHTML = ''; (d?.segments?.length >= MIN_SEGMENTS ? d.segments : [{ text: i18nT('wheel.defaultPrize'), color: '#FFD700' }, { text: i18nT('wheel.defaultBlank'), color: '#C0C0C0' }]).forEach(s => addWheelSegmentField(s.text, s.color)); document.getElementById('wheel-form-message').textContent = '' }
         async function loadWheelForEditing(wheelId) {
-            if (!wheelLoggedInUser) { showWheelsToast("Einloggen zum Bearbeiten.", true); showView('public'); return; }
+            if (!wheelLoggedInUser) { showWheelsToast(i18nT('wheel.loginToEdit'), true); showView('public'); return; }
             try {
                 const response = await fetch(`${WHEELS_API_URL}/wheels/${wheelId}`, { credentials: 'include' });
-                if (!response.ok) { const err = await response.json().catch(() => ({ error: "Rad nicht gefunden" })); throw new Error(err.error); }
+                if (!response.ok) { const err = await response.json().catch(() => ({ error: i18nT('wheel.wheelNotFound') })); throw new Error(err.error); }
                 const { wheel } = await response.json();
-                if (wheel.creatorId !== wheelLoggedInUser.userId && !wheelLoggedInUser.isAdmin) { showWheelsToast("Nur eigene Räder bearbeitbar.", true); showView('my'); return; }
+                if (wheel.creatorId !== wheelLoggedInUser.userId && !wheelLoggedInUser.isAdmin) { showWheelsToast(i18nT('wheel.ownWheelsOnly'), true); showView('my'); return; }
                 resetAndShowWheelForm(wheel);
-            } catch (error) { showWheelsToast(`Fehler Laden des Rads: ${error.message}`, true); showView('my'); }
+            } catch (error) { showWheelsToast(i18nT('wheel.errLoadWheel', { msg: error.message }), true); showView('my'); }
         }
-        function addWheelSegmentField(t = '', c = '#EEEEEE') { if (document.getElementById('wheel-segments-editor').children.length >= MAX_SEGMENTS) return showWheelsToast(`Max ${MAX_SEGMENTS} Segmente.`, true); const d = document.createElement('div'); d.className = 'wheel-segment-editor flex items-center space-x-2 border p-2 rounded'; d.innerHTML = `<input type=text placeholder="Segment Text (max 30 Z.)" value="${t}" class="flex-grow p-1 border rounded" maxlength=30><input type=color value="${c}" class="p-0 h-8 w-10 border-0 cursor-pointer"><button type=button onclick="if(this.parentElement.parentElement.children.length > MIN_SEGMENTS) this.parentElement.remove(); else showWheelsToast('Mind. ${MIN_SEGMENTS} Segmente.', true);" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>`; document.getElementById('wheel-segments-editor').appendChild(d) }
+        function addWheelSegmentField(t = '', c = '#EEEEEE') { if (document.getElementById('wheel-segments-editor').children.length >= MAX_SEGMENTS) return showWheelsToast(i18nT('wheel.maxSegments', { max: MAX_SEGMENTS }), true); const d = document.createElement('div'); d.className = 'wheel-segment-editor flex items-center space-x-2 border p-2 rounded'; d.innerHTML = `<input type=text placeholder="${i18nT('wheel.segTextPlaceholder')}" value="${t}" class="flex-grow p-1 border rounded" maxlength=30><input type=color value="${c}" class="p-0 h-8 w-10 border-0 cursor-pointer"><button type=button data-min-msg="${i18nT('wheel.minSegmentsToast', { min: MIN_SEGMENTS })}" onclick="if(this.parentElement.parentElement.children.length > MIN_SEGMENTS) this.parentElement.remove(); else showWheelsToast(this.dataset.minMsg, true);" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>`; document.getElementById('wheel-segments-editor').appendChild(d) }
         function cancelWheelEdit() { currentEditWheelId = null; showView('my') }
         async function saveWheel() {
-            if (!wheelLoggedInUser) { showWheelsToast("Bitte zuerst einloggen.", true); openAuthModal('login'); return; }
-            const msgEl = document.getElementById('wheel-form-message'); msgEl.textContent = "Speichere..."; msgEl.className = 'text-sm mt-3 text-blue-500';
+            if (!wheelLoggedInUser) { showWheelsToast(i18nT('wheel.loginFirstToast'), true); openAuthModal('login'); return; }
+            const msgEl = document.getElementById('wheel-form-message'); msgEl.textContent = i18nT('wheel.savingMsg'); msgEl.className = 'text-sm mt-3 text-blue-500';
             const name = document.getElementById('wheel-name').value.trim();
             const description = document.getElementById('wheel-description').value.trim();
             const spinCost = parseInt(document.getElementById('wheel-spin-cost').value, 10);
             const isPublic = document.getElementById('wheel-is-public').checked;
             const segments = [];
             document.querySelectorAll('#wheel-segments-editor .wheel-segment-editor').forEach(div => { const txtIn = div.querySelector('input[type="text"]'), colIn = div.querySelector('input[type="color"]'); if (txtIn && colIn && txtIn.value.trim()) segments.push({ text: txtIn.value.trim(), color: colIn.value }) });
-            if (!name || name.length < 3) { msgEl.textContent = "Name mind. 3 Zeichen."; msgEl.className = 'text-sm mt-3 text-red-500'; return; }
-            if (isNaN(spinCost) || spinCost < 0) { msgEl.textContent = "Drehkosten ungültig."; msgEl.className = 'text-sm mt-3 text-red-500'; return; }
-            if (segments.length < MIN_SEGMENTS) { msgEl.textContent = `Mindestens ${MIN_SEGMENTS} Segmente erforderlich.`; msgEl.className = 'text-sm mt-3 text-red-500'; return; }
+            if (!name || name.length < 3) { msgEl.textContent = i18nT('wheel.errNameMin'); msgEl.className = 'text-sm mt-3 text-red-500'; return; }
+            if (isNaN(spinCost) || spinCost < 0) { msgEl.textContent = i18nT('wheel.errSpinCostInvalid'); msgEl.className = 'text-sm mt-3 text-red-500'; return; }
+            if (segments.length < MIN_SEGMENTS) { msgEl.textContent = i18nT('wheel.errMinSegments', { min: MIN_SEGMENTS }); msgEl.className = 'text-sm mt-3 text-red-500'; return; }
             const wheelDataPayload = { name, description, isPublic, segments, spinCost };
             let url, method; const editId = document.getElementById('wheel-edit-id').value;
-            if (editId) { method = 'PUT'; url = `${WHEELS_API_URL}/wheels/${editId}` } else { method = 'POST'; url = `${WHEELS_API_URL}/wheels`; const creationCost = parseInt(document.getElementById('wheel-creation-cost').value, 10); if (isNaN(creationCost) || creationCost < 0) { msgEl.textContent = "Erstellungskosten ungültig."; msgEl.className = 'text-sm mt-3 text-red-500'; return; } wheelDataPayload.creationCost = creationCost }
-            try { const response = await fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(wheelDataPayload), credentials: 'include' }); const responseText = await response.text(); if (!response.ok) { let errorMessage = `Fehler (${response.status})`; if (responseText) { try { const eJ = JSON.parse(responseText); errorMessage = eJ.error || responseText.substring(0, 50) } catch (e) { errorMessage = responseText.substring(0, 50) } } throw new Error(errorMessage) } let result = {}; try { result = JSON.parse(responseText) } catch (e) { } showWheelsToast(result.message || (method === 'PUT' ? "Gespeichert!" : "Erstellt!"), false); if (result.user && result.user.tokens !== undefined) { wheelLoggedInUser.tokens = result.user.tokens; updateWheelLoginStatusUI() } document.getElementById('wheel-edit-id').value = ''; resetAndShowWheelForm(); showView('my') } catch (error) { msgEl.textContent = `Fehler: ${error.message}`; msgEl.className = 'text-sm mt-3 text-red-500' }
+            if (editId) { method = 'PUT'; url = `${WHEELS_API_URL}/wheels/${editId}` } else { method = 'POST'; url = `${WHEELS_API_URL}/wheels`; const creationCost = parseInt(document.getElementById('wheel-creation-cost').value, 10); if (isNaN(creationCost) || creationCost < 0) { msgEl.textContent = i18nT('wheel.errCreationCostInvalid'); msgEl.className = 'text-sm mt-3 text-red-500'; return; } wheelDataPayload.creationCost = creationCost }
+            try { const response = await fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(wheelDataPayload), credentials: 'include' }); const responseText = await response.text(); if (!response.ok) { let errorMessage = `${i18nT('wheel.errPrefix')} (${response.status})`; if (responseText) { try { const eJ = JSON.parse(responseText); errorMessage = eJ.error || responseText.substring(0, 50) } catch (e) { errorMessage = responseText.substring(0, 50) } } throw new Error(errorMessage) } let result = {}; try { result = JSON.parse(responseText) } catch (e) { } showWheelsToast(result.message || (method === 'PUT' ? i18nT('wheel.savedToast') : i18nT('wheel.createdToast')), false); if (result.user && result.user.tokens !== undefined) { wheelLoggedInUser.tokens = result.user.tokens; updateWheelLoginStatusUI() } document.getElementById('wheel-edit-id').value = ''; resetAndShowWheelForm(); showView('my') } catch (error) { msgEl.textContent = `${i18nT('wheel.errPrefix')}: ${error.message}`; msgEl.className = 'text-sm mt-3 text-red-500' }
         }
-        async function deleteWheel(id, name) { if (!wheelLoggedInUser || !confirm(`Rad "${name}" löschen?`)) return; try { const r = await fetch(`${WHEELS_API_URL}/wheels/${id}`, { method: 'DELETE', credentials: 'include' }); if (!r.ok) throw Error((await r.json().catch(() => ({}))).error); showWheelsToast(`"${name}" gelöscht.`, false); loadMyWheels() } catch (e) { showWheelsToast(`Löschfehler: ${e.message}`, true) } }
-        async function openWheelSpinModalById(id) { if (!wheelLoggedInUser) { openAuthModal('login'); return } try { const r = await fetch(`${WHEELS_API_URL}/wheels/${id}`, { credentials: 'include' }); if (!r.ok) throw Error((await r.json().catch(() => ({}))).error); const { wheel } = await r.json(); if (wheel) openWheelSpinModal(wheel); else throw Error("Rad nicht da.") } catch (e) { showWheelsToast(`Fehler Öffnen: ${e.message}`, true) } }
+        async function deleteWheel(id, name) { if (!wheelLoggedInUser || !confirm(i18nT('wheel.confirmDeleteWheel', { name }))) return; try { const r = await fetch(`${WHEELS_API_URL}/wheels/${id}`, { method: 'DELETE', credentials: 'include' }); if (!r.ok) throw Error((await r.json().catch(() => ({}))).error); showWheelsToast(i18nT('wheel.deletedWheelToast', { name }), false); loadMyWheels() } catch (e) { showWheelsToast(i18nT('wheel.errDeleteWheel', { msg: e.message }), true) } }
+        async function openWheelSpinModalById(id) { if (!wheelLoggedInUser) { openAuthModal('login'); return } try { const r = await fetch(`${WHEELS_API_URL}/wheels/${id}`, { credentials: 'include' }); if (!r.ok) throw Error((await r.json().catch(() => ({}))).error); const { wheel } = await r.json(); if (wheel) openWheelSpinModal(wheel); else throw Error(i18nT('wheel.wheelNotFound')) } catch (e) { showWheelsToast(i18nT('wheel.errOpenWheel', { msg: e.message }), true) } }
         function determineTextColor(h) { const x = h.replace('#', ''), r = parseInt(x.substring(0, 2), 16), g = parseInt(x.substring(2, 4), 16), b = parseInt(x.substring(4, 6), 16); return ((r * 299 + g * 587 + b * 114) / 1000) > 128 ? '#000000' : '#FFFFFF' }
 
         function openWheelSpinModal(wheelData) {
@@ -252,9 +256,9 @@
             if (currentOpenWheelData?.backendWinningSegment) {
                 const { text, valueType } = currentOpenWheelData.backendWinningSegment, msg = currentOpenWheelData.backendResultMessage;
                 let finMsg = "", cls = 'text-lg font-semibold mt-6 ';
-                if (valueType === 'free_spin') { cls += 'text-yellow-500 animate-pulse'; finMsg = msg || `Gratis-Dreh!` }
-                else if (text.toLowerCase().match(/niete|schade|versuch|nichts/)) { cls += 'text-red-500'; finMsg = `Leider: ${text}` }
-                else { cls += 'text-green-500'; finMsg = `Gewonnen: ${text}!` }
+                if (valueType === 'free_spin') { cls += 'text-yellow-500 animate-pulse'; finMsg = msg || i18nT('wheel.freeSpinMsg') }
+                else if (text.toLowerCase().match(/niete|schade|versuch|nichts/)) { cls += 'text-red-500'; finMsg = i18nT('wheel.lostSpinMsg', { text }) }
+                else { cls += 'text-green-500'; finMsg = i18nT('wheel.wonSpinMsg', { text }) }
                 resMsgEl.textContent = finMsg; resMsgEl.className = cls;
             }
         }
@@ -284,7 +288,7 @@
 
         async function spinTheWheel() {
             if (!wheelLoggedInUser || !currentOpenWheelData || wheelSpinning || !theWheel) return;
-            if (wheelLoggedInUser.tokens < currentOpenWheelData.spinCost) { showWheelsToast(`Zu wenig Tokens (${currentOpenWheelData.spinCost})`, true); return }
+            if (wheelLoggedInUser.tokens < currentOpenWheelData.spinCost) { showWheelsToast(i18nT('wheel.notEnoughTokens', { cost: currentOpenWheelData.spinCost }), true); return }
             
             // FIX: Rad komplett zurücksetzen vor jedem Spin!
             theWheel.stopAnimation(false);
@@ -293,11 +297,11 @@
 
             wheelSpinning = true; 
             document.getElementById('wheel-spin-button').disabled = true; 
-            document.getElementById('wheel-spin-result-message').textContent = "Drehe...";
+            document.getElementById('wheel-spin-result-message').textContent = i18nT('wheel.spinningMsg');
             
             try {
                 const resp = await fetch(`${WHEELS_API_URL}/wheels/${currentOpenWheelData._id}/spin`, { method: 'POST', credentials: 'include' });
-                const result = await resp.json(); if (!resp.ok) throw Error(result.error || "Serverfehler.");
+                const result = await resp.json(); if (!resp.ok) throw Error(result.error || i18nT('wheel.serverErr'));
                 if (result.user) { wheelLoggedInUser.tokens = result.user.tokens; updateWheelLoginStatusUI() }
                 currentOpenWheelData.backendWinningSegmentIndex = result.winningSegmentIndex;
                 currentOpenWheelData.backendWinningSegment = result.winningSegment;
@@ -313,12 +317,20 @@
                 theWheel.animation.stopAngle = stopAt;
                 theWheel.startAnimation();
             } catch (error) {
-                showWheelsToast(`Fehler: ${error.message}`, true);
-                document.getElementById('wheel-spin-result-message').textContent = `Fehler: ${error.message}`;
+                showWheelsToast(`${i18nT('wheel.errPrefix')}: ${error.message}`, true);
+                document.getElementById('wheel-spin-result-message').textContent = `${i18nT('wheel.errPrefix')}: ${error.message}`;
                 document.getElementById('wheel-spin-button').disabled = false;
                 wheelSpinning = false;
             }
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            updateWheelLoginStatusUI();
+            if (lastPublicWheels) renderWheelList(lastPublicWheels, document.getElementById('public-wheels-list'), false);
+            if (lastMyWheels) renderWheelList(lastMyWheels, document.getElementById('my-wheels-list'), true);
+            const authModal = document.getElementById('auth-modal');
+            if (authModal && !authModal.classList.contains('hidden')) openAuthModal(currentAuthModeWheels);
+        });
 
         window.onload = async () => {
             console.log(`${WHEELS_LOG_PREFIX} window.onload: Init.`);

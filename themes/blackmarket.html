@@ -2,14 +2,14 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763548"></script>
-    <script src="/themes/js/security.js?v=1796763548"></script>
-    <script src="/themes/js/i18n.js?v=1796763548"></script>
-    <script src="/themes/js/limo-global.js?v=1796763548" data-page="blackmarket"></script>
+    <script src="/themes/js/config.js?v=1796763820"></script>
+    <script src="/themes/js/security.js?v=1796763820"></script>
+    <script src="/themes/js/i18n.js?v=1796763820"></script>
+    <script src="/themes/js/limo-global.js?v=1796763820" data-page="blackmarket"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>THE VOID</title>
+    <title data-i18n="blackmarket.title">THE VOID</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
@@ -176,23 +176,23 @@
 
             <div class="w-full max-w-sm">
                 <div id="btn-fakeid" class="menu-btn group" onclick="showDetails('fakeid')">
-                    <span class="group-hover:text-black">Gefälschte ID</span>
-                    <div class="price-tag group-hover:bg-black group-hover:text-white transition">$500k</div>
+                    <span class="group-hover:text-black" data-i18n="blackmarket.btnFakeId">Gefälschte ID</span>
+                    <div class="price-tag group-hover:bg-black group-hover:text-white transition" data-i18n="blackmarket.priceFakeIdShort">$500k</div>
                 </div>
                 <div id="btn-leak" class="menu-btn group" onclick="showDetails('leak')">
-                    <span class="group-hover:text-black">Datenleck</span>
-                    <div class="price-tag group-hover:bg-black group-hover:text-white transition">$1.0 Mio</div>
+                    <span class="group-hover:text-black" data-i18n="blackmarket.btnLeak">Datenleck</span>
+                    <div class="price-tag group-hover:bg-black group-hover:text-white transition" data-i18n="blackmarket.priceLeakShort">$1.0 Mio</div>
                 </div>
                 <div id="btn-schufa" class="menu-btn group" onclick="showDetails('schufa')">
-                    <span class="group-hover:text-black">Schufa Clean</span>
-                    <div class="price-tag group-hover:bg-black group-hover:text-white transition">$2.5 Mio</div>
+                    <span class="group-hover:text-black" data-i18n="blackmarket.btnSchufa">Schufa Clean</span>
+                    <div class="price-tag group-hover:bg-black group-hover:text-white transition" data-i18n="blackmarket.priceSchufaShort">$2.5 Mio</div>
                 </div>
                 <div id="btn-achieve" class="menu-btn group" onclick="showDetails('achieve')">
-                    <span class="group-hover:text-black">Achievements</span>
-                    <div class="price-tag group-hover:bg-black group-hover:text-white transition">VAR</div>
+                    <span class="group-hover:text-black" data-i18n="blackmarket.btnAchieve">Achievements</span>
+                    <div class="price-tag group-hover:bg-black group-hover:text-white transition" data-i18n="blackmarket.priceVarShort">VAR</div>
                 </div>
                 <a href="/" class="menu-btn group" style="background: #111; color: #666; margin-top: 30px; border: 1px solid #333;">
-                    <span class="group-hover:text-white">Zurück (Exit)</span>
+                    <span class="group-hover:text-white" data-i18n="blackmarket.btnExit">Zurück (Exit)</span>
                 </a>
             </div>
         </div>
@@ -200,8 +200,8 @@
         <div class="w-full lg:w-1/3 lg:pl-5 flex flex-col items-center lg:items-start min-h-[300px]">
             
             <div id="intro-text" class="text-center lg:text-right w-full mt-8 lg:mt-0">
-                <h2 class="text-3xl lg:text-4xl xl:text-5xl text-red-600 uppercase mb-2" style="text-shadow: 0 0 20px rgba(255,0,0,0.5);">Exklusiver Zugang</h2>
-                <p class="text-lg lg:text-xl xl:text-2xl opacity-70 font-mono tracking-widest">KEINE SPUREN.<br>KEINE ZEUGEN.</p>
+                <h2 class="text-3xl lg:text-4xl xl:text-5xl text-red-600 uppercase mb-2" style="text-shadow: 0 0 20px rgba(255,0,0,0.5);" data-i18n="blackmarket.exclusiveAccess">Exklusiver Zugang</h2>
+                <p class="text-lg lg:text-xl xl:text-2xl opacity-70 font-mono tracking-widest" data-i18n-html="blackmarket.noTracesHtml">KEINE SPUREN.<br>KEINE ZEUGEN.</p>
                 <div class="mt-8 lg:mt-12 text-5xl lg:text-5xl xl:text-6xl font-bold opacity-40 font-mono" id="balance-display">$ ---</div>
             </div>
 
@@ -209,48 +209,48 @@
                 
                 <div id="panel-fakeid" class="details-panel justify-between">
                     <div>
-                        <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold">Neue Identität</h3>
-                        <p class="mb-6 text-lg text-gray-300">Setzt deinen Fahndungsstatus zurück. Löscht alle Cooldowns.</p>
+                        <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold" data-i18n="blackmarket.fakeIdHeading">Neue Identität</h3>
+                        <p class="mb-6 text-lg text-gray-300" data-i18n="blackmarket.fakeIdDesc">Setzt deinen Fahndungsstatus zurück. Löscht alle Cooldowns.</p>
                         <div class="border-t border-b border-gray-600 py-4 mb-6 flex justify-between items-center">
-                            <span class="text-gray-500 font-mono">KOSTEN</span>
-                            <span class="text-2xl md:text-3xl font-bold">$500.000</span>
+                            <span class="text-gray-500 font-mono" data-i18n="blackmarket.costLabel">KOSTEN</span>
+                            <span id="price-fakeid-display" class="text-2xl md:text-3xl font-bold">$500.000</span>
                         </div>
                     </div>
-                    <button class="w-full bg-white text-black font-bold py-3 md:py-4 text-xl hover:bg-red-600 hover:text-white transition transform active:scale-95 uppercase tracking-widest" onclick="buyService('fakeid')">Jetzt Kaufen</button>
+                    <button class="w-full bg-white text-black font-bold py-3 md:py-4 text-xl hover:bg-red-600 hover:text-white transition transform active:scale-95 uppercase tracking-widest" onclick="buyService('fakeid')" data-i18n="blackmarket.buyNowBtn">Jetzt Kaufen</button>
                 </div>
 
                 <div id="panel-leak" class="details-panel">
-                    <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold">Doxing Service</h3>
-                    <p class="mb-4 text-gray-400">Vollständiger Datenauszug eines Ziel-Users.</p>
-                    <input type="text" id="target-user" placeholder="ZIEL USERNAME" class="w-full bg-black border-2 border-red-900 text-white p-3 mb-4 focus:outline-none focus:border-red-500 font-mono text-center uppercase text-xl placeholder-red-900/50">
-                    <button id="btn-scan" class="w-full bg-white text-black font-bold py-3 text-xl hover:bg-red-600 hover:text-white transition uppercase" onclick="buyService('leak')">SCAN STARTEN</button>
+                    <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold" data-i18n="blackmarket.leakHeading">Doxing Service</h3>
+                    <p class="mb-4 text-gray-400" data-i18n="blackmarket.leakDesc">Vollständiger Datenauszug eines Ziel-Users.</p>
+                    <input type="text" id="target-user" data-i18n-placeholder="blackmarket.targetPlaceholder" placeholder="ZIEL USERNAME" class="w-full bg-black border-2 border-red-900 text-white p-3 mb-4 focus:outline-none focus:border-red-500 font-mono text-center uppercase text-xl placeholder-red-900/50">
+                    <button id="btn-scan" class="w-full bg-white text-black font-bold py-3 text-xl hover:bg-red-600 hover:text-white transition uppercase" onclick="buyService('leak')" data-i18n="blackmarket.startScanBtn">SCAN STARTEN</button>
                     <div id="leak-result" class="data-dump hidden"></div>
                 </div>
 
                 <div id="panel-schufa" class="details-panel justify-between">
                     <div>
-                        <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold">Schufa Wipe</h3>
-                        <p class="mb-6 text-lg text-gray-300">Zu tief in den Miesen? Das SEK hat dich gepfändet? Wir löschen deinen negativen Schufa-Eintrag aus den Datenbanken der Limo Bank und setzen ihn auf saubere 500 Punkte zurück.</p>
+                        <h3 class="text-3xl md:text-4xl text-red-600 mb-2 uppercase italic font-bold" data-i18n="blackmarket.schufaHeading">Schufa Wipe</h3>
+                        <p class="mb-6 text-lg text-gray-300" data-i18n="blackmarket.schufaDesc">Zu tief in den Miesen? Das SEK hat dich gepfändet? Wir löschen deinen negativen Schufa-Eintrag aus den Datenbanken der Limo Bank und setzen ihn auf saubere 500 Punkte zurück.</p>
                         <div class="border-t border-b border-gray-600 py-4 mb-6 flex justify-between items-center">
-                            <span class="text-gray-500 font-mono">KOSTEN</span>
-                            <span class="text-2xl md:text-3xl font-bold text-red-400">$2.500.000</span>
+                            <span class="text-gray-500 font-mono" data-i18n="blackmarket.costLabel">KOSTEN</span>
+                            <span id="price-schufa-display" class="text-2xl md:text-3xl font-bold text-red-400">$2.500.000</span>
                         </div>
                     </div>
-                    <button class="w-full bg-white text-black font-bold py-3 md:py-4 text-xl hover:bg-red-600 hover:text-white transition transform active:scale-95 uppercase tracking-widest" onclick="buyService('schufa_hack')">Akte Löschen</button>
+                    <button class="w-full bg-white text-black font-bold py-3 md:py-4 text-xl hover:bg-red-600 hover:text-white transition transform active:scale-95 uppercase tracking-widest" onclick="buyService('schufa_hack')" data-i18n="blackmarket.wipeRecordBtn">Akte Löschen</button>
                 </div>
 
                 <div id="panel-achieve" class="details-panel h-[500px]">
                     <div class="flex-shrink-0 mb-4">
-                        <h3 class="text-3xl md:text-4xl text-red-600 mb-1 uppercase italic font-bold leading-none">Katalog</h3>
-                        <p class="text-sm text-gray-500 mb-3">Erkaufe dir Ruhm, Ehre und Skill.</p>
+                        <h3 class="text-3xl md:text-4xl text-red-600 mb-1 uppercase italic font-bold leading-none" data-i18n="blackmarket.catalogHeading">Katalog</h3>
+                        <p class="text-sm text-gray-500 mb-3" data-i18n="blackmarket.catalogDesc">Erkaufe dir Ruhm, Ehre und Skill.</p>
                         <div class="flex gap-2">
-                            <button onclick="filterCatalog('all')" class="flex-1 text-xs bg-red-900/50 border border-red-900 px-2 py-1 hover:bg-red-600 transition font-bold">ALLE</button>
-                            <button onclick="filterCatalog('owned')" class="flex-1 text-xs bg-black border border-green-900 text-green-700 px-2 py-1 hover:text-green-400 transition font-bold">BESITZ</button>
-                            <button onclick="filterCatalog('exclusive')" class="flex-1 text-xs bg-black border border-gray-700 px-2 py-1 hover:border-white transition font-bold">ONI</button>
+                            <button onclick="filterCatalog('all')" class="flex-1 text-xs bg-red-900/50 border border-red-900 px-2 py-1 hover:bg-red-600 transition font-bold" data-i18n="blackmarket.filterAll">ALLE</button>
+                            <button onclick="filterCatalog('owned')" class="flex-1 text-xs bg-black border border-green-900 text-green-700 px-2 py-1 hover:text-green-400 transition font-bold" data-i18n="blackmarket.filterOwned">BESITZ</button>
+                            <button onclick="filterCatalog('exclusive')" class="flex-1 text-xs bg-black border border-gray-700 px-2 py-1 hover:border-white transition font-bold" data-i18n="blackmarket.filterOni">ONI</button>
                         </div>
                     </div>
                     <div id="achievement-list" class="flex-grow min-h-0 pr-2 space-y-2 custom-scrollbar">
-                        <div class="text-center mt-10 text-gray-600 animate-pulse">Lade Server...</div>
+                        <div class="text-center mt-10 text-gray-600 animate-pulse" data-i18n="blackmarket.loadingServer">Lade Server...</div>
                     </div>
                 </div>
             </div>
@@ -258,8 +258,28 @@
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N && window.LIMO_I18N.getLang && window.LIMO_I18N.getLang() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_URL = window.LIMO_API; 
         let fullCatalog = [];
+        let lastBalance = null;
+        let lastLeakData = null;
+        let lastOwnedBadges = null;
+
+        function renderStaticPrices() {
+            const pFake = document.getElementById('price-fakeid-display');
+            const pSchufa = document.getElementById('price-schufa-display');
+            if (pFake) pFake.innerText = '$' + formatMoney(500000);
+            if (pSchufa) pSchufa.innerText = '$' + formatMoney(2500000);
+            if (lastBalance !== null) {
+                document.getElementById('balance-display').innerText = '$ ' + formatMoney(lastBalance);
+            }
+        }
 
         function showDetails(type) {
             document.getElementById('intro-text').style.display = 'none';
@@ -282,7 +302,9 @@
                 const res = await fetch(`${API_URL}/api/auth/me`, { credentials: 'include' });
                 if(res.ok) {
                     const data = await res.json();
-                    document.getElementById('balance-display').innerText = '$ ' + formatMoney(data.balance);
+                    window.LIMO_I18N?.syncFromUser(data);
+                    lastBalance = data.balance;
+                    renderStaticPrices();
                 }
             } catch(e) {}
         }
@@ -290,7 +312,7 @@
         async function buyService(serviceType) {
             // Confirmation for expensive schufa hack
             if (serviceType === 'schufa_hack') {
-                if (!confirm("Willst du wirklich $2.5 Millionen zahlen, um deine Schufa-Akte zu reinigen?")) return;
+                if (!confirm(i18nT('blackmarket.confirmSchufa'))) return;
             }
 
             const btn = event.target.closest('button');
@@ -314,34 +336,39 @@
                 if(res.ok) {
                     if(serviceType === 'leak' && data.leak) {
                         displayLeak(data.leak);
-                        btn.innerText = "FERTIG";
+                        btn.innerText = i18nT('blackmarket.doneBtn');
                     } else if (serviceType === 'fakeid') {
-                        alert("Identität gefälscht! Wir leiten dich neu, um die Akten zu aktualisieren.");
+                        alert(i18nT('blackmarket.fakeIdSuccess'));
                         window.location.href = '/themes/crime.html'; 
                     } else if (serviceType.startsWith('badge_')) {
-                        alert(data.message || "Gekauft!");
-                        btn.innerText = "GEKAUFT";
+                        alert(data.message || i18nT('blackmarket.boughtAlert'));
+                        btn.innerText = i18nT('blackmarket.boughtBtn');
                         loadBalance(); loadAchievementCatalog();
                     } else {
                         alert(data.message); // Hier kommt die Erfolgsmeldung für Schufa Hack an
-                        btn.innerText = "ERFOLGREICH";
+                        btn.innerText = i18nT('blackmarket.successBtn');
                         loadBalance();
                     }
-                    if(data.newBalance) document.getElementById('balance-display').innerText = '$ ' + formatMoney(data.newBalance);
+                    if(data.newBalance !== undefined) {
+                        lastBalance = data.newBalance;
+                        document.getElementById('balance-display').innerText = '$ ' + formatMoney(data.newBalance);
+                    }
                 } else {
-                    alert(data.error || "Fehler.");
+                    alert(data.error || i18nT('blackmarket.errGeneric'));
                     btn.innerText = originalText;
                 }
             } catch(e) {
-                alert("Verbindungsfehler");
+                alert(i18nT('blackmarket.errConn'));
                 btn.innerText = originalText;
             }
             btn.disabled = false;
         }
 
         function displayLeak(data) {
+            lastLeakData = data;
             const container = document.getElementById('leak-result');
-            let cds = "Keine";
+            const loc = getLocale();
+            let cds = i18nT('blackmarket.noneLabel');
             if(data.cooldowns && Object.keys(data.cooldowns).length > 0) {
                 cds = Object.keys(data.cooldowns).map(k => {
                     if(!data.cooldowns[k]) return null;
@@ -349,18 +376,18 @@
                     const min = Math.ceil(diff / 60000);
                     return diff > 0 ? `${k.replace('At','').toUpperCase()}: ${min}m` : null;
                 }).filter(Boolean).join(", ");
-                if(cds === "") cds = "BEREIT";
+                if(cds === "") cds = i18nT('blackmarket.readyLabel');
             }
             container.innerHTML = `
 <span class="data-key">> ID:</span> <span class="data-val">${data._id}</span>
 <span class="data-key">> NAME:</span> <span class="data-alert font-bold text-lg">${data.username}</span>
 ----------------
-<span class="data-key">BANK:</span> <span class="data-val">$${data.balance.toLocaleString()}</span>
-<span class="data-key">TOKENS:</span> <span class="data-val">${data.tokens.toLocaleString()}</span>
-<span class="data-key">INFINITY:</span> <span class="data-alert">${data.infinity ? 'JA' : 'NEIN'}</span>
+<span class="data-key">BANK:</span> <span class="data-val">$${Number(data.balance || 0).toLocaleString(loc)}</span>
+<span class="data-key">TOKENS:</span> <span class="data-val">${Number(data.tokens || 0).toLocaleString(loc)}</span>
+<span class="data-key">INFINITY:</span> <span class="data-alert">${data.infinity ? i18nT('blackmarket.yesWord') : i18nT('blackmarket.noWord')}</span>
 ----------------
 <span class="data-key">COOLDOWN:</span> <span class="data-val text-yellow-400">${cds}</span>
-<span class="data-key">ASSETS:</span> <span class="data-val">${data.inventorySize} Items</span>
+<span class="data-key">ASSETS:</span> <span class="data-val">${i18nT('blackmarket.itemsCount', { count: data.inventorySize })}</span>
 <span class="data-key">RARES:</span> <span class="data-val text-purple-400">${data.rareItems.length > 0 ? data.rareItems.join(', ') : 'N/A'}</span>`;
             container.classList.remove('hidden');
         }
@@ -370,10 +397,10 @@
                 const res = await fetch(`${API_URL}/api/yakuza/catalog`, { credentials: 'include' });
                 const data = await res.json();
                 fullCatalog = data.catalog; 
-                const myBadges = data.owned || []; 
-                renderCatalog(fullCatalog, myBadges);
+                lastOwnedBadges = data.owned || []; 
+                renderCatalog(fullCatalog, lastOwnedBadges);
             } catch (e) {
-                document.getElementById('achievement-list').innerHTML = '<div class="text-red-500 font-mono">CONNECTION LOST.</div>';
+                document.getElementById('achievement-list').innerHTML = `<div class="text-red-500 font-mono">${i18nT('blackmarket.connLost')}</div>`;
             }
         }
 
@@ -396,7 +423,7 @@
                 let btnHtml = "";
                 if (isOwned) {
                     containerClass += " border-green-600 bg-green-950/20 opacity-60 hover:opacity-100";
-                    btnHtml = `<div class="flex flex-col items-end"><span class="text-green-500 text-xl">✔️</span><span class="text-[10px] text-green-700 font-mono">GEKAUFT</span></div>`;
+                    btnHtml = `<div class="flex flex-col items-end"><span class="text-green-500 text-xl">✔️</span><span class="text-[10px] text-green-700 font-mono">${i18nT('blackmarket.boughtBtn')}</span></div>`;
                 } else {
                     if(isExclusive) containerClass += " border-red-600 bg-red-950/30 hover:bg-red-900/50";
                     else containerClass += " border-gray-600 bg-black hover:bg-white/5";
@@ -421,8 +448,18 @@
             }
         }
 
-        function formatMoney(amount) { return amount.toLocaleString('de-DE'); }
-        document.addEventListener('DOMContentLoaded', loadBalance);
+        function formatMoney(amount) { return Number(amount || 0).toLocaleString(getLocale()); }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStaticPrices();
+            loadBalance();
+        });
+        window.addEventListener('limazon:languagechange', () => {
+            renderStaticPrices();
+            if (lastLeakData) displayLeak(lastLeakData);
+            if (fullCatalog && fullCatalog.length && lastOwnedBadges !== null) {
+                renderCatalog(fullCatalog, lastOwnedBadges);
+            }
+        });
     </script>
 </body>
 </html>
