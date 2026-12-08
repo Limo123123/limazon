@@ -3,14 +3,14 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763005"></script>
-    <script src="/themes/js/security.js?v=1796763005"></script>
-    <script src="/themes/js/i18n.js?v=1796763005"></script>
-    <script src="/themes/js/limo-global.js?v=1796763005" data-page="taxes"></script>
+    <script src="/themes/js/config.js?v=1796763215"></script>
+    <script src="/themes/js/security.js?v=1796763215"></script>
+    <script src="/themes/js/i18n.js?v=1796763215"></script>
+    <script src="/themes/js/limo-global.js?v=1796763215" data-page="taxes"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limo Finanzamt</title>
+    <title data-i18n="taxes.title">Limo Finanzamt</title>
     <style>
         /* --- DESIGN (CSS) --- */
         body {
@@ -168,31 +168,98 @@
 
     <div class="tax-container">
         <div class="header">
-            <h1>🏛️ Finanzamt</h1>
-            <p>Übersicht deiner Steuerlast</p>
+            <h1 data-i18n="taxes.heading">🏛️ Finanzamt</h1>
+            <p data-i18n="taxes.subtitle">Übersicht deiner Steuerlast</p>
         </div>
 
         <div id="content-area">
-            <div class="loading">Lade Steuerdaten...</div>
+            <div class="loading" data-i18n="taxes.loadingData">Lade Steuerdaten...</div>
         </div>
 
-        <a href="/" class="btn-back">← Zurück zum Dashboard</a>
+        <a href="/" class="btn-back" data-i18n="taxes.backDashboard">← Zurück zum Dashboard</a>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_URL = window.LIMO_API;
+        let lastTaxData = null;
+        let lastTaxState = null;
 
         // Geld formatieren
         const formatMoney = (amount) => {
-            return new Intl.NumberFormat('en-US', {
+            return new Intl.NumberFormat(getLocale(), {
                 style: 'currency',
                 currency: 'USD',
                 minimumFractionDigits: 2
             }).format(amount);
         };
 
-        async function initTaxDashboard() {
+        function renderTaxView() {
             const content = document.getElementById('content-area');
+            if (lastTaxState === 'unauth') {
+                content.innerHTML = `<div class="error">${i18nT('taxes.pleaseLogin', null, 'Bitte logge dich erst ein, um deine Steuern zu sehen.')}</div>`;
+                return;
+            }
+            if (lastTaxState === 'error') {
+                content.innerHTML = `<div class="error">${i18nT('taxes.errLoadData', null, 'Fehler beim Laden der Daten. Ist der Server erreichbar?')}</div>`;
+                return;
+            }
+            if (!lastTaxData) return;
+
+            const data = lastTaxData;
+            const thresholdStr = formatMoney(data.threshold);
+
+            // Status Logik
+            let bannerClass = data.isLiable ? 'danger' : 'safe';
+            let bannerIcon = data.isLiable ? '👮' : '🛡️';
+            let bannerText = data.isLiable
+                ? i18nT('taxes.bannerLiable', null, 'ACHTUNG: Du bist steuerpflichtig!')
+                : i18nT('taxes.bannerSafe', { threshold: thresholdStr }, `Du bist sicher. (Vermögen unter ${thresholdStr})`);
+
+            let nextTaxColor = data.isLiable ? '#e74c3c' : '#777';
+
+            // HTML rendern
+            content.innerHTML = `
+                <div class="status-banner ${bannerClass}">
+                    <span class="icon">${bannerIcon}</span>
+                    <span>${bannerText}</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="label">${i18nT('taxes.totalPaidLabel', null, 'Gesamt gezahlt')}</div>
+                        <div class="value" style="color: #2ecc71;">${formatMoney(data.totalPaid)}</div>
+                        <div class="desc">${i18nT('taxes.totalPaidDesc', null, 'Vielen Dank!')}</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">${i18nT('taxes.nextEstimateLabel', null, 'Nächste Schätzung')}</div>
+                        <div class="value" style="color: ${nextTaxColor};">${formatMoney(data.estimatedNextTax)}</div>
+                        <div class="desc">${i18nT('taxes.nextEstimateDesc', null, 'Fällig in max 24h')}</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">${i18nT('taxes.taxRateLabel', null, 'Steuersatz')}</div>
+                        <div class="value">${parseFloat(data.ratePercent.toFixed(3))}%</div>
+                        <div class="desc">${i18nT('taxes.taxRateDesc', null, 'Vermögenssteuer')}</div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    ${i18nT('taxes.footerInfo', { threshold: thresholdStr }, `Die Steuer wird automatisch einmal täglich abgezogen, falls dein Kontostand über <strong>${thresholdStr}</strong> liegt.`)}
+                </div>
+            `;
+        }
+
+        async function initTaxDashboard() {
+            fetch(`${API_URL}/api/auth/me`, { credentials: 'include' })
+                .then(r => r.ok ? r.json() : null)
+                .then(u => { if (u) window.LIMO_I18N?.syncFromUser(u); })
+                .catch(() => {});
 
             try {
                 // API Anfrage (mit Credentials für Session Cookie)
@@ -202,59 +269,25 @@
                 });
 
                 if (response.status === 401) {
-                    content.innerHTML = `<div class="error">Bitte logge dich erst ein, um deine Steuern zu sehen.</div>`;
+                    lastTaxState = 'unauth';
+                    renderTaxView();
                     return;
                 }
 
                 if (!response.ok) throw new Error("Netzwerkfehler");
 
-                const data = await response.json();
-
-                // Status Logik
-                let bannerClass = data.isLiable ? 'danger' : 'safe';
-                let bannerIcon = data.isLiable ? '👮' : '🛡️';
-                let bannerText = data.isLiable
-                    ? `ACHTUNG: Du bist steuerpflichtig!`
-                    : `Du bist sicher. (Vermögen unter 100 Mio)`;
-
-                let nextTaxColor = data.isLiable ? '#e74c3c' : '#777';
-
-                // HTML rendern
-                content.innerHTML = `
-                    <div class="status-banner ${bannerClass}">
-                        <span class="icon">${bannerIcon}</span>
-                        <span>${bannerText}</span>
-                    </div>
-
-                    <div class="stats-grid">
-                        <div class="card">
-                            <div class="label">Gesamt gezahlt</div>
-                            <div class="value" style="color: #2ecc71;">${formatMoney(data.totalPaid)}</div>
-                            <div class="desc">Vielen Dank!</div>
-                        </div>
-                        <div class="card">
-                            <div class="label">Nächste Schätzung</div>
-                            <div class="value" style="color: ${nextTaxColor};">${formatMoney(data.estimatedNextTax)}</div>
-                            <div class="desc">Fällig in max 24h</div>
-                        </div>
-                        <div class="card">
-                            <div class="label">Steuersatz</div>
-                            <div class="value">${parseFloat(data.ratePercent.toFixed(3))}%</div>
-                            <div class="desc">Vermögenssteuer</div>
-                        </div>
-                    </div>
-
-                    <div class="footer">
-                        Die Steuer wird automatisch einmal täglich abgezogen, falls dein Kontostand 
-                        über <strong>${formatMoney(data.threshold)}</strong> liegt.
-                    </div>
-                `;
+                lastTaxData = await response.json();
+                lastTaxState = 'ok';
+                renderTaxView();
 
             } catch (error) {
                 console.error(error);
-                content.innerHTML = `<div class="error">Fehler beim Laden der Daten. Ist der Server erreichbar?</div>`;
+                lastTaxState = 'error';
+                renderTaxView();
             }
         }
+
+        window.addEventListener('limazon:languagechange', renderTaxView);
 
         // Starten
         initTaxDashboard();

@@ -3,14 +3,14 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796763005"></script>
-    <script src="/themes/js/security.js?v=1796763005"></script>
-    <script src="/themes/js/i18n.js?v=1796763005"></script>
-    <script src="/themes/js/limo-global.js?v=1796763005" data-page="court"></script>
+    <script src="/themes/js/config.js?v=1796763215"></script>
+    <script src="/themes/js/security.js?v=1796763215"></script>
+    <script src="/themes/js/i18n.js?v=1796763215"></script>
+    <script src="/themes/js/limo-global.js?v=1796763215" data-page="court"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limo Supreme Court ⚖️</title>
+    <title data-i18n="court.title">Limo Supreme Court ⚖️</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;700&display=swap"
@@ -188,16 +188,16 @@
 
     <header class="text-center mb-8 mt-4 relative">
         <div class="absolute top-0 left-0">
-            <a href="/" class="text-xs text-gold hover:text-white tracking-widest uppercase font-bold transition-colors">← Zurück</a>
+            <a href="/" data-i18n="court.backLink" class="text-xs text-gold hover:text-white tracking-widest uppercase font-bold transition-colors">← Zurück</a>
         </div>
         <div class="inline-block border-b-2 border-gold pb-4 px-10">
-            <h1 class="text-5xl md:text-7xl font-law font-bold text-white tracking-widest uppercase">Limo Court</h1>
-            <p class="text-xs text-gold uppercase tracking-[0.4em] mt-2">Im Namen des Volkes & der KI</p>
+            <h1 class="text-5xl md:text-7xl font-law font-bold text-white tracking-widest uppercase" data-i18n="court.heading">Limo Court</h1>
+            <p class="text-xs text-gold uppercase tracking-[0.4em] mt-2" data-i18n="court.subtitle">Im Namen des Volkes & der KI</p>
         </div>
     </header>
 
     <div class="text-center mb-12">
-        <button onclick="openFileCaseModal()"
+        <button onclick="openFileCaseModal()" data-i18n="court.fileCaseBtn"
             class="bg-gradient-to-r from-yellow-700 to-yellow-600 hover:from-yellow-600 hover:to-yellow-500 text-black font-bold font-law py-3 px-8 rounded shadow-lg transform hover:scale-105 transition border border-yellow-400">
             ⚖️ ANKLAGE ERHEBEN
         </button>
@@ -208,15 +208,15 @@
         <div id="active-case" class="case-file rounded-sm p-8 md:p-12 mb-12 relative min-h-[400px] flex flex-col justify-center">
             <div id="loader" class="text-center">
                 <div class="inline-block animate-spin text-4xl mb-4 text-gold">⚖️</div>
-                <h2 class="text-xl font-law text-gray-400 uppercase tracking-widest animate-pulse">Lade Gerichtsakten...</h2>
-                <p class="text-xs font-data text-gray-600 mt-2">Verbindung zum Justiz-Server wird hergestellt.</p>
+                <h2 class="text-xl font-law text-gray-400 uppercase tracking-widest animate-pulse" data-i18n="court.loadingCases">Lade Gerichtsakten...</h2>
+                <p class="text-xs font-data text-gray-600 mt-2" data-i18n="court.connectingServer">Verbindung zum Justiz-Server wird hergestellt.</p>
             </div>
         </div>
 
         <div class="border-t border-gray-800 pt-10">
-            <h3 class="text-gold font-law text-2xl mb-8 uppercase tracking-widest text-center">Aktenarchiv</h3>
+            <h3 class="text-gold font-law text-2xl mb-8 uppercase tracking-widest text-center" data-i18n="court.archiveHeading">Aktenarchiv</h3>
             <div id="archive-list" class="space-y-4 font-data text-sm max-w-3xl mx-auto">
-                <div class="text-center text-gray-600 italic">Lade Archiv...</div>
+                <div class="text-center text-gray-600 italic" data-i18n="court.loadingArchive">Lade Archiv...</div>
             </div>
         </div>
 
@@ -227,57 +227,69 @@
         <div class="modal-paper relative">
             <button onclick="closeFileCaseModal()" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-black">&times;</button>
             <div class="text-center mb-8 border-b-2 border-gray-300 pb-4">
-                <h2 class="font-law text-3xl font-bold uppercase tracking-widest text-black">Anklageschrift</h2>
-                <p class="text-xs uppercase tracking-wider text-gray-600 mt-1">Formular 12-B / Limo Justizbehörde</p>
+                <h2 class="font-law text-3xl font-bold uppercase tracking-widest text-black" data-i18n="court.indictmentHeading">Anklageschrift</h2>
+                <p class="text-xs uppercase tracking-wider text-gray-600 mt-1" data-i18n="court.formSubtitle">Formular 12-B / Limo Justizbehörde</p>
             </div>
             <form id="prosecute-form" class="space-y-6">
                 <div>
-                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Angeklagter (Username)</label>
-                    <input type="text" id="accused-name" placeholder="Wen willst du verklagen?" class="input-official" required>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1" data-i18n="court.accusedLabel">Angeklagter (Username)</label>
+                    <input type="text" id="accused-name" placeholder="Wen willst du verklagen?" data-i18n-placeholder="court.accusedPlaceholder" class="input-official" required>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Straftatbestand</label>
+                        <label class="block text-xs uppercase font-bold text-gray-500 mb-1" data-i18n="court.crimeTypeLabel">Straftatbestand</label>
                         <select id="crime-type" class="input-official bg-transparent">
-                            <option value="Diebstahl">Diebstahl ($)</option>
-                            <option value="Betrug">Betrug / Scam</option>
-                            <option value="Beleidigung">Beleidigung</option>
-                            <option value="Griefing">Zerstörung (Griefing)</option>
-                            <option value="Sorgerechtsstreit">Sorgerechtsstreit</option>
-                            <option value="Sonstiges">Sonstiges</option>
+                            <option value="Diebstahl" data-i18n="court.crimeTheft">Diebstahl ($)</option>
+                            <option value="Betrug" data-i18n="court.crimeFraud">Betrug / Scam</option>
+                            <option value="Beleidigung" data-i18n="court.crimeInsult">Beleidigung</option>
+                            <option value="Griefing" data-i18n="court.crimeGriefing">Zerstörung (Griefing)</option>
+                            <option value="Sorgerechtsstreit" data-i18n="court.crimeCustody">Sorgerechtsstreit</option>
+                            <option value="Sonstiges" data-i18n="court.crimeOther">Sonstiges</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Verfahrensart</label>
+                        <label class="block text-xs uppercase font-bold text-gray-500 mb-1" data-i18n="court.trialTypeLabel">Verfahrensart</label>
                         <select id="trial-type" class="input-official bg-transparent">
-                            <option value="ai">KI-Richter Limo (Urteilt sofort)</option>
-                            <option value="jury">Volks-Jury (Community-Vote)</option>
+                            <option value="ai" data-i18n="court.trialAi">KI-Richter Limo (Urteilt sofort)</option>
+                            <option value="jury" data-i18n="court.trialJury">Volks-Jury (Community-Vote)</option>
                         </select>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Dein Anwalt (Optional)</label>
-                    <input type="text" id="lawyer-name-start" placeholder="Username deines Anwalts" class="input-official">
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1" data-i18n="court.lawyerOptionalLabel">Dein Anwalt (Optional)</label>
+                    <input type="text" id="lawyer-name-start" placeholder="Username deines Anwalts" data-i18n-placeholder="court.lawyerPlaceholder" class="input-official">
                 </div>
                 <div>
-                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1">Beweisführung</label>
-                    <textarea id="evidence-text" rows="3" placeholder="Was ist passiert? Beschreibe den Vorfall..." class="input-official resize-none" required></textarea>
+                    <label class="block text-xs uppercase font-bold text-gray-500 mb-1" data-i18n="court.evidenceLabel">Beweisführung</label>
+                    <textarea id="evidence-text" rows="3" placeholder="Was ist passiert? Beschreibe den Vorfall..." data-i18n-placeholder="court.evidencePlaceholder" class="input-official resize-none" required></textarea>
                 </div>
                 <div class="flex justify-between items-center pt-4">
-                    <div class="text-xs text-gray-500">*Kosten: $5.000<br>Falschaussagen = Bann.</div>
-                    <button type="submit" class="bg-black text-white font-law font-bold uppercase py-3 px-8 hover:bg-gray-800 transition shadow-lg tracking-widest border border-gold">Einreichen</button>
+                    <div class="text-xs text-gray-500" data-i18n-html="court.filingCostNote">*Kosten: $5.000<br>Falschaussagen = Bann.</div>
+                    <button type="submit" data-i18n="court.submitBtn" class="bg-black text-white font-law font-bold uppercase py-3 px-8 hover:bg-gray-800 transition shadow-lg tracking-widest border border-gold">Einreichen</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_URL = window.LIMO_API;
         let currentCaseId = null;
         let timerInterval = null;
         let userIsAdmin = false;
+        let lastCourtData = null;
 
         document.addEventListener('DOMContentLoaded', () => {
+            fetch(`${API_URL}/api/auth/me`, { credentials: 'include' })
+                .then(r => r.ok ? r.json() : null)
+                .then(u => { if (u) window.LIMO_I18N?.syncFromUser(u); })
+                .catch(() => {});
             loadCourtData();
             
             // Smart Polling Event vom globalen Skript abfangen
@@ -291,6 +303,7 @@
             try {
                 const res = await fetch(`${API_URL}/api/court/status`, { credentials: 'include' });
                 const data = await res.json();
+                lastCourtData = data;
                 
                 // Admin Flag aus dem Backend speichern
                 userIsAdmin = data.isAdmin === true;
@@ -299,7 +312,7 @@
                 renderArchive(data.archive);
             } catch (e) {
                 console.error("Court Error:", e);
-                if(!silent) document.getElementById('active-case').innerHTML = '<div class="text-center text-red-500 mt-10">Verbindungsfehler zum Gerichtshof.</div>';
+                if(!silent) document.getElementById('active-case').innerHTML = `<div class="text-center text-red-500 mt-10">${i18nT('court.errConn', null, 'Verbindungsfehler zum Gerichtshof.')}</div>`;
             }
         }
 
@@ -311,9 +324,9 @@
                 container.innerHTML = `
                     <div class="text-center py-10 opacity-50 animate-fade-in">
                         <span class="text-6xl grayscale">🏛️</span>
-                        <h2 class="text-3xl font-law text-white mt-6 uppercase tracking-widest">Gerichtshof geschlossen</h2>
-                        <p class="font-data text-sm mt-3 text-gray-400">Aktuell sind keine offenen Verfahren anhängig.</p>
-                        <p class="font-data text-xs mt-1 text-gray-600">Reiche eine Klage ein, um den Gerichtssaal zu öffnen.</p>
+                        <h2 class="text-3xl font-law text-white mt-6 uppercase tracking-widest">${i18nT('court.closedTitle', null, 'Gerichtshof geschlossen')}</h2>
+                        <p class="font-data text-sm mt-3 text-gray-400">${i18nT('court.closedDesc', null, 'Aktuell sind keine offenen Verfahren anhängig.')}</p>
+                        <p class="font-data text-xs mt-1 text-gray-600">${i18nT('court.closedHint', null, 'Reiche eine Klage ein, um den Gerichtssaal zu öffnen.')}</p>
                     </div>`;
                 return;
             }
@@ -322,6 +335,7 @@
             const shortId = c.id.substring(c.id.length - 6).toUpperCase();
             const isAI = c.trialType === 'ai';
             const isClosed = c.status === 'closed';
+            const loc = getLocale();
 
             // --- ZEIT STATUS ---
             let timeStatusHTML = '';
@@ -329,7 +343,7 @@
                 timeStatusHTML = `
                     <div class="flex justify-center -mt-6 mb-6 relative z-20">
                         <div class="bg-yellow-800 text-white px-6 py-2 text-xs font-bold uppercase tracking-widest shadow-xl rounded-full border border-yellow-500">
-                            🏛️ Verhandlung beendet (Archivierung in Kürze)
+                            ${i18nT('court.trialEndedBanner', null, '🏛️ Verhandlung beendet (Archivierung in Kürze)')}
                         </div>
                     </div>`;
             } else if (!isAI) {
@@ -337,14 +351,14 @@
                     timeStatusHTML = `
                         <div class="flex justify-center -mt-6 mb-6 relative z-20">
                             <div class="bg-red-600 text-white px-6 py-2 text-xs font-bold uppercase tracking-widest shadow-xl rounded-full border border-red-400 animate-pulse">
-                                ⚠️ Verlängerung: ${c.votesNeeded} Stimmen fehlen
+                                ${i18nT('court.overtimeBanner', { votes: c.votesNeeded }, `⚠️ Verlängerung: ${c.votesNeeded} Stimmen fehlen`)}
                             </div>
                         </div>`;
                 } else {
                     timeStatusHTML = `
                         <div class="flex justify-center -mt-6 mb-6 relative z-20">
                             <div class="bg-gray-900 text-gold px-6 py-2 text-xs font-bold uppercase tracking-widest shadow-xl rounded-full border border-gold">
-                                Urteil in: <span id="verdict-timer" class="text-white ml-2">--:--:--</span>
+                                ${i18nT('court.verdictInLabel', null, 'Urteil in:')} <span id="verdict-timer" class="text-white ml-2">--:--:--</span>
                             </div>
                         </div>`;
                 }
@@ -352,7 +366,7 @@
                 timeStatusHTML = `
                     <div class="flex justify-center -mt-6 mb-6 relative z-20">
                         <div class="bg-blue-900 text-blue-200 px-6 py-2 text-xs font-bold uppercase tracking-widest shadow-xl rounded-full border border-blue-400">
-                            🤖 KI-Richter Limo leitet die Verhandlung
+                            ${i18nT('court.aiJudgeBanner', null, '🤖 KI-Richter Limo leitet die Verhandlung')}
                         </div>
                     </div>`;
             }
@@ -374,7 +388,7 @@
                             </div>`;
                     });
                 } else {
-                    innerTranscriptHTML = `<div class="text-gray-500 italic text-center mt-20">Der Richter studiert die Akten...</div>`;
+                    innerTranscriptHTML = `<div class="text-gray-500 italic text-center mt-20">${i18nT('court.judgeReading', null, 'Der Richter studiert die Akten...')}</div>`;
                 }
             }
 
@@ -386,44 +400,44 @@
             if (isClosed) {
                 const isGuilty = c.verdict === 'guilty';
                 const verdictClass = isGuilty ? 'text-red-500 border-red-900 bg-red-950/30' : 'text-green-500 border-green-900 bg-green-950/30';
-                const verdictText = isGuilty ? 'schuldig gesprochen' : 'freigesprochen';
+                const verdictText = isGuilty ? i18nT('court.verdictGuiltyText', null, 'schuldig gesprochen') : i18nT('court.verdictInnocentText', null, 'freigesprochen');
                 
                 let fineBox = '';
                 if (c.fineAmount > 0) {
-                    let recipientText = "an die Staatskasse";
-                    if (c.fineRecipient === 'plaintiff') recipientText = "an den Kläger";
-                    if (c.fineRecipient === 'accused') recipientText = "an den Angeklagten";
-                    fineBox = `<div class="mt-3 text-red-400 font-bold">Strafzahlung: $${c.fineAmount.toLocaleString()} (${recipientText})</div>`;
+                    let recipientText = i18nT('court.recipientState', null, 'an die Staatskasse');
+                    if (c.fineRecipient === 'plaintiff') recipientText = i18nT('court.recipientPlaintiff', null, 'an den Kläger');
+                    if (c.fineRecipient === 'accused') recipientText = i18nT('court.recipientAccused', null, 'an den Angeklagten');
+                    fineBox = `<div class="mt-3 text-red-400 font-bold">${i18nT('court.fineLine', { amt: c.fineAmount.toLocaleString(loc), recipient: recipientText }, `Strafzahlung: $${c.fineAmount.toLocaleString(loc)} (${recipientText})`)}</div>`;
                 }
 
-                let chatSection = isAI ? `<h4 class="text-gold font-law uppercase text-sm mb-3 tracking-widest text-left">Verhandlungsprotokoll</h4>${transcriptHTML}` : '';
+                let chatSection = isAI ? `<h4 class="text-gold font-law uppercase text-sm mb-3 tracking-widest text-left">${i18nT('court.transcriptHeading', null, 'Verhandlungsprotokoll')}</h4>${transcriptHTML}` : '';
 
                 actionAreaHTML = `
                     <div class="animate-fade-in z-10 relative w-full">
                         ${chatSection}
                         <div class="border-2 ${verdictClass} p-6 rounded-xl text-center mt-4">
-                            <h3 class="font-law text-2xl uppercase tracking-widest mb-2">Verfahren beendet</h3>
-                            <p class="font-data text-lg">Der Angeklagte wurde <span class="font-bold uppercase">${verdictText}</span>.</p>
+                            <h3 class="font-law text-2xl uppercase tracking-widest mb-2">${i18nT('court.caseClosedHeading', null, 'Verfahren beendet')}</h3>
+                            <p class="font-data text-lg">${i18nT('court.verdictSentencePre', null, 'Der Angeklagte wurde')} <span class="font-bold uppercase">${verdictText}</span>.</p>
                             ${fineBox}
-                            <p class="text-xs text-gray-500 mt-4">Dieser Fall verbleibt noch für kurze Zeit im Gerichtssaal, bevor er ins Archiv wandert.</p>
+                            <p class="text-xs text-gray-500 mt-4">${i18nT('court.caseArchiveNotice', null, 'Dieser Fall verbleibt noch für kurze Zeit im Gerichtssaal, bevor er ins Archiv wandert.')}</p>
                         </div>
                     </div>`;
             } else if (isAI) {
                 actionAreaHTML = `
                     <div id="ai-trial-area" class="animate-fade-in z-10 relative w-full border-t border-gray-800 pt-6">
-                        <h4 class="text-gold font-law uppercase text-sm mb-3 tracking-widest">Verhandlungsprotokoll</h4>
+                        <h4 class="text-gold font-law uppercase text-sm mb-3 tracking-widest">${i18nT('court.transcriptHeading', null, 'Verhandlungsprotokoll')}</h4>
                         ${transcriptHTML}
                         
                         <div class="flex flex-col gap-3">
                             <div class="flex gap-2">
-                                <input type="text" id="argument-input" placeholder="Einspruch, Euer Ehren..." class="flex-1 input-official input-dark px-4 py-2 rounded">
-                                <button onclick="submitArgument()" class="bg-gold text-black font-law font-bold px-6 py-2 rounded hover:bg-yellow-500 transition shadow-lg">Sprechen</button>
+                                <input type="text" id="argument-input" placeholder="${i18nT('court.argumentPlaceholder', null, 'Einspruch, Euer Ehren...')}" class="flex-1 input-official input-dark px-4 py-2 rounded">
+                                <button onclick="submitArgument()" class="bg-gold text-black font-law font-bold px-6 py-2 rounded hover:bg-yellow-500 transition shadow-lg">${i18nT('court.speakBtn', null, 'Sprechen')}</button>
                             </div>
                             <div class="flex gap-2">
-                                <input type="text" id="hire-lawyer-input" placeholder="Anwalt (Username des Spielers)" class="flex-1 input-official input-dark px-4 py-2 rounded text-xs">
-                                <button onclick="hireLawyer()" class="bg-gray-800 text-white font-law font-bold px-6 py-2 border border-gray-600 rounded hover:bg-gray-700 transition text-xs">Anwalt mandatieren</button>
+                                <input type="text" id="hire-lawyer-input" placeholder="${i18nT('court.hireLawyerPlaceholder', null, 'Anwalt (Username des Spielers)')}" class="flex-1 input-official input-dark px-4 py-2 rounded text-xs">
+                                <button onclick="hireLawyer()" class="bg-gray-800 text-white font-law font-bold px-6 py-2 border border-gray-600 rounded hover:bg-gray-700 transition text-xs">${i18nT('court.hireLawyerBtn', null, 'Anwalt mandatieren')}</button>
                             </div>
-                            <p class="text-[10px] text-gray-500 text-center uppercase tracking-widest mt-1">Hinweis: Nur beteiligte Parteien dürfen sprechen. Der Angeklagte kann jederzeit einen Anwalt berufen.</p>
+                            <p class="text-[10px] text-gray-500 text-center uppercase tracking-widest mt-1">${i18nT('court.partiesNotice', null, 'Hinweis: Nur beteiligte Parteien dürfen sprechen. Der Angeklagte kann jederzeit einen Anwalt berufen.')}</p>
                         </div>
                     </div>`;
             } else {
@@ -433,21 +447,21 @@
                             <button onclick="castVote('guilty')" class="btn-verdict btn-guilty py-8 px-6 bg-red-950/20 border-2 border-red-900/50 rounded-xl flex flex-col items-center justify-center gap-4 group cursor-pointer">
                                 <span class="text-5xl group-hover:scale-110 transition duration-300 drop-shadow-lg">🔨</span>
                                 <div>
-                                    <span class="block font-law font-black text-red-500 text-3xl tracking-[0.2em] uppercase mb-1 drop-shadow-md">Schuldig</span>
-                                    <span class="block text-xs text-red-400/60 font-data uppercase tracking-wider">Bestrafen</span>
+                                    <span class="block font-law font-black text-red-500 text-3xl tracking-[0.2em] uppercase mb-1 drop-shadow-md">${i18nT('court.guiltyBtn', null, 'Schuldig')}</span>
+                                    <span class="block text-xs text-red-400/60 font-data uppercase tracking-wider">${i18nT('court.punishSub', null, 'Bestrafen')}</span>
                                 </div>
                             </button>
                             <button onclick="castVote('innocent')" class="btn-verdict btn-innocent py-8 px-6 bg-green-950/20 border-2 border-green-900/50 rounded-xl flex flex-col items-center justify-center gap-4 group cursor-pointer">
                                 <span class="text-5xl group-hover:scale-110 transition duration-300 drop-shadow-lg">⚖️</span>
                                 <div>
-                                    <span class="block font-law font-black text-green-500 text-3xl tracking-[0.2em] uppercase mb-1 drop-shadow-md">Unschuldig</span>
-                                    <span class="block text-xs text-green-400/60 font-data uppercase tracking-wider">Freisprechen</span>
+                                    <span class="block font-law font-black text-green-500 text-3xl tracking-[0.2em] uppercase mb-1 drop-shadow-md">${i18nT('court.innocentBtn', null, 'Unschuldig')}</span>
+                                    <span class="block text-xs text-green-400/60 font-data uppercase tracking-wider">${i18nT('court.acquitSub', null, 'Freisprechen')}</span>
                                 </div>
                             </button>
                         </div>
                         <div class="flex justify-between text-xs font-data text-gray-400 mb-2 px-1">
                             <span id="guilty-perc" class="text-red-400 font-bold">${c.stats.guiltyPerc}%</span>
-                            <span class="uppercase tracking-widest opacity-50">Öffentliche Meinung</span>
+                            <span class="uppercase tracking-widest opacity-50">${i18nT('court.publicOpinion', null, 'Öffentliche Meinung')}</span>
                             <span id="innocent-perc" class="text-green-400 font-bold">${c.stats.innocentPerc}%</span>
                         </div>
                         <div class="vote-bar-bg border border-white/10">
@@ -455,7 +469,7 @@
                             <div id="bar-innocent" class="vote-fill-innocent" style="width: ${c.stats.innocentPerc}%"></div>
                         </div>
                         <div class="text-center mt-3 text-xs text-gray-600 font-data">
-                            <span id="total-votes" class="text-white font-bold">${c.stats.total}</span> Stimmen abgegeben
+                            <span id="total-votes" class="text-white font-bold">${c.stats.total}</span> ${i18nT('court.votesCastSuffix', null, 'Stimmen abgegeben')}
                         </div>
                     </div>`;
             }
@@ -465,12 +479,12 @@
 
                 <div class="flex flex-col md:flex-row justify-between items-start mb-8 border-b border-gray-800 pb-6 animate-fade-in relative z-10">
                     <div>
-                        <span class="text-xs font-data ${isAI ? 'text-blue-500 bg-blue-950/30 border-blue-900' : 'text-red-500 bg-red-950/30 border-red-900'} px-3 py-1 border rounded">AKTE #${shortId}</span>
+                        <span id="case-file-badge" class="text-xs font-data ${isAI ? 'text-blue-500 bg-blue-950/30 border-blue-900' : 'text-red-500 bg-red-950/30 border-red-900'} px-3 py-1 border rounded">${i18nT('court.fileBadge', { id: shortId }, `AKTE #${shortId}`)}</span>
                         <h2 class="text-3xl font-law text-white mt-3 uppercase">${c.crime}</h2>
                     </div>
                     <div class="text-right mt-4 md:mt-0">
-                        <div class="text-xs text-gray-500 font-data uppercase tracking-widest">Vorsitz</div>
-                        <div class="text-gold font-law text-xl">${isAI ? 'Richter Limo (KI)' : 'The Community'}</div>
+                        <div class="text-xs text-gray-500 font-data uppercase tracking-widest">${i18nT('court.presidingLabel', null, 'Vorsitz')}</div>
+                        <div class="text-gold font-law text-xl">${isAI ? i18nT('court.presidingAi', null, 'Richter Limo (KI)') : i18nT('court.presidingCommunity', null, 'Die Community')}</div>
                     </div>
                 </div>
 
@@ -478,10 +492,10 @@
                     <div class="flex-1 text-center group w-full">
                         <div class="relative inline-block">
                             <img src="${c.accusedAvatar}" class="w-32 h-32 rounded-full border-4 border-red-900/60 shadow-2xl grayscale group-hover:grayscale-0 transition duration-500">
-                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-red-900 text-white text-[10px] px-3 py-1 font-bold uppercase tracking-wider rounded border border-red-500">Angeklagter</div>
+                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-red-900 text-white text-[10px] px-3 py-1 font-bold uppercase tracking-wider rounded border border-red-500">${i18nT('court.roleAccused', null, 'Angeklagter')}</div>
                         </div>
                         <h3 class="text-3xl font-law text-white mt-5">${c.accused}</h3>
-                        ${c.accusedLawyer ? `<div class="text-[10px] text-gray-400 font-data mt-1 uppercase">Anwalt: ${c.accusedLawyer}</div>` : ''}
+                        ${c.accusedLawyer ? `<div class="text-[10px] text-gray-400 font-data mt-1 uppercase">${i18nT('court.lawyerLine', { name: c.accusedLawyer }, `Anwalt: ${c.accusedLawyer}`)}</div>` : ''}
                     </div>
 
                     <div class="w-16 h-16 bg-gradient-to-br from-yellow-600 to-yellow-800 rounded-full flex items-center justify-center font-law font-black text-xl text-black shadow-lg z-10 border-2 border-yellow-400">VS</div>
@@ -489,25 +503,25 @@
                     <div class="flex-1 text-center group w-full">
                         <div class="relative inline-block">
                             <img src="${c.plaintiffAvatar}" class="w-32 h-32 rounded-full border-4 border-green-900/60 shadow-2xl grayscale group-hover:grayscale-0 transition duration-500">
-                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-green-900 text-white text-[10px] px-3 py-1 font-bold uppercase tracking-wider rounded border border-green-500">Kläger</div>
+                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-green-900 text-white text-[10px] px-3 py-1 font-bold uppercase tracking-wider rounded border border-green-500">${i18nT('court.rolePlaintiff', null, 'Kläger')}</div>
                         </div>
                         <h3 class="text-3xl font-law text-white mt-5">${c.plaintiff}</h3>
-                        ${c.plaintiffLawyer ? `<div class="text-[10px] text-gray-400 font-data mt-1 uppercase">Anwalt: ${c.plaintiffLawyer}</div>` : ''}
+                        ${c.plaintiffLawyer ? `<div class="text-[10px] text-gray-400 font-data mt-1 uppercase">${i18nT('court.lawyerLine', { name: c.plaintiffLawyer }, `Anwalt: ${c.plaintiffLawyer}`)}</div>` : ''}
                     </div>
                 </div>
 
                 <div class="bg-black/40 p-6 border-l-4 border-gold mb-8 relative animate-fade-in z-10">
-                    <span class="absolute top-0 right-0 bg-gold text-black text-[10px] px-2 py-0.5 font-bold uppercase">Beweismittel A</span>
+                    <span class="absolute top-0 right-0 bg-gold text-black text-[10px] px-2 py-0.5 font-bold uppercase">${i18nT('court.evidenceBadge', null, 'Beweismittel A')}</span>
                     <p class="font-serif italic text-lg leading-relaxed text-gray-300">"${c.description}"</p>
                 </div>
 
                 ${actionAreaHTML}
 
-                <div id="stamp-guilty" class="stamp-mark stamp-guilty border-red-600 text-red-600">SCHULDIG</div>
-                <div id="stamp-innocent" class="stamp-mark stamp-innocent border-green-600 text-green-600">FREISPRUCH</div>
+                <div id="stamp-guilty" class="stamp-mark stamp-guilty border-red-600 text-red-600">${i18nT('court.stampGuilty', null, 'SCHULDIG')}</div>
+                <div id="stamp-innocent" class="stamp-mark stamp-innocent border-green-600 text-green-600">${i18nT('court.stampInnocent', null, 'FREISPRUCH')}</div>
             `;
 
-            if (!silent || document.getElementById('active-case').innerHTML.indexOf('AKTE #') === -1) {
+            if (!silent || !document.getElementById('case-file-badge')) {
                 container.innerHTML = newHTML;
             } else if ((isAI || isClosed) && silent) {
                 const oldTranscript = document.getElementById('court-transcript');
@@ -532,26 +546,27 @@
             container.innerHTML = '';
 
             if (!archive || archive.length === 0) {
-                container.innerHTML = '<div class="text-center text-gray-600 text-xs py-4">Noch keine abgeschlossenen Fälle.</div>';
+                container.innerHTML = `<div class="text-center text-gray-600 text-xs py-4">${i18nT('court.noArchivedCases', null, 'Noch keine abgeschlossenen Fälle.')}</div>`;
                 return;
             }
 
+            const loc = getLocale();
             archive.forEach(item => {
                 const isGuilty = item.verdict === 'guilty';
                 const badgeColor = isGuilty ? 'red' : 'green';
-                const verdictText = isGuilty ? 'VERURTEILT' : 'FREISPRUCH';
+                const verdictText = isGuilty ? i18nT('court.archiveVerdictGuilty', null, 'VERURTEILT') : i18nT('court.archiveVerdictInnocent', null, 'FREISPRUCH');
                 const shortId = item.id.substring(item.id.length - 6).toUpperCase();
 
                 let fineText = '';
                 if (item.fineAmount && item.fineAmount > 0) {
-                    let recipientText = "an die Staatskasse";
-                    if (item.fineRecipient === 'plaintiff') recipientText = "an den Kläger";
-                    if (item.fineRecipient === 'accused') recipientText = "an den Angeklagten";
-                    fineText = `<div class="mt-1 text-red-400 text-[10px] uppercase font-bold">Strafzahlung: $${item.fineAmount.toLocaleString()} ${recipientText}</div>`;
+                    let recipientText = i18nT('court.recipientState', null, 'an die Staatskasse');
+                    if (item.fineRecipient === 'plaintiff') recipientText = i18nT('court.recipientPlaintiff', null, 'an den Kläger');
+                    if (item.fineRecipient === 'accused') recipientText = i18nT('court.recipientAccused', null, 'an den Angeklagten');
+                    fineText = `<div class="mt-1 text-red-400 text-[10px] uppercase font-bold">${i18nT('court.archiveFineLine', { amt: item.fineAmount.toLocaleString(loc), recipient: recipientText }, `Strafzahlung: $${item.fineAmount.toLocaleString(loc)} ${recipientText}`)}</div>`;
                 }
 
                 const adminBtn = userIsAdmin ? `
-                    <button onclick="deleteCase('${item.id}')" class="ml-4 text-gray-600 hover:text-red-500 transition" title="Fall restlos löschen">
+                    <button onclick="deleteCase('${item.id}')" class="ml-4 text-gray-600 hover:text-red-500 transition" title="${i18nT('court.deleteCaseTitle', null, 'Fall restlos löschen')}">
                         🛡️🗑️
                     </button>
                 ` : '';
@@ -591,7 +606,7 @@
                     showStamp(verdict); lockVoting();
                     setTimeout(loadCourtData, 500);
                 } else { alert(data.error); }
-            } catch (e) { alert("Fehler"); }
+            } catch (e) { alert(i18nT('court.errGeneric', null, 'Fehler')); }
         }
 
         async function submitArgument() {
@@ -613,7 +628,7 @@
                 } else { 
                     alert(data.error); 
                 }
-            } catch (e) { alert("Fehler beim Senden des Arguments."); }
+            } catch (e) { alert(i18nT('court.errSendArg', null, 'Fehler beim Senden des Arguments.')); }
         }
 
         async function hireLawyer() {
@@ -636,11 +651,11 @@
                 } else { 
                     alert(data.error); 
                 }
-            } catch (e) { alert("Fehler bei der Anwaltsmandatierung."); }
+            } catch (e) { alert(i18nT('court.errHireLawyer', null, 'Fehler bei der Anwaltsmandatierung.')); }
         }
 
         async function deleteCase(id) {
-            if (!confirm("Admin: Willst du diesen Gerichtsfall wirklich RESTLOS aus der Datenbank löschen?")) return;
+            if (!confirm(i18nT('court.confirmDeleteCase', null, 'Admin: Willst du diesen Gerichtsfall wirklich RESTLOS aus der Datenbank löschen?'))) return;
             try {
                 const res = await fetch(`${API_URL}/api/admin/court/cases/${id}`, {
                     method: 'DELETE', credentials: 'include'
@@ -652,14 +667,13 @@
                 } else {
                     alert(data.error);
                 }
-            } catch (e) { alert("Fehler beim Löschen."); }
+            } catch (e) { alert(i18nT('court.errDeleteCase', null, 'Fehler beim Löschen.')); }
         }
 
         document.getElementById('prosecute-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = e.target.querySelector('button');
-            const originalText = btn.innerText;
-            btn.innerText = "Sende..."; btn.disabled = true;
+            btn.innerText = i18nT('court.sendingBtn', null, 'Sende...'); btn.disabled = true;
 
             const accused = document.getElementById('accused-name').value;
             const crime = document.getElementById('crime-type').value;
@@ -675,14 +689,14 @@
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    alert("Anklage erfolgreich! Kosten: $5.000");
+                    alert(i18nT('court.filingSuccess', null, 'Anklage erfolgreich! Kosten: $5.000'));
                     closeFileCaseModal(); loadCourtData();
                     document.getElementById('accused-name').value = "";
                     document.getElementById('evidence-text').value = "";
                     document.getElementById('lawyer-name-start').value = "";
                 } else { alert(data.error); }
-            } catch (e) { alert("Fehler"); }
-            btn.innerText = originalText; btn.disabled = false;
+            } catch (e) { alert(i18nT('court.errGeneric', null, 'Fehler')); }
+            btn.innerText = i18nT('court.submitBtn', null, 'Einreichen'); btn.disabled = false;
         });
 
         function startTimer(isoDate) {
@@ -695,7 +709,7 @@
                 const now = new Date().getTime();
                 const diff = target - now;
                 if (diff < 0) {
-                    el.innerText = "BEENDET...";
+                    el.innerText = i18nT('court.timerEnded', null, 'BEENDET...');
                     clearInterval(timerInterval);
                     setTimeout(loadCourtData, 2000); 
                     return;
@@ -728,6 +742,12 @@
             modal.classList.remove('open');
             setTimeout(() => modal.style.display = 'none', 300);
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (!lastCourtData) return;
+            renderActiveCase(lastCourtData.activeCase, false);
+            renderArchive(lastCourtData.archive);
+        });
     </script>
 </body>
 </html>
