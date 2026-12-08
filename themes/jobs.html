@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796671773"></script>
-    <script src="/themes/js/security.js?v=1796671773"></script>
-    <script src="/themes/js/i18n.js?v=1796671773"></script>
-    <script src="/themes/js/limo-global.js?v=1796671773" data-page="jobs"></script>
+    <script src="/themes/js/config.js?v=1796757226"></script>
+    <script src="/themes/js/security.js?v=1796757226"></script>
+    <script src="/themes/js/i18n.js?v=1796757226"></script>
+    <script src="/themes/js/limo-global.js?v=1796757226" data-page="jobs"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -163,34 +163,35 @@
 <body>
 
     <div class="container">
-        <h1>💼 Job Center</h1>
+        <h1 data-i18n="jobs.title">💼 Job Center</h1>
 
         <div class="my-office" id="office-container">
             <div id="no-job-msg" style="display:none;">
-                <h2>Du bist arbeitslos.</h2>
-                <p style="color:#94a3b8;">Wähle unten einen Job aus, um Geld zu verdienen!</p>
+                <h2 data-i18n="jobs.unemployedTitle">Du bist arbeitslos.</h2>
+                <p style="color:#94a3b8;" data-i18n="jobs.unemployedDesc">Wähle unten einen Job aus, um Geld zu verdienen!</p>
             </div>
 
             <div id="active-job-ui">
-                <span class="job-level">Level <span id="current-level">1</span></span>
-                <div class="job-title-large" id="current-job-title">Lade...</div>
-                <div style="margin-bottom: 20px; color: #94a3b8;">Gehalt: <span id="current-salary" class="text-green-400">---</span></div>
+                <span class="job-level"><span data-i18n="jobs.levelPrefix">Level</span> <span id="current-level">1</span></span>
+                <div class="job-title-large" id="current-job-title" data-i18n="common.loading">Lade...</div>
+                <div style="margin-bottom: 20px; color: #94a3b8;"><span data-i18n="jobs.salaryPrefix">Gehalt:</span> <span id="current-salary" class="text-green-400">---</span></div>
 
-                <button id="btn-work" class="btn-work" onclick="doWork()">ARBEITEN</button>
+                <button id="btn-work" class="btn-work" onclick="doWork()" data-i18n="jobs.workBtn">ARBEITEN</button>
                 <div id="cooldown-display" class="cooldown-text"></div>
             </div>
         </div>
 
-        <div class="section-title">Karriereleiter & Stellenmarkt</div>
+        <div class="section-title" data-i18n="jobs.sectionTitle">Karriereleiter & Stellenmarkt</div>
         <div class="job-grid" id="job-list">
-            <div style="color:#64748b;">Lade Angebote...</div>
+            <div style="color:#64748b;" data-i18n="jobs.loadingOffers">Lade Angebote...</div>
         </div>
 
-        <a href="/" class="back-link">← Zurück zum Dashboard</a>
+        <a href="/" class="back-link" data-i18n="jobs.backDashboard">← Zurück zum Dashboard</a>
     </div>
 
     <script>
         const API_URL = window.LIMO_API;
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
         
         let cooldownInterval = null;
         let myData = null;
@@ -202,7 +203,7 @@
             try {
                 const res = await fetch(`${API_URL}/api/jobs`, { credentials: 'include' });
                 if (res.status === 401) {
-                    document.body.innerHTML = "<h2 style='text-align:center; color:white;'>Bitte einloggen.</h2>";
+                    document.body.innerHTML = `<h2 style='text-align:center; color:white;'>${i18nT('jobs.pleaseLogin', 'Bitte einloggen.')}</h2>`;
                     return;
                 }
                 const data = await res.json();
@@ -217,7 +218,7 @@
 
             } catch (e) {
                 console.error(e);
-                document.getElementById('office-container').innerHTML = "Fehler beim Laden.";
+                document.getElementById('office-container').innerHTML = i18nT('jobs.loadError', 'Fehler beim Laden.');
             }
         }
 
@@ -250,9 +251,9 @@
             list.innerHTML = data.availableJobs.map(job => {
                 const isCurrent = data.currentJob === job.id;
                 const activeClass = isCurrent ? 'active' : '';
-                const btnText = isCurrent ? 'Aktuell' : 'Bewerben';
+                const btnText = isCurrent ? i18nT('jobs.currentBtn', 'Aktuell') : i18nT('jobs.applyBtn', 'Bewerben');
                 const btnDisabled = isCurrent ? 'disabled' : '';
-                const costText = job.cost > 0 ? `Kosten: $${job.cost.toLocaleString()}` : 'Kostenlos';
+                const costText = job.cost > 0 ? i18nT('jobs.costPaid', `Kosten: $${job.cost.toLocaleString()}`, { cost: job.cost.toLocaleString() }) : i18nT('jobs.costFree', 'Kostenlos');
                 const btnColor = isCurrent ? 'background:#22c55e;' : ''; // Grün wenn aktiv
 
                 // Zeit formatieren
@@ -263,10 +264,10 @@
                 <div class="job-card ${activeClass}">
                     <div>
                         <div class="job-name">${job.title}</div>
-                        <div class="job-salary">$${job.salary} <span style="font-size:0.8em;color:#64748b;">/ Arbeit</span></div>
+                        <div class="job-salary">$${job.salary} <span style="font-size:0.8em;color:#64748b;">${i18nT('jobs.perShift', '/ Arbeit')}</span></div>
                         <div class="job-meta">
-                            ⏳ Pause: ${timeText}<br>
-                            🎓 Benötigt Level: ${job.reqLevel}
+                            ${i18nT('jobs.pauseLabel', `⏳ Pause: ${timeText}`, { time: timeText })}<br>
+                            ${i18nT('jobs.reqLevelLabel', `🎓 Benötigt Level: ${job.reqLevel}`, { level: job.reqLevel })}
                         </div>
                     </div>
                     <div>
@@ -286,7 +287,7 @@
 
             // UI Feedback sofort
             btn.disabled = true;
-            btn.innerText = "Arbeite...";
+            btn.innerText = i18nT('jobs.workingBtn', 'Arbeite...');
 
             try {
                 const res = await fetch(`${API_URL}/api/jobs/work`, { 
@@ -312,15 +313,15 @@
                 }
 
             } catch (e) {
-                alert("Verbindungsfehler");
+                alert(i18nT('jobs.connectionError', 'Verbindungsfehler'));
                 btn.disabled = false;
-                btn.innerText = "ARBEITEN";
+                btn.innerText = i18nT('jobs.workBtn', 'ARBEITEN');
             }
         }
 
         async function selectJob(jobId, cost) {
             if(cost > 0) {
-                if(!confirm(`Willst du wirklich umschulen? Das kostet dich $${cost}. Dein Job-Level wird auf 1 zurückgesetzt.`)) return;
+                if(!confirm(i18nT('jobs.confirmSwitch', `Willst du wirklich umschulen? Das kostet dich $${cost}. Dein Job-Level wird auf 1 zurückgesetzt.`, { cost }))) return;
             }
 
             try {
@@ -338,7 +339,7 @@
                 } else {
                     alert(data.error);
                 }
-            } catch(e) { alert("Fehler."); }
+            } catch(e) { alert(i18nT('common.error', 'Fehler') + '.'); }
         }
 
         // --- TIMER LOGIC ---
@@ -354,17 +355,17 @@
                     clearInterval(cooldownInterval);
                     display.innerText = "";
                     btn.disabled = false;
-                    btn.innerText = "ARBEITEN";
+                    btn.innerText = i18nT('jobs.workBtn', 'ARBEITEN');
                     return;
                 }
 
                 btn.disabled = true;
-                btn.innerText = "PAUSE";
+                btn.innerText = i18nT('jobs.breakBtn', 'PAUSE');
                 
                 // Format MM:SS
                 const m = Math.floor(left / 60).toString().padStart(2, '0');
                 const s = (left % 60).toString().padStart(2, '0');
-                display.innerText = `Nächste Schicht in: ${m}:${s}`;
+                display.innerText = i18nT('jobs.nextShift', `Nächste Schicht in: ${m}:${s}`, { time: `${m}:${s}` });
                 
                 left--;
             };

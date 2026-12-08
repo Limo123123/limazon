@@ -3,10 +3,10 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796671773"></script>
-    <script src="/themes/js/security.js?v=1796671773"></script>
-    <script src="/themes/js/i18n.js?v=1796671773"></script>
-    <script src="/themes/js/limo-global.js?v=1796671773" data-page="bank"></script>
+    <script src="/themes/js/config.js?v=1796757226"></script>
+    <script src="/themes/js/security.js?v=1796757226"></script>
+    <script src="/themes/js/i18n.js?v=1796757226"></script>
+    <script src="/themes/js/limo-global.js?v=1796757226" data-page="bank"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -170,8 +170,8 @@
 
     <header class="p-6 flex justify-between items-center z-10">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-white">Limo Bank</h1>
-            <p class="text-xs text-slate-400">Secure Transaction Layer</p>
+            <h1 class="text-2xl font-bold tracking-tight text-white" data-i18n="bank.title">Limo Bank</h1>
+            <p class="text-xs text-slate-400" data-i18n="bank.subtitle">Secure Transaction Layer</p>
         </div>
         <button onclick="openProfile()" class="group relative">
             <div id="user-avatar"
@@ -199,13 +199,13 @@
                         Debit</span>
                     
                     <div class="bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
-                        <span class="text-[10px] uppercase tracking-wider text-white/70">Schufa</span>
+                        <span class="text-[10px] uppercase tracking-wider text-white/70" data-i18n="bank.schufa">Schufa</span>
                         <span id="card-schufa" class="text-sm font-bold text-white drop-shadow-md">---</span>
                     </div>
                 </div>
 
                 <div class="mt-4">
-                    <span class="text-xs font-medium text-white/80 block mb-1">Available Balance</span>
+                    <span class="text-xs font-medium text-white/80 block mb-1" data-i18n="bank.availableBalance">Available Balance</span>
                     <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-md truncate font-mono"
                         id="display-balance">----</h2>
                     <p class="text-sm font-bold mt-1 text-white/90 font-mono drop-shadow-sm" id="display-tokens">--
@@ -215,7 +215,7 @@
                 <div class="flex justify-between items-end">
                     <span class="font-mono text-sm text-white/70 tracking-wider shadow-black">**** 4242</span>
                     <div class="text-right">
-                        <span class="text-[8px] text-white/70 block uppercase tracking-wider mb-0.5">Card Holder</span>
+                        <span class="text-[8px] text-white/70 block uppercase tracking-wider mb-0.5" data-i18n="bank.cardHolder">Card Holder</span>
                         <span class="text-sm font-bold text-white uppercase tracking-wide drop-shadow-md"
                             id="card-holder">LOADING...</span>
                     </div>
@@ -234,7 +234,7 @@
                         </path>
                     </svg>
                 </div>
-                <span class="text-sm font-bold text-slate-200">Geld senden</span>
+                <span class="text-sm font-bold text-slate-200" data-i18n="bank.sendMoney">Geld senden</span>
             </button>
             <button onclick="openTransferModal('token')"
                 class="glass p-4 rounded-xl flex flex-col items-center gap-3 hover:bg-white/10 transition active:scale-95 group">
@@ -245,7 +245,7 @@
                             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </div>
-                <span class="text-sm font-bold text-slate-200">Tokens senden</span>
+                <span class="text-sm font-bold text-slate-200" data-i18n="bank.sendTokens">Tokens senden</span>
             </button>
         </div>
 
@@ -257,26 +257,26 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path>
                     </svg>
                 </div>
-                <span class="text-sm font-bold text-slate-200 z-10">Kredite</span>
+                <span class="text-sm font-bold text-slate-200 z-10" data-i18n="bank.loans">Kredite</span>
             </button>
 
             <div onclick="claimDaily()"
                 class="bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl p-4 text-white shadow-lg transform hover:scale-105 transition cursor-pointer relative overflow-hidden group flex flex-col items-center justify-center gap-1">
                 <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full group-hover:scale-150 transition"></div>
                 <span class="text-2xl mb-1">🎁</span>
-                <span class="font-bold text-sm">Tagesbonus</span>
+                <span class="font-bold text-sm" data-i18n="bank.dailyBonus">Tagesbonus</span>
             </div>
         </div>
 
         <div class="mb-4 flex justify-between items-end px-1">
-            <h3 class="text-lg font-bold text-white">Letzte Umsätze</h3>
-            <button onclick="loadTransactions()"
+            <h3 class="text-lg font-bold text-white" data-i18n="bank.recentTx">Letzte Umsätze</h3>
+            <button onclick="loadTransactions()" data-i18n="bank.refreshBtn"
                 class="text-xs text-indigo-400 hover:text-indigo-300 font-bold bg-indigo-400/10 px-2 py-1 rounded transition">Aktualisieren
                 ↻</button>
         </div>
 
         <div id="tx-list" class="space-y-3 pb-8">
-            <div class="p-8 rounded-xl text-center border border-dashed border-slate-700 text-slate-500 text-sm">Lade
+            <div class="p-8 rounded-xl text-center border border-dashed border-slate-700 text-slate-500 text-sm" data-i18n="bank.loadingTx">Lade
                 Umsätze...</div>
         </div>
 
@@ -286,21 +286,21 @@
         <div class="bg-[#0f172a] rounded-t-3xl p-6 w-full max-w-md mx-auto slide-up border-t border-slate-700 shadow-2xl relative">
             <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-6"></div>
 
-            <h3 class="text-2xl font-bold mb-1 text-white" id="modal-title">Überweisung</h3>
-            <p class="text-slate-400 text-sm mb-6" id="modal-subtitle">Sende Geld an Freunde</p>
+            <h3 class="text-2xl font-bold mb-1 text-white" id="modal-title" data-i18n="bank.modalTitleTransfer">Überweisung</h3>
+            <p class="text-slate-400 text-sm mb-6" id="modal-subtitle" data-i18n="bank.modalSubtitleTransfer">Sende Geld an Freunde</p>
 
             <form onsubmit="submitTransfer(event)">
                 <input type="hidden" id="tx-type">
 
                 <div class="mb-5 relative">
-                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider">Empfänger</label>
+                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider" data-i18n="bank.recipientLabel">Empfänger</label>
                     <input type="text" id="tx-to" class="input-dark w-full p-4 rounded-xl text-lg font-medium"
                         placeholder="@username" oninput="handleUserSearch(this.value)" autocomplete="off" required>
                     <div id="user-search-results" class="search-results hidden"></div>
                 </div>
 
                 <div class="mb-2 relative">
-                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider">Betrag</label>
+                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider" data-i18n="bank.amountLabel">Betrag</label>
                     <input type="number" id="tx-amount" step="0.01" min="0.01"
                         class="input-dark w-full p-4 rounded-xl text-3xl font-mono font-bold text-white placeholder-slate-600"
                         placeholder="0.00" oninput="updateFeePreview()" required>
@@ -309,8 +309,8 @@
 
                 <div class="flex items-center justify-between bg-slate-800 p-3 rounded-xl mb-5 border border-slate-700">
                     <div>
-                        <span class="text-sm font-bold text-white block">High-Limit Modus 🚀</span>
-                        <span class="text-xs text-slate-400">Bis zu 9 Billiarden (1% Gebühr)</span>
+                        <span class="text-sm font-bold text-white block" data-i18n="bank.highLimitTitle">High-Limit Modus 🚀</span>
+                        <span class="text-xs text-slate-400" data-i18n="bank.highLimitDesc">Bis zu 9 Billiarden (1% Gebühr)</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="tx-high-limit" class="sr-only peer" onchange="updateFeePreview()">
@@ -320,25 +320,25 @@
 
                 <div id="fee-preview" class="hidden mb-5 text-xs bg-indigo-900/20 p-3 rounded-lg border border-indigo-500/30">
                     <div class="flex justify-between mb-1">
-                        <span class="text-slate-400">Gebühr (1%):</span>
+                        <span class="text-slate-400" data-i18n="bank.feeLabel">Gebühr (1%):</span>
                         <span class="text-red-400 font-mono" id="calc-fee">-$0.00</span>
                     </div>
                     <div class="flex justify-between font-bold">
-                        <span class="text-slate-300">Empfänger erhält:</span>
+                        <span class="text-slate-300" data-i18n="bank.recipientGets">Empfänger erhält:</span>
                         <span class="text-emerald-400 font-mono" id="calc-receive">$0.00</span>
                     </div>
                 </div>
 
                 <div class="mb-8">
-                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider">Zweck</label>
+                    <label class="text-xs uppercase text-indigo-400 font-bold mb-2 block tracking-wider" data-i18n="bank.reasonLabel">Zweck</label>
                     <input type="text" id="tx-reason" class="input-dark w-full p-4 rounded-xl text-sm"
-                        placeholder="z.B. Pizza 🍕" autocomplete="off">
+                        placeholder="z.B. Pizza 🍕" data-i18n-placeholder="bank.reasonPlaceholder" autocomplete="off">
                 </div>
 
                 <div class="flex gap-4">
-                    <button type="button" onclick="closeModal('transfer-modal')"
+                    <button type="button" onclick="closeModal('transfer-modal')" data-i18n="common.cancel"
                         class="flex-1 py-4 rounded-xl font-bold text-slate-400 bg-slate-800 hover:bg-slate-700 transition">Abbrechen</button>
-                    <button type="submit"
+                    <button type="submit" data-i18n="bank.sendBtn"
                         class="flex-1 bg-indigo-600 py-4 rounded-xl font-bold text-white hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/20 active:scale-95">Senden ➜</button>
                 </div>
             </form>
@@ -351,30 +351,30 @@
 
             <div class="flex justify-between items-center mb-6">
                 <div>
-                    <h3 class="text-2xl font-bold text-white">Zentralbank</h3>
-                    <p class="text-slate-400 text-sm">Kredite & Schufa</p>
+                    <h3 class="text-2xl font-bold text-white" data-i18n="bank.centralBank">Zentralbank</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="bank.loansAndSchufa">Kredite & Schufa</p>
                 </div>
                 <div class="text-right bg-slate-800 p-2 rounded-xl border border-slate-700">
-                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block mb-0.5">Dein Score</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-wider block mb-0.5" data-i18n="bank.yourScore">Dein Score</span>
                     <span id="loan-schufa-score" class="text-xl font-bold font-mono">---</span>
-                    <div id="loan-schufa-rating" class="text-[10px] uppercase font-bold mt-0.5">Lade...</div>
+                    <div id="loan-schufa-rating" class="text-[10px] uppercase font-bold mt-0.5" data-i18n="common.loading">Lade...</div>
                 </div>
             </div>
 
-            <div id="loan-loading" class="text-center py-8 text-slate-400 text-sm">Prüfe Akten...</div>
+            <div id="loan-loading" class="text-center py-8 text-slate-400 text-sm" data-i18n="bank.checkingFiles">Prüfe Akten...</div>
 
             <div id="loan-apply-view" class="hidden">
                 <div class="bg-indigo-900/20 border border-indigo-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-sm text-indigo-200 mb-2">Dein Kreditrahmen beträgt bis zu:</p>
+                    <p class="text-sm text-indigo-200 mb-2" data-i18n="bank.creditLimitLabel">Dein Kreditrahmen beträgt bis zu:</p>
                     <h4 class="text-3xl font-mono font-bold text-white mb-1" id="loan-max-amount">$0.00</h4>
-                    <p class="text-xs text-indigo-300">Zinssatz: <span id="loan-interest-rate" class="font-bold">-%</span> (Zahlbar in 14 Tagen)</p>
+                    <p class="text-xs text-indigo-300"><span data-i18n="bank.interestRatePrefix">Zinssatz:</span> <span id="loan-interest-rate" class="font-bold">-%</span> <span data-i18n="bank.interestRateSuffix">(Zahlbar in 14 Tagen)</span></p>
                 </div>
 
                 <p id="loan-error-msg" class="text-sm text-red-400 mb-4 bg-red-500/10 p-3 rounded-lg border border-red-500/20 hidden"></p>
 
                 <form onsubmit="submitLoanApply(event)">
                     <div class="mb-6 relative">
-                        <label class="text-xs uppercase text-slate-400 font-bold mb-2 block tracking-wider">Wunschbetrag</label>
+                        <label class="text-xs uppercase text-slate-400 font-bold mb-2 block tracking-wider" data-i18n="bank.desiredAmountLabel">Wunschbetrag</label>
                         <input type="number" id="loan-request-amount" step="1" min="1"
                             class="input-dark w-full p-4 rounded-xl text-2xl font-mono font-bold text-white"
                             placeholder="0" required>
@@ -382,9 +382,9 @@
                     </div>
 
                     <div class="flex gap-4">
-                        <button type="button" onclick="closeModal('loan-modal')"
+                        <button type="button" onclick="closeModal('loan-modal')" data-i18n="bank.closeBtn"
                             class="flex-1 py-4 rounded-xl font-bold text-slate-400 bg-slate-800 hover:bg-slate-700 transition">Schließen</button>
-                        <button type="submit" id="btn-loan-apply"
+                        <button type="submit" id="btn-loan-apply" data-i18n="bank.applyBtn"
                             class="flex-1 bg-blue-600 py-4 rounded-xl font-bold text-white hover:bg-blue-500 transition shadow-lg shadow-blue-500/20 active:scale-95">Beantragen</button>
                     </div>
                 </form>
@@ -392,27 +392,27 @@
 
             <div id="loan-pay-view" class="hidden">
                 <div class="bg-red-900/20 border border-red-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-sm text-red-200 mb-2">Offene Schulden:</p>
+                    <p class="text-sm text-red-200 mb-2" data-i18n="bank.openDebtLabel">Offene Schulden:</p>
                     <h4 class="text-3xl font-mono font-bold text-white mb-1" id="loan-debt-amount">$0.00</h4>
-                    <p class="text-xs text-red-300">Fällig am: <span id="loan-due-date" class="font-bold">--.--.----</span></p>
+                    <p class="text-xs text-red-300"><span data-i18n="bank.dueOnPrefix">Fällig am:</span> <span id="loan-due-date" class="font-bold">--.--.----</span></p>
                 </div>
 
                 <form onsubmit="submitLoanPay(event)">
                     <div class="mb-6 relative">
-                        <label class="text-xs uppercase text-slate-400 font-bold mb-2 block tracking-wider">Zahlungsbetrag</label>
+                        <label class="text-xs uppercase text-slate-400 font-bold mb-2 block tracking-wider" data-i18n="bank.payAmountLabel">Zahlungsbetrag</label>
                         <input type="number" id="loan-pay-amount" step="0.01" min="0.01"
                             class="input-dark w-full p-4 rounded-xl text-2xl font-mono font-bold text-white"
                             placeholder="0.00" required>
                         <span class="absolute right-5 top-10 text-slate-400 font-bold text-xl">$</span>
                     </div>
                     <div class="flex justify-end mb-4">
-                        <button type="button" onclick="payFullLoan()" class="text-xs text-blue-400 hover:text-blue-300 font-bold">Alles abbezahlen (Full Pay)</button>
+                        <button type="button" onclick="payFullLoan()" data-i18n="bank.fullPayBtn" class="text-xs text-blue-400 hover:text-blue-300 font-bold">Alles abbezahlen (Full Pay)</button>
                     </div>
 
                     <div class="flex gap-4">
-                        <button type="button" onclick="closeModal('loan-modal')"
+                        <button type="button" onclick="closeModal('loan-modal')" data-i18n="bank.closeBtn"
                             class="flex-1 py-4 rounded-xl font-bold text-slate-400 bg-slate-800 hover:bg-slate-700 transition">Schließen</button>
-                        <button type="submit"
+                        <button type="submit" data-i18n="bank.payBtn"
                             class="flex-1 bg-emerald-600 py-4 rounded-xl font-bold text-white hover:bg-emerald-500 transition shadow-lg shadow-emerald-500/20 active:scale-95">Bezahlen</button>
                     </div>
                 </form>
@@ -428,13 +428,13 @@
                 <div class="w-20 h-20 bg-indigo-600 rounded-full flex items-center justify-center text-3xl font-bold text-white mx-auto mb-4 border-4 border-slate-800 shadow-xl"
                     id="profile-avatar">U</div>
                 <h2 class="text-2xl font-bold text-white" id="profile-username">User</h2>
-                <p class="text-sm text-indigo-400 mt-1 font-mono bg-indigo-400/10 px-2 py-1 rounded inline-block">LimoID
+                <p class="text-sm text-indigo-400 mt-1 font-mono bg-indigo-400/10 px-2 py-1 rounded inline-block" data-i18n="bank.verifiedBadge">LimoID
                     Verifiziert</p>
             </div>
             <div class="space-y-3">
-                <button onclick="closeModal('profile-modal')"
+                <button onclick="closeModal('profile-modal')" data-i18n="bank.closeBtn"
                     class="w-full bg-slate-800 text-white p-4 rounded-xl font-bold hover:bg-slate-700 transition flex items-center justify-center gap-2">Schließen</button>
-                <button onclick="logout()"
+                <button onclick="logout()" data-i18n="bank.logoutBtn"
                     class="w-full bg-red-500/10 text-red-400 border border-red-500/20 p-4 rounded-xl font-bold hover:bg-red-500/20 transition flex items-center justify-center gap-2">Abmelden</button>
             </div>
         </div>
@@ -452,29 +452,29 @@
                         </path>
                     </svg>
                 </div>
-                <h1 class="text-3xl font-bold text-white mb-2">Limo Bank</h1>
-                <p class="text-slate-400">Das moderne Banking Erlebnis.</p>
+                <h1 class="text-3xl font-bold text-white mb-2" data-i18n="bank.title">Limo Bank</h1>
+                <p class="text-slate-400" data-i18n="bank.loginSubtitle">Das moderne Banking Erlebnis.</p>
             </div>
             <div class="flex border-b border-slate-800 mb-8 px-4 gap-6 justify-center">
-                <button onclick="toggleAuthMode('login')" id="tab-login"
+                <button onclick="toggleAuthMode('login')" id="tab-login" data-i18n="bank.tabLogin"
                     class="tab-btn active pb-4 font-bold text-sm uppercase tracking-wider transition">Anmelden</button>
-                <button onclick="toggleAuthMode('register')" id="tab-register"
+                <button onclick="toggleAuthMode('register')" id="tab-register" data-i18n="bank.tabRegister"
                     class="tab-btn pb-4 font-bold text-sm uppercase tracking-wider transition">Registrieren</button>
             </div>
             <div id="form-login" class="space-y-4">
-                <input type="text" id="l-user" placeholder="Benutzername"
+                <input type="text" id="l-user" placeholder="Benutzername" data-i18n-placeholder="bank.loginUserPlaceholder"
                     class="input-dark w-full p-4 rounded-xl bg-slate-900/50">
-                <input type="password" id="l-pass" placeholder="Passwort"
+                <input type="password" id="l-pass" placeholder="Passwort" data-i18n-placeholder="bank.loginPassPlaceholder"
                     class="input-dark w-full p-4 rounded-xl bg-slate-900/50">
-                <button onclick="doLogin()"
+                <button onclick="doLogin()" data-i18n="bank.loginBtn"
                     class="w-full bg-indigo-600 text-white font-bold p-4 rounded-xl hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/20 active:scale-95">Einloggen</button>
             </div>
             <div id="form-register" class="space-y-4 hidden">
-                <input type="text" id="r-user" placeholder="Neuer Benutzername"
+                <input type="text" id="r-user" placeholder="Neuer Benutzername" data-i18n-placeholder="bank.regUserPlaceholder"
                     class="input-dark w-full p-4 rounded-xl bg-slate-900/50">
-                <input type="password" id="r-pass" placeholder="Passwort (min. 6 Zeichen)"
+                <input type="password" id="r-pass" placeholder="Passwort (min. 6 Zeichen)" data-i18n-placeholder="bank.regPassPlaceholder"
                     class="input-dark w-full p-4 rounded-xl bg-slate-900/50">
-                <button onclick="doRegister()"
+                <button onclick="doRegister()" data-i18n="bank.createAccountBtn"
                     class="w-full bg-emerald-600 text-white font-bold p-4 rounded-xl hover:bg-emerald-500 transition shadow-lg shadow-emerald-500/20 active:scale-95">Konto
                     erstellen</button>
             </div>
@@ -484,6 +484,7 @@
 
     <script>
         const API_URL = window.LIMO_API;
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
         let currentUser = null;
         let searchTimeout = null;
         let currentLoanData = null; // Speichert Daten für Kredite
@@ -495,6 +496,7 @@
                 const res = await fetch(API_URL + '/api/auth/me', { credentials: 'include' });
                 if (res.ok) {
                     currentUser = await res.json();
+                    window.LIMO_I18N?.syncFromUser(currentUser);
                     document.getElementById('login-overlay').classList.add('hidden');
                     updateUI();
                     loadTransactions();
@@ -602,22 +604,22 @@
         async function doLogin() {
             const u = document.getElementById('l-user').value; const p = document.getElementById('l-pass').value;
             const err = document.getElementById('l-err');
-            if (!u || !p) return err.innerText = "Bitte Felder ausfüllen."; err.innerText = "Lade...";
+            if (!u || !p) return err.innerText = i18nT('bank.errFillFields', "Bitte Felder ausfüllen."); err.innerText = i18nT('common.loading', "Lade...");
             try {
                 const res = await fetch(API_URL + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }), credentials: 'include' });
-                if (res.ok) window.location.reload(); else { const d = await res.json(); err.innerText = d.error || "Login fehlgeschlagen."; }
-            } catch (e) { err.innerText = "Verbindungsfehler."; }
+                if (res.ok) window.location.reload(); else { const d = await res.json(); err.innerText = d.error || i18nT('bank.errLoginFailed', "Login fehlgeschlagen."); }
+            } catch (e) { err.innerText = i18nT('bank.errConnection', "Verbindungsfehler."); }
         }
         
         async function doRegister() {
             const u = document.getElementById('r-user').value; const p = document.getElementById('r-pass').value;
             const err = document.getElementById('l-err');
-            if (!u || p.length < 6) return err.innerText = "Name (3+) und PW (6+) erforderlich."; err.innerText = "Registriere...";
+            if (!u || p.length < 6) return err.innerText = i18nT('bank.errRegInvalid', "Name (3+) und PW (6+) erforderlich."); err.innerText = i18nT('bank.registering', "Registriere...");
             try {
                 const res = await fetch(API_URL + '/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }), credentials: 'include' });
-                if (res.ok) { alert("Konto erstellt! Bitte einloggen."); toggleAuthMode('login'); document.getElementById('l-user').value = u; }
-                else { const d = await res.json(); err.innerText = d.error || "Fehler."; }
-            } catch (e) { err.innerText = "Fehler."; }
+                if (res.ok) { alert(i18nT('bank.accountCreated', "Konto erstellt! Bitte einloggen.")); toggleAuthMode('login'); document.getElementById('l-user').value = u; }
+                else { const d = await res.json(); err.innerText = d.error || i18nT('common.error', "Fehler."); }
+            } catch (e) { err.innerText = i18nT('common.error', "Fehler."); }
         }
         
         async function logout() { try { await fetch(API_URL + '/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch (e) { } window.location.reload(); }
@@ -650,7 +652,7 @@
 
                 list.innerHTML = '';
                 if (data.transactions.length === 0) {
-                    list.innerHTML = '<div class="glass p-8 rounded-xl text-center text-slate-500 text-sm">Keine Umsätze.</div>';
+                    list.innerHTML = `<div class="glass p-8 rounded-xl text-center text-slate-500 text-sm">${i18nT('bank.noTx', 'Keine Umsätze.')}</div>`;
                     cardBg.className = "card-default w-full aspect-[1.586/1] rounded-2xl p-6 shadow-2xl relative overflow-hidden mb-8 group transition-transform active:scale-95 duration-200 border border-white/10";
                     return;
                 }
@@ -682,13 +684,14 @@
                     const icon = isIncoming ? '⬇' : '⬆';
                     const partnerName = isIncoming ? tx.fromName : tx.toName;
                     const symbol = tx.type === 'token' ? 'T' : '$';
-                    const date = new Date(tx.timestamp).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+                    const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
+                    const date = new Date(tx.timestamp).toLocaleDateString(locale, { day: '2-digit', month: '2-digit' });
 
                     const formattedAmount = formatBigNumber(tx.amount, false).replace("Tokens", "").replace("$", "").trim();
 
                     let feeInfo = "";
                     if(!isIncoming && tx.fee > 0) {
-                        feeInfo = `<span class="text-[10px] text-red-400 block opacity-70">Gebühr: -${tx.type==='token'?'T':'$'}${formatBigNumber(tx.fee, false).replace("Tokens","").replace("$","").trim()}</span>`;
+                        feeInfo = `<span class="text-[10px] text-red-400 block opacity-70">${i18nT('bank.feePrefix', 'Gebühr:')} -${tx.type==='token'?'T':'$'}${formatBigNumber(tx.fee, false).replace("Tokens","").replace("$","").trim()}</span>`;
                     }
 
                     list.innerHTML += `
@@ -697,7 +700,7 @@
                                 <div class="w-10 h-10 rounded-full ${iconBg} flex items-center justify-center font-bold text-lg">${icon}</div>
                                 <div>
                                     <h4 class="font-bold text-sm text-white">${partnerName}</h4>
-                                    <p class="text-xs text-slate-400">${tx.reason || 'Überweisung'}</p>
+                                    <p class="text-xs text-slate-400">${tx.reason || i18nT('bank.defaultReason', 'Überweisung')}</p>
                                 </div>
                             </div>
                             <div class="text-right">
@@ -708,7 +711,7 @@
                         </div>
                     `;
                 });
-            } catch (e) { list.innerHTML = '<div class="text-red-500 text-center">Ladefehler</div>'; }
+            } catch (e) { list.innerHTML = `<div class="text-red-500 text-center">${i18nT('bank.loadError', 'Ladefehler')}</div>`; }
         }
 
         // --- KREDIT LOGIK ---
@@ -737,15 +740,17 @@
                     document.getElementById('loan-loading').classList.add('hidden');
 
                     if (data.activeLoan) {
+                        const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
                         // Hat schon einen Kredit -> Zeige Abbezahlen View
                         document.getElementById('loan-pay-view').classList.remove('hidden');
-                        document.getElementById('loan-debt-amount').innerText = `$${data.activeLoan.remainingDue.toLocaleString('de-DE', {minimumFractionDigits: 2})}`;
-                        document.getElementById('loan-due-date').innerText = new Date(data.activeLoan.dueDate).toLocaleDateString('de-DE');
+                        document.getElementById('loan-debt-amount').innerText = `$${data.activeLoan.remainingDue.toLocaleString(locale, {minimumFractionDigits: 2})}`;
+                        document.getElementById('loan-due-date').innerText = new Date(data.activeLoan.dueDate).toLocaleDateString(locale);
                         document.getElementById('loan-pay-amount').max = data.activeLoan.remainingDue;
                     } else {
+                        const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
                         // Kein Kredit -> Zeige Beantragen View
                         document.getElementById('loan-apply-view').classList.remove('hidden');
-                        document.getElementById('loan-max-amount').innerText = `$${data.maxLoan.toLocaleString('de-DE')}`;
+                        document.getElementById('loan-max-amount').innerText = `$${data.maxLoan.toLocaleString(locale)}`;
                         document.getElementById('loan-interest-rate').innerText = `${data.interestRate}%`;
                         document.getElementById('loan-request-amount').max = data.maxLoan;
 
@@ -757,11 +762,11 @@
                             applyBtn.className = "flex-1 bg-slate-700 py-4 rounded-xl font-bold text-slate-500 cursor-not-allowed";
                             errMsg.classList.remove('hidden');
                             if (data.accountAgeDays < 7) {
-                                errMsg.innerText = "Dein Account muss mindestens 7 Tage alt sein.";
+                                errMsg.innerText = i18nT('bank.errAccountAge', "Dein Account muss mindestens 7 Tage alt sein.");
                             } else if (data.maxLoan === 0) {
-                                errMsg.innerText = "Dein Schufa-Score ist zu niedrig für einen Kredit.";
+                                errMsg.innerText = i18nT('bank.errSchufaLow', "Dein Schufa-Score ist zu niedrig für einen Kredit.");
                             } else {
-                                errMsg.innerText = "Dein Konto ist im Minus. Begleiche erst deine Schulden.";
+                                errMsg.innerText = i18nT('bank.errNegativeBalance', "Dein Konto ist im Minus. Begleiche erst deine Schulden.");
                             }
                         } else {
                             applyBtn.disabled = false;
@@ -770,10 +775,10 @@
                         }
                     }
                 } else {
-                    document.getElementById('loan-loading').innerText = data.error || "Fehler beim Laden.";
+                    document.getElementById('loan-loading').innerText = data.error || i18nT('bank.errLoadLoan', "Fehler beim Laden.");
                 }
             } catch (err) {
-                document.getElementById('loan-loading').innerText = "Verbindungsfehler zur Schufa.";
+                document.getElementById('loan-loading').innerText = i18nT('bank.errSchufaConn', "Verbindungsfehler zur Schufa.");
             }
         }
 
@@ -782,7 +787,7 @@
             const amount = parseFloat(document.getElementById('loan-request-amount').value);
             const btn = document.getElementById('btn-loan-apply');
             
-            btn.disabled = true; btn.innerText = "Prüfe...";
+            btn.disabled = true; btn.innerText = i18nT('bank.applyingBtn', "Prüfe...");
             try {
                 const res = await fetch(API_URL + '/api/bank/loan/apply', {
                     method: 'POST',
@@ -796,12 +801,12 @@
                     closeModal('loan-modal');
                     checkAuth(); // Lädt UI neu
                 } else {
-                    alert("Abgelehnt: " + data.error);
+                    alert(i18nT('bank.rejectedPrefix', "Abgelehnt: ") + data.error);
                 }
             } catch (err) {
-                alert("Fehler bei der Verbindung zur Bank.");
+                alert(i18nT('bank.errBankConn', "Fehler bei der Verbindung zur Bank."));
             } finally {
-                btn.disabled = false; btn.innerText = "Beantragen";
+                btn.disabled = false; btn.innerText = i18nT('bank.applyBtn', "Beantragen");
             }
         }
 
@@ -810,7 +815,7 @@
             const amount = parseFloat(document.getElementById('loan-pay-amount').value);
             const btn = e.target.querySelector('button[type="submit"]');
             
-            btn.disabled = true; btn.innerText = "Zahle...";
+            btn.disabled = true; btn.innerText = i18nT('bank.payingBtn', "Zahle...");
             try {
                 const res = await fetch(API_URL + '/api/bank/loan/pay', {
                     method: 'POST',
@@ -824,12 +829,12 @@
                     closeModal('loan-modal');
                     checkAuth(); // Lädt UI neu
                 } else {
-                    alert("Fehler: " + data.error);
+                    alert(i18nT('bank.errPrefix', "Fehler: ") + data.error);
                 }
             } catch (err) {
-                alert("Verbindungsfehler.");
+                alert(i18nT('bank.errConnection', "Verbindungsfehler."));
             } finally {
-                btn.disabled = false; btn.innerText = "Bezahlen";
+                btn.disabled = false; btn.innerText = i18nT('bank.payBtn', "Bezahlen");
             }
         }
 
@@ -852,8 +857,8 @@
             updateFeePreview(); 
             document.getElementById('user-search-results').classList.add('hidden');
 
-            if (type === 'money') { title.innerText = "Geld senden"; cur.innerText = "$"; }
-            else { title.innerText = "Tokens senden"; cur.innerText = "T"; }
+            if (type === 'money') { title.innerText = i18nT('bank.sendMoney', "Geld senden"); cur.innerText = "$"; }
+            else { title.innerText = i18nT('bank.sendTokens', "Tokens senden"); cur.innerText = "T"; }
             modal.classList.remove('hidden');
         }
         
@@ -869,7 +874,7 @@
             const isHigh = document.getElementById('tx-high-limit').checked; 
 
             const btn = e.target.querySelector('button[type="submit"]');
-            const originalText = btn.innerText; btn.innerText = "Sende..."; btn.disabled = true;
+            const originalText = btn.innerText; btn.innerText = i18nT('bank.sendingBtn', "Sende..."); btn.disabled = true;
             
             try {
                 const res = await fetch(API_URL + '/api/bank/transfer', { 
@@ -879,8 +884,8 @@
                     credentials: 'include' 
                 });
                 const data = await res.json();
-                if (res.ok) { closeModal('transfer-modal'); checkAuth(); } else { alert("Fehler: " + data.error); }
-            } catch (err) { alert("Verbindungsfehler"); } finally { btn.innerText = originalText; btn.disabled = false; }
+                if (res.ok) { closeModal('transfer-modal'); checkAuth(); } else { alert(i18nT('bank.errPrefix', "Fehler: ") + data.error); }
+            } catch (err) { alert(i18nT('bank.errConnection', "Verbindungsfehler")); } finally { btn.innerText = originalText; btn.disabled = false; }
         }
 
         async function claimDaily() {
@@ -894,7 +899,7 @@
                 } else {
                     alert(data.error); 
                 }
-            } catch (e) { alert("Verbindungsfehler"); }
+            } catch (e) { alert(i18nT('bank.errConnection', "Verbindungsfehler")); }
         }
     </script>
 </body>
