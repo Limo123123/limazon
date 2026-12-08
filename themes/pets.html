@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796757411"></script>
-    <script src="/themes/js/security.js?v=1796757411"></script>
-    <script src="/themes/js/i18n.js?v=1796757411"></script>
-    <script src="/themes/js/limo-global.js?v=1796757411" data-page="pets"></script>
+    <script src="/themes/js/config.js?v=1796761010"></script>
+    <script src="/themes/js/security.js?v=1796761010"></script>
+    <script src="/themes/js/i18n.js?v=1796761010"></script>
+    <script src="/themes/js/limo-global.js?v=1796761010" data-page="pets"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -63,44 +63,44 @@
     <header class="py-6 flex justify-between items-center z-10 border-b border-slate-800 mb-6">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span class="text-emerald-500">🐾</span> Haustiere
+                <span class="text-emerald-500">🐾</span> <span data-i18n="pets.title">Haustiere</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1">Dein persönlicher Zoo</p>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="pets.subtitle">Dein persönlicher Zoo</p>
         </div>
-        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg">Zurück</button>
+        <button onclick="window.history.back()" class="text-sm font-bold text-slate-400 hover:text-white transition bg-slate-800 px-3 py-1.5 rounded-lg" data-i18n="pets.back">Zurück</button>
     </header>
 
     <div class="flex gap-2 mb-6 overflow-x-auto hide-scroll pb-2">
-        <button class="tab-btn active flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('myPets')">Meine Gehege</button>
-        <button class="tab-btn flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('shop')">Tierhandlung</button>
-        <button class="tab-btn flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('cemetery')">Friedhof 🪦</button>
+        <button class="tab-btn active flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('myPets')" data-i18n="pets.tabMyPets">Meine Gehege</button>
+        <button class="tab-btn flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('shop')" data-i18n="pets.tabShop">Tierhandlung</button>
+        <button class="tab-btn flex-1 whitespace-nowrap bg-slate-800 border border-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl text-sm" onclick="switchTab('cemetery')" data-i18n="pets.tabCemetery">Friedhof 🪦</button>
     </div>
 
     <main class="flex-grow z-0">
         
         <div id="myPets" class="tab-content active">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="my-pets-grid">
-                <p class="col-span-full text-center text-slate-500 text-sm py-8">Lade Tiere...</p>
+                <p class="col-span-full text-center text-slate-500 text-sm py-8" data-i18n="pets.loadingPets">Lade Tiere...</p>
             </div>
         </div>
 
         <div id="shop" class="tab-content">
             <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
-                <p class="text-xs text-emerald-400 font-bold">Jedes Tier hat einen eigenen Magen. Pass auf, dass der Balken nie auf 0 fällt!</p>
+                <p class="text-xs text-emerald-400 font-bold" data-i18n="pets.hungerWarning">Jedes Tier hat einen eigenen Magen. Pass auf, dass der Balken nie auf 0 fällt!</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="shop-grid">
-                <p class="col-span-full text-center text-slate-500 text-sm py-8">Lade Katalog...</p>
+                <p class="col-span-full text-center text-slate-500 text-sm py-8" data-i18n="pets.loadingCatalog">Lade Katalog...</p>
             </div>
         </div>
 
         <div id="cemetery" class="tab-content">
             <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-8 mb-6 text-center relative overflow-hidden">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0,transparent_70%)]"></div>
-                <h2 class="text-2xl font-bold text-slate-400 mb-2 relative z-10">Ruhet in Frieden</h2>
-                <p class="text-xs text-slate-500 relative z-10">Hier liegen die Opfer vernachlässigter Fütterungspflichten.</p>
+                <h2 class="text-2xl font-bold text-slate-400 mb-2 relative z-10" data-i18n="pets.ripTitle">Ruhet in Frieden</h2>
+                <p class="text-xs text-slate-500 relative z-10" data-i18n="pets.ripSubtitle">Hier liegen die Opfer vernachlässigter Fütterungspflichten.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cemetery-grid">
-                <p class="col-span-full text-center text-slate-500 text-sm py-8">Lade Gräber...</p>
+                <p class="col-span-full text-center text-slate-500 text-sm py-8" data-i18n="pets.loadingGraves">Lade Gräber...</p>
             </div>
         </div>
 
@@ -108,6 +108,7 @@
 
     <script>
         const API_BASE = window.LIMO_API + '/api';
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
         const fetchOpts = { credentials: 'include', headers: { 'Content-Type': 'application/json' } };
         
         // Globale Variable für den aktuellen User
@@ -122,7 +123,7 @@
                 data.ok = res.ok;
                 return data;
             } catch (e) {
-                return { error: "Netzwerkfehler", ok: false };
+                return { error: i18nT('common.networkError', "Netzwerkfehler"), ok: false };
             }
         }
 
@@ -131,6 +132,7 @@
             const meData = await fetchApi('/auth/me');
             if (meData.ok) {
                 currentUser = meData;
+                window.LIMO_I18N?.syncFromUser(currentUser);
             }
             loadMyPets();
         }
@@ -165,16 +167,17 @@
             const grid = document.getElementById('shop-grid');
             if (!data.ok) return grid.innerHTML = `<p class="col-span-full text-center text-red-500">${data.error}</p>`;
 
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
             grid.innerHTML = data.catalog.map(pet => `
                 <div class="glass p-5 rounded-2xl border border-slate-700 text-center hover:border-emerald-500/50 transition flex flex-col">
                     <div class="text-5xl mb-3 drop-shadow-lg">${pet.icon}</div>
                     <div class="text-lg font-bold text-white mb-1">${pet.name}</div>
                     <div class="text-xs text-slate-400 mb-3">${pet.enclosure}</div>
-                    <div class="text-emerald-400 font-mono font-bold mb-4 bg-emerald-500/10 inline-block px-3 py-1 rounded-lg mx-auto">$${pet.price.toLocaleString('de-DE')}</div>
+                    <div class="text-emerald-400 font-mono font-bold mb-4 bg-emerald-500/10 inline-block px-3 py-1 rounded-lg mx-auto">$${pet.price.toLocaleString(locale)}</div>
                     
                     <div class="mt-auto space-y-3">
-                        <input type="text" id="name-${pet.id}" class="input-dark w-full p-3 rounded-xl text-sm text-center" placeholder="Name geben..." maxlength="20">
-                        <button class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-500 transition active:scale-95 shadow-md shadow-emerald-600/20" onclick="adoptPet('${pet.id}')">Adoptieren</button>
+                        <input type="text" id="name-${pet.id}" class="input-dark w-full p-3 rounded-xl text-sm text-center" placeholder="${i18nT('pets.namePlaceholder', 'Name geben...')}" maxlength="20">
+                        <button class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-500 transition active:scale-95 shadow-md shadow-emerald-600/20" onclick="adoptPet('${pet.id}')">${i18nT('pets.adoptBtn', 'Adoptieren')}</button>
                     </div>
                 </div>
             `).join('');
@@ -182,7 +185,7 @@
 
         async function adoptPet(petId) {
             const nameInput = document.getElementById(`name-${petId}`).value;
-            if (!nameInput) return showToast("Bitte gib einen Namen ein!", "error");
+            if (!nameInput) return showToast(i18nT('pets.errEnterName', "Bitte gib einen Namen ein!"), "error");
 
             const res = await fetchApi('/pets/adopt', 'POST', { petId, customName: nameInput });
             if (!res.ok) {
@@ -201,7 +204,7 @@
 
             if (!data.ok) return grid.innerHTML = `<p class="col-span-full text-center text-red-500">${data.error}</p>`;
             if (!data.pets || data.pets.length === 0) {
-                return grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-8 border border-dashed border-slate-700 rounded-xl">Du hast keine Haustiere. Ab in die Tierhandlung!</p>`;
+                return grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-8 border border-dashed border-slate-700 rounded-xl">${i18nT('pets.noPets', 'Du hast keine Haustiere. Ab in die Tierhandlung!')}</p>`;
             }
 
             grid.innerHTML = data.pets.map(pet => {
@@ -210,20 +213,21 @@
                 if (pet.hunger < 20) barColor = 'bg-rose-500'; 
 
                 const isPlant = pet.type.includes('Pflanze') || pet.type.includes('Baum');
-                const actionWord = isPlant ? '💧 Gießen' : '🥩 Füttern';
+                const actionWord = isPlant ? i18nT('pets.waterWord', '💧 Gießen') : i18nT('pets.feedWord', '🥩 Füttern');
                 const btnColor = isPlant ? 'bg-sky-600 hover:bg-sky-500 shadow-sky-600/20' : 'bg-blue-600 hover:bg-blue-500 shadow-blue-600/20';
                 const dyingClass = pet.isDying && !pet.inPension ? 'dying-pet' : 'border-slate-700';
                 
                 const pensionStatus = pet.inPension 
-                    ? `<div class="absolute top-3 right-3 bg-amber-500 text-white text-[9px] font-bold px-2 py-1 rounded shadow-lg uppercase tracking-wider">In Pension</div>`
+                    ? `<div class="absolute top-3 right-3 bg-amber-500 text-white text-[9px] font-bold px-2 py-1 rounded shadow-lg uppercase tracking-wider">${i18nT('pets.inPensionBadge', 'In Pension')}</div>`
                     : '';
 
-                const pensionBtnText = pet.inPension ? '🎒 Abholen' : '🏨 Pension ($1k)';
+                const pensionBtnText = pet.inPension ? i18nT('pets.retrieveBtn', '🎒 Abholen') : i18nT('pets.pensionBtn', '🏨 Pension ($1k)');
                 const pensionBtnColor = pet.inPension ? 'bg-slate-700 hover:bg-slate-600' : 'bg-amber-600 hover:bg-amber-500';
                 const pensionAction = pet.inPension ? 'retrieve' : 'deposit';
 
                 const displayHunger = pet.inPension ? 100 : pet.hunger;
                 const displayBarColor = pet.inPension ? 'bg-emerald-500' : barColor;
+                const ageText = pet.ageDays === 1 ? i18nT('pets.ageOneDay', '1 Tag') : i18nT('pets.ageDays', `${pet.ageDays} Tage`, { days: pet.ageDays });
 
                 return `
                     <div class="glass p-5 rounded-2xl border ${dyingClass} text-center flex flex-col relative transition overflow-hidden group">
@@ -232,12 +236,12 @@
                         <div class="text-5xl mb-2 drop-shadow-lg ${pet.isDying && !pet.inPension ? 'animate-bounce' : ''}">${pet.icon}</div>
                         <div class="text-xl font-bold text-white leading-tight">${pet.name}</div>
                         <div class="text-xs text-slate-400 mb-1">${pet.type}</div>
-                        <div class="text-[10px] text-indigo-400 font-bold mb-4">⏳ ${pet.ageDays === 1 ? '1 Tag' : pet.ageDays + ' Tage'} alt</div>
+                        <div class="text-[10px] text-indigo-400 font-bold mb-4">${i18nT('pets.ageSuffix', `⏳ ${ageText} alt`, { age: ageText })}</div>
                         
                         <div class="bg-slate-900 rounded-full h-4 mb-4 relative overflow-hidden border border-slate-700/50">
                             <div class="h-full ${displayBarColor} transition-all duration-500" style="width: ${displayHunger}%;"></div>
                             <div class="absolute inset-0 flex items-center justify-center text-[9px] font-bold text-white drop-shadow-md">
-                                ${displayHunger}% ${isPlant ? 'Wasser' : 'Sättigung'}
+                                ${displayHunger}% ${isPlant ? i18nT('pets.waterStat', 'Wasser') : i18nT('pets.satietyStat', 'Sättigung')}
                             </div>
                         </div>
 
@@ -251,12 +255,12 @@
                                     ${pensionBtnText}
                                 </button>
                                 <button class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 rounded-xl transition active:scale-95 text-xs flex items-center justify-center gap-1" data-pet-id="${pet.id || pet._id}" data-pet-name="${encodeURIComponent(pet.name || '')}" onclick="transferPet(this.dataset.petId, decodeURIComponent(this.dataset.petName))" ${pet.inPension ? 'disabled style="opacity:0.5"' : ''}>
-                                    <span>📤</span> Transfer
+                                    <span>📤</span> ${i18nT('pets.transferBtn', 'Transfer')}
                                 </button>
                             </div>
                             
                             <button class="w-full bg-rose-950/30 hover:bg-rose-900 border border-rose-900/50 text-rose-400 hover:text-rose-200 font-bold py-1.5 rounded-xl transition active:scale-95 text-xs flex items-center justify-center gap-1 mt-2" data-pet-id="${pet.id || pet._id}" data-pet-name="${encodeURIComponent(pet.name || '')}" onclick="euthanizePet(this.dataset.petId, decodeURIComponent(this.dataset.petName))">
-                                <span>💉</span> Einschläfern
+                                <span>💉</span> ${i18nT('pets.euthanizeBtn', 'Einschläfern')}
                             </button>
                         </div>
                     </div>
@@ -271,9 +275,9 @@
         }
 
         async function transferPet(petId, petName) {
-            const target = prompt(`An wen möchtest du ${petName} übertragen?\nBitte Username des Empfängers eingeben:`);
+            const target = prompt(i18nT('pets.promptTransfer', `An wen möchtest du ${petName} übertragen?\nBitte Username des Empfängers eingeben:`, { name: petName }));
             if (!target) return;
-            if (!confirm(`Bist du absolut sicher, dass du ${petName} endgültig an ${target} abgeben möchtest?`)) return;
+            if (!confirm(i18nT('pets.confirmTransfer', `Bist du absolut sicher, dass du ${petName} endgültig an ${target} abgeben möchtest?`, { name: petName, target }))) return;
 
             const res = await fetchApi(`/pets/${petId}/transfer`, 'POST', { targetUsername: target });
             if (res.ok) {
@@ -285,8 +289,11 @@
         }
 
         async function togglePension(petId, action) {
-            const costText = action === 'deposit' ? ' Das kostet dich einmalig $1.000.' : '';
-            if (!confirm(`Möchtest du das Tier ${action === 'deposit' ? 'in die Pension geben' : 'aus der Pension abholen'}?${costText}`)) return;
+            const costText = action === 'deposit' ? i18nT('pets.pensionDepositCost', ' Das kostet dich einmalig $1.000.') : '';
+            const confirmMsg = action === 'deposit'
+                ? i18nT('pets.confirmPensionDeposit', `Möchtest du das Tier in die Pension geben?${costText}`, { cost: costText })
+                : i18nT('pets.confirmPensionRetrieve', 'Möchtest du das Tier aus der Pension abholen?');
+            if (!confirm(confirmMsg)) return;
 
             const res = await fetchApi(`/pets/${petId}/pension`, 'POST', { action });
             if (res.ok) {
@@ -298,9 +305,9 @@
         }
 
         async function euthanizePet(petId, petName) {
-            if (!confirm(`Willst du ${petName} wirklich unwiderruflich einschläfern lassen?`)) return;
+            if (!confirm(i18nT('pets.confirmEuthanize', `Willst du ${petName} wirklich unwiderruflich einschläfern lassen?`, { name: petName }))) return;
 
-            const sendToCemetery = confirm(`Soll ${petName} einen Grabstein auf dem Tierfriedhof bekommen?\n\n(OK = Ja, auf den Friedhof | Abbrechen = Nein, restlos löschen)`);
+            const sendToCemetery = confirm(i18nT('pets.confirmCemetery', `Soll ${petName} einen Grabstein auf dem Tierfriedhof bekommen?\n\n(OK = Ja, auf den Friedhof | Abbrechen = Nein, restlos löschen)`, { name: petName }));
 
             const res = await fetchApi(`/pets/${petId}/euthanize`, 'POST', { sendToCemetery: sendToCemetery });
             
@@ -319,13 +326,14 @@
 
             if (!data.ok) return grid.innerHTML = `<p class="col-span-full text-center text-red-500">${data.error}</p>`;
             if (!data.cemetery || data.cemetery.length === 0) {
-                return grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-8 border border-dashed border-slate-700 rounded-xl">Der Friedhof ist leer. Alle Besitzer kümmern sich gut um ihre Tiere!</p>`;
+                return grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm py-8 border border-dashed border-slate-700 rounded-xl">${i18nT('pets.emptyCemetery', 'Der Friedhof ist leer. Alle Besitzer kümmern sich gut um ihre Tiere!')}</p>`;
             }
 
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
             grid.innerHTML = data.cemetery.map(dead => {
                 const deathDateObj = new Date(dead.deathDate);
-                const deathDate = deathDateObj.toLocaleDateString('de-DE');
-                const ageText = dead.ageDays === 1 ? '1 Tag' : `${dead.ageDays || 0} Tage`;
+                const deathDate = deathDateObj.toLocaleDateString(locale);
+                const ageText = dead.ageDays === 1 ? i18nT('pets.ageOneDay', '1 Tag') : i18nT('pets.ageDays', `${dead.ageDays || 0} Tage`, { days: dead.ageDays || 0 });
                 
                 // --- BERECHNUNG FÜR DEN SATANSKREIS ---
                 const daysDead = Math.floor((new Date() - deathDateObj) / (1000 * 60 * 60 * 24));
@@ -336,9 +344,9 @@
                 if (currentUser && currentUser.username === dead.ownerName && daysLeft > 0) {
                     ritualHtml = `
                         <div class="mt-4 pt-4 border-t border-slate-800">
-                            <p class="text-[9px] text-rose-500 font-bold mb-2 uppercase tracking-widest text-center">Noch ${daysLeft} Tage bis zur völligen Auflösung</p>
+                            <p class="text-[9px] text-rose-500 font-bold mb-2 uppercase tracking-widest text-center">${i18nT('pets.daysUntilDissolve', `Noch ${daysLeft} Tage bis zur völligen Auflösung`, { days: daysLeft })}</p>
                             <button onclick="performRitual('${dead.petId || dead.id || dead._id}')" class="ritual-btn w-full bg-rose-950/50 border border-rose-900 text-rose-400 hover:bg-rose-900 hover:text-white font-bold py-2 rounded-xl transition duration-300 shadow-lg text-sm flex items-center justify-center gap-2">
-                                <span class="text-lg">😈</span> Satanskreis Ritual ($500 Mrd)
+                                <span class="text-lg">😈</span> ${i18nT('pets.ritualBtn', 'Satanskreis Ritual ($500 Mrd)')}
                             </button>
                         </div>
                     `;
@@ -347,15 +355,15 @@
                 return `
                     <div class="glass p-5 rounded-2xl border border-slate-800 relative ${!ritualHtml ? 'grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition duration-500' : ''}">
                         <div class="absolute top-3 right-3 bg-slate-900 text-slate-400 text-[10px] font-bold px-2 py-1 rounded border border-slate-700 shadow-sm">
-                            Wurde ${ageText} alt
+                            ${i18nT('pets.livedAge', `Wurde ${ageText} alt`, { age: ageText })}
                         </div>
                         <div class="text-center mt-4">
                             <div class="text-5xl mb-2 opacity-50 drop-shadow-lg">🪦</div>
                             <div class="text-xl font-bold text-white line-through decoration-rose-500 decoration-2 mb-1">"${dead.petName}"</div>
-                            <div class="text-xs text-slate-400 mb-3">Das geliebte ${dead.type} von <span class="text-slate-300 font-bold">${dead.ownerName}</span></div>
+                            <div class="text-xs text-slate-400 mb-3">${i18nT('pets.belovedPetOfHtml', `Das geliebte ${dead.type} von <span class="text-slate-300 font-bold">${dead.ownerName}</span>`, { type: dead.type, owner: dead.ownerName })}</div>
                             <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-xs text-center inline-block">
                                 <span class="text-rose-400 font-bold block mb-1">${dead.cause}</span>
-                                <span class="text-slate-500">Gestorben am: ${deathDate}</span>
+                                <span class="text-slate-500">${i18nT('pets.diedOn', `Gestorben am: ${deathDate}`, { date: deathDate })}</span>
                             </div>
                         </div>
                         ${ritualHtml}
@@ -366,14 +374,14 @@
 
         // --- DAS DUNKLE RITUAL ---
         async function performRitual(petId) {
-            if (!petId || petId === 'undefined') return showToast("Dunkle Magie fehgeschlagen: ID unbekannt", "error");
+            if (!petId || petId === 'undefined') return showToast(i18nT('pets.ritualUnknownId', "Dunkle Magie fehgeschlagen: ID unbekannt"), "error");
             
-            if (!confirm("WARNUNG! Das dunkle Ritual kostet 500 Milliarden Dollar.\nDie Seele dieses Tieres wird zurückgezwungen und es kehrt als Zombie 🧟 zurück.\nBist du absolut sicher?")) return;
+            if (!confirm(i18nT('pets.confirmRitual', "WARNUNG! Das dunkle Ritual kostet 500 Milliarden Dollar.\nDie Seele dieses Tieres wird zurückgezwungen und es kehrt als Zombie 🧟 zurück.\nBist du absolut sicher?"))) return;
 
             const res = await fetchApi(`/pets/${petId}/resurrect`, 'POST');
             
             if (res.ok) {
-                showToast("Das Ritual war erfolgreich. Es lebt...", "success");
+                showToast(i18nT('pets.ritualSuccess', "Das Ritual war erfolgreich. Es lebt..."), "success");
                 setTimeout(() => document.querySelector('.tab-btn').click(), 1500); // Zurück zu den eigenen Tieren!
             } else {
                 showToast(res.error, "error");

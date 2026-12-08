@@ -3,10 +3,10 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796757411"></script>
-    <script src="/themes/js/security.js?v=1796757411"></script>
-    <script src="/themes/js/i18n.js?v=1796757411"></script>
-    <script src="/themes/js/limo-global.js?v=1796757411" data-page="restaurant"></script>
+    <script src="/themes/js/config.js?v=1796761010"></script>
+    <script src="/themes/js/security.js?v=1796761010"></script>
+    <script src="/themes/js/i18n.js?v=1796761010"></script>
+    <script src="/themes/js/limo-global.js?v=1796761010" data-page="restaurant"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -115,14 +115,14 @@
                 </div>
 
                 <div class="hidden lg:flex space-x-4">
-                    <button onclick="switchView('menu')" id="nav-menu"
+                    <button onclick="switchView('menu')" id="nav-menu" data-i18n="restaurant.navMenu"
                         class="px-4 py-2 rounded-lg text-sm font-bold transition bg-pink-600 text-white shadow-lg shadow-pink-900/50">SPEISEKARTE</button>
-                    <button onclick="switchView('history')" id="nav-history"
+                    <button onclick="switchView('history')" id="nav-history" data-i18n="restaurant.navHistory"
                         class="px-4 py-2 rounded-lg text-sm font-bold transition bg-white/5 text-gray-400 hover:text-white">BESTELLUNGEN</button>
                 </div>
 
                 <div class="lg:hidden text-right">
-                    <div class="text-[10px] text-gray-500 uppercase font-bold">Budget</div>
+                    <div class="text-[10px] text-gray-500 uppercase font-bold" data-i18n="restaurant.budgetLabel">Budget</div>
                     <div class="font-mono font-bold text-green-400" id="mobile-balance">$ ---</div>
                 </div>
             </div>
@@ -132,9 +132,9 @@
     <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
 
         <div class="flex lg:hidden mb-6 bg-white/5 p-1 rounded-xl">
-            <button onclick="switchView('menu')" id="mob-nav-menu"
+            <button onclick="switchView('menu')" id="mob-nav-menu" data-i18n="restaurant.mobMenu"
                 class="flex-1 py-2 rounded-lg text-sm font-bold text-center bg-pink-600 text-white shadow">Karte</button>
-            <button onclick="switchView('history')" id="mob-nav-history"
+            <button onclick="switchView('history')" id="mob-nav-history" data-i18n="restaurant.mobHistory"
                 class="flex-1 py-2 rounded-lg text-sm font-bold text-center text-gray-400">Verlauf</button>
         </div>
 
@@ -143,32 +143,32 @@
             <div class="lg:col-span-8 space-y-6" id="view-menu">
 
                 <div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-                    <button onclick="filterMenu('all', this)"
+                    <button onclick="filterMenu('all', this)" data-i18n="restaurant.catAll"
                         class="cat-btn active-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition">Alle</button>
-                    <button onclick="filterMenu('burger', this)"
+                    <button onclick="filterMenu('burger', this)" data-i18n="restaurant.catBurger"
                         class="cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition hover:text-white">🍔
                         Burger</button>
-                    <button onclick="filterMenu('pizza', this)"
+                    <button onclick="filterMenu('pizza', this)" data-i18n="restaurant.catPizza"
                         class="cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition hover:text-white">🍕
                         Pizza</button>
-                    <button onclick="filterMenu('side', this)"
+                    <button onclick="filterMenu('side', this)" data-i18n="restaurant.catSide"
                         class="cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition hover:text-white">🍟
                         Sides</button>
-                    <button onclick="filterMenu('drink', this)"
+                    <button onclick="filterMenu('drink', this)" data-i18n="restaurant.catDrink"
                         class="cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition hover:text-white">🥤
                         Drinks</button>
-                    <button onclick="filterMenu('luxury', this)"
+                    <button onclick="filterMenu('luxury', this)" data-i18n="restaurant.catLuxury"
                         class="cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition text-yellow-500 border-yellow-500/20 hover:bg-yellow-500/10">💎
                         Luxus</button>
                 </div>
 
                 <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="col-span-full py-20 text-center text-gray-500 animate-pulse">Lade Küche...</div>
+                    <div class="col-span-full py-20 text-center text-gray-500 animate-pulse" data-i18n="restaurant.loadingKitchen">Lade Küche...</div>
                 </div>
             </div>
 
             <div class="lg:col-span-8 hidden" id="view-history">
-                <h2 class="text-xl font-brand font-bold text-white mb-4 border-b border-white/10 pb-2">Deine letzten
+                <h2 class="text-xl font-brand font-bold text-white mb-4 border-b border-white/10 pb-2" data-i18n="restaurant.recentMeals">Deine letzten
                     Mahlzeiten</h2>
                 <div id="history-list" class="space-y-4">
                 </div>
@@ -182,13 +182,13 @@
                     </div>
 
                     <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs text-gray-400 uppercase font-bold tracking-wider">Dein Guthaben</span>
+                        <span class="text-xs text-gray-400 uppercase font-bold tracking-wider" data-i18n="restaurant.yourBalance">Dein Guthaben</span>
                         <span class="font-mono font-bold text-green-400 text-lg" id="desktop-balance">$ ---</span>
                     </div>
 
                     <div class="space-y-2">
                         <div class="flex justify-between text-xs text-gray-300">
-                            <span>Energie</span>
+                            <span data-i18n="restaurant.energyLabel">Energie</span>
                             <span id="energy-text" class="font-bold">0%</span>
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
@@ -196,25 +196,25 @@
                                 class="bg-gradient-to-r from-yellow-600 to-yellow-400 h-full rounded-full transition-all duration-500"
                                 style="width: 0%"></div>
                         </div>
-                        <p class="text-[10px] text-gray-500 pt-1">Iss etwas, um Energie für deinen Job zu tanken.</p>
+                        <p class="text-[10px] text-gray-500 pt-1" data-i18n="restaurant.energyHint">Iss etwas, um Energie für deinen Job zu tanken.</p>
                     </div>
                 </div>
 
                 <div class="glass-panel rounded-2xl p-6 border-t-4 border-t-pink-500">
                     <h3 class="font-brand font-bold text-lg text-white mb-4 flex items-center gap-2">
-                        <span>🛒</span> Warenkorb
+                        <span>🛒</span> <span data-i18n="restaurant.cartTitle">Warenkorb</span>
                     </h3>
 
                     <div id="desktop-cart-list" class="space-y-3 mb-6 max-h-[300px] overflow-y-auto pr-1">
-                        <div class="text-sm text-gray-500 text-center py-4">Wähle Gerichte aus.</div>
+                        <div class="text-sm text-gray-500 text-center py-4" data-i18n="restaurant.selectDishes">Wähle Gerichte aus.</div>
                     </div>
 
                     <div class="border-t border-white/10 pt-4 space-y-4">
                         <div class="flex justify-between items-end">
-                            <span class="text-sm text-gray-400">Summe</span>
+                            <span class="text-sm text-gray-400" data-i18n="restaurant.totalLabel">Summe</span>
                             <span class="text-2xl font-mono font-bold text-white" id="desktop-cart-total">$ 0.00</span>
                         </div>
-                        <button onclick="placeOrder()" id="desktop-order-btn"
+                        <button onclick="placeOrder()" id="desktop-order-btn" data-i18n="restaurant.orderBtn"
                             class="w-full py-3 bg-pink-600 hover:bg-pink-500 text-white font-bold rounded-xl transition shadow-lg shadow-pink-900/30 disabled:opacity-50 disabled:cursor-not-allowed">
                             KOSTENPFLICHTIG BESTELLEN
                         </button>
@@ -229,10 +229,10 @@
         class="fixed bottom-0 left-0 right-0 glass-panel border-t border-pink-500/30 p-4 lg:hidden z-40 transform translate-y-full transition-transform duration-300">
         <div class="flex justify-between items-center max-w-7xl mx-auto">
             <div class="flex flex-col">
-                <span class="text-[10px] text-gray-400 uppercase font-bold">Summe</span>
+                <span class="text-[10px] text-gray-400 uppercase font-bold" data-i18n="restaurant.totalLabel">Summe</span>
                 <span class="text-xl font-mono font-bold text-white" id="mobile-cart-total">$ 0.00</span>
             </div>
-            <button onclick="placeOrder()" id="mobile-order-btn"
+            <button onclick="placeOrder()" id="mobile-order-btn" data-i18n-html="restaurant.mobileOrderHtml"
                 class="bg-pink-600 hover:bg-pink-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg">
                 BESTELLEN (<span id="mobile-cart-count">0</span>)
             </button>
@@ -241,8 +241,10 @@
 
     <script>
         const API_URL = window.LIMO_API;
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
         let menuData = [];
         let cart = {}; // { itemId: quantity }
+        let currentMenuType = 'all';
 
         document.addEventListener('DOMContentLoaded', () => {
             loadMenu();
@@ -268,9 +270,11 @@
                 
                 if (resUser.ok) {
                     const u = await resUser.json();
+                    window.LIMO_I18N?.syncFromUser(u);
+                    const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
                     
                     // KORREKTUR: min 2, max 2 (damit es immer z.B. "10,50" ist)
-                    const moneyText = '$ ' + u.balance.toLocaleString('de-DE', {
+                    const moneyText = '$ ' + u.balance.toLocaleString(locale, {
                         minimumFractionDigits: 2, 
                         maximumFractionDigits: 2 
                     });
@@ -291,7 +295,7 @@
                     ['mobile-balance', 'desktop-balance'].forEach(id => {
                         const el = document.getElementById(id);
                         if (el) {
-                            el.innerText = "Login?";
+                            el.innerText = i18nT('restaurant.loginPrompt', "Login?");
                             el.className = "font-mono font-bold text-red-500 text-xs";
                         }
                     });
@@ -325,15 +329,16 @@
         
         async function loadHistory() {
             const list = document.getElementById('history-list');
-            list.innerHTML = '<div class="py-10 text-center text-gray-500">Lade...</div>';
+            list.innerHTML = `<div class="py-10 text-center text-gray-500">${i18nT('common.loading', 'Lade...')}</div>`;
             try {
                 const res = await fetch(`${API_URL}/api/restaurant/history`, { credentials: 'include' });
                 if (res.ok) {
                     const data = await res.json();
-                    if (data.history.length === 0) { list.innerHTML = '<div class="py-10 text-center text-gray-500">Keine Einträge.</div>'; return; }
+                    if (data.history.length === 0) { list.innerHTML = `<div class="py-10 text-center text-gray-500">${i18nT('restaurant.noEntries', 'Keine Einträge.')}</div>`; return; }
 
+                    const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
                     list.innerHTML = data.history.map(h => {
-                        const date = new Date(h.date).toLocaleString('de-DE', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                        const date = new Date(h.date).toLocaleString(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
                         return `
                         <div class="glass-panel p-4 rounded-xl flex justify-between items-center">
                             <div>
@@ -342,12 +347,12 @@
                             </div>
                             <div class="text-right">
                                 <div class="font-mono text-red-400 font-bold">-$${h.cost.toFixed(2)}</div>
-                                <div class="text-[10px] text-yellow-500 font-bold">+${h.energyGained}% Energy</div>
+                                <div class="text-[10px] text-yellow-500 font-bold">${i18nT('restaurant.energyGain', `+${h.energyGained}% Energy`, { energy: h.energyGained })}</div>
                             </div>
                         </div>`;
                     }).join('');
                 }
-            } catch (e) { list.innerHTML = '<div class="text-red-500">Fehler.</div>'; }
+            } catch (e) { list.innerHTML = `<div class="text-red-500">${i18nT('common.error', 'Fehler')}.</div>`; }
         }
 
         // --- UI ---
@@ -372,6 +377,7 @@
         }
 
         function filterMenu(type, btn) {
+            currentMenuType = type;
             document.querySelectorAll('.cat-btn').forEach(b => b.className = "cat-btn inactive-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition hover:text-white border-white/10");
             btn.className = "cat-btn active-tab border px-4 py-2 rounded-lg text-xs font-bold uppercase whitespace-nowrap transition shadow-lg shadow-pink-900/30";
             renderMenu(type);
@@ -454,10 +460,11 @@
             }
 
             // Desktop Sidebar
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
             const dList = document.getElementById('desktop-cart-list');
-            if (dList) dList.innerHTML = count > 0 ? itemsHtml : '<div class="text-sm text-gray-500 text-center py-4">Wähle Gerichte aus.</div>';
+            if (dList) dList.innerHTML = count > 0 ? itemsHtml : `<div class="text-sm text-gray-500 text-center py-4">${i18nT('restaurant.selectDishes', 'Wähle Gerichte aus.')}</div>`;
             const dTotal = document.getElementById('desktop-cart-total');
-            if (dTotal) dTotal.innerText = '$ ' + total.toLocaleString('de-DE', { minimumFractionDigits: 2 });
+            if (dTotal) dTotal.innerText = '$ ' + total.toLocaleString(locale, { minimumFractionDigits: 2 });
             const dBtn = document.getElementById('desktop-order-btn');
             if (dBtn) dBtn.disabled = count === 0;
 
@@ -466,7 +473,7 @@
             const mTotal = document.getElementById('mobile-cart-total');
             const mCount = document.getElementById('mobile-cart-count');
 
-            if (mTotal) mTotal.innerText = '$ ' + total.toLocaleString('de-DE', { minimumFractionDigits: 2 });
+            if (mTotal) mTotal.innerText = '$ ' + total.toLocaleString(locale, { minimumFractionDigits: 2 });
             if (mCount) mCount.innerText = count;
 
             if (mBar) {
@@ -482,7 +489,7 @@
             }
 
             const btns = [document.getElementById('desktop-order-btn'), document.getElementById('mobile-order-btn')];
-            btns.forEach(b => { if (b) { b.disabled = true; b.innerText = "Sende..."; } });
+            btns.forEach(b => { if (b) { b.disabled = true; b.innerText = i18nT('restaurant.sendingBtn', "Sende..."); } });
 
             try {
                 const res = await fetch(`${API_URL}/api/restaurant/order`, {
@@ -494,17 +501,17 @@
                 if (res.ok) {
                     alert(d.message);
                     cart = {};
-                    renderMenu(document.querySelector('.cat-btn.active-tab').innerText === 'Alle' ? 'all' : 'burger');
+                    renderMenu(currentMenuType);
                     updateCartUI();
                     loadStatus();
                 } else { alert(d.error); }
-            } catch (e) { alert("Verbindungsfehler"); }
+            } catch (e) { alert(i18nT('restaurant.connectionError', "Verbindungsfehler")); }
 
             btns.forEach(b => {
                 if (b) {
                     b.disabled = false;
-                    if (b.id === 'mobile-order-btn') b.innerHTML = 'BESTELLEN (<span id="mobile-cart-count">0</span>)';
-                    else b.innerText = "KOSTENPFLICHTIG BESTELLEN";
+                    if (b.id === 'mobile-order-btn') b.innerHTML = i18nT('restaurant.mobileOrderHtml', 'BESTELLEN (<span id="mobile-cart-count">0</span>)');
+                    else b.innerText = i18nT('restaurant.orderBtn', "KOSTENPFLICHTIG BESTELLEN");
                 }
             });
             updateCartUI();

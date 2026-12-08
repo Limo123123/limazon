@@ -3,10 +3,10 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796757411"></script>
-    <script src="/themes/js/security.js?v=1796757411"></script>
-    <script src="/themes/js/i18n.js?v=1796757411"></script>
-    <script src="/themes/js/limo-global.js?v=1796757411" data-page="news"></script>
+    <script src="/themes/js/config.js?v=1796761010"></script>
+    <script src="/themes/js/security.js?v=1796761010"></script>
+    <script src="/themes/js/i18n.js?v=1796761010"></script>
+    <script src="/themes/js/limo-global.js?v=1796761010" data-page="news"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,7 +45,7 @@
         <div class="container mx-auto flex justify-between items-center">
             <h1 class="text-xl font-bold tracking-tighter text-red-700">LNN LIVE</h1>
             <div id="nav-auth">
-                <button onclick="window.location.href='/'" class="text-sm font-bold hover:underline">← Zurück zum
+                <button onclick="window.location.href='/'" class="text-sm font-bold hover:underline" data-i18n="news.backHub">← Zurück zum
                     Hub</button>
             </div>
         </div>
@@ -54,43 +54,49 @@
     <div class="container mx-auto p-4 max-w-4xl mt-6">
 
         <div class="text-center newspaper-header">
-            <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-2">Limo News</h1>
+            <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-2" data-i18n="news.title">Limo News</h1>
             <p
                 class="font-sans text-sm text-gray-500 uppercase tracking-widest flex justify-between border-t border-b border-gray-300 py-1 mt-4">
-                <span>Die Wahrheit™</span>
+                <span data-i18n="news.truthTag">Die Wahrheit™</span>
                 <span id="date-display"></span>
-                <span>Unabhängig & KI-Generiert</span>
+                <span data-i18n="news.aiTag">Unabhängig & KI-Generiert</span>
             </p>
         </div>
 
         <div id="admin-box" class="hidden bg-white p-6 rounded-lg shadow-lg mb-8 font-sans border-l-4 border-red-600">
             <h3 class="font-bold text-lg mb-4 flex justify-between items-center">
-                Redaktion (Admin)
+                <span data-i18n="news.adminDesk">Redaktion (Admin)</span>
                 <button onclick="triggerAiNews()" id="btn-ai-trigger"
                     class="bg-indigo-600 text-white px-3 py-1 rounded text-xs font-bold hover:bg-indigo-700 transition flex items-center gap-1">
-                    <span>🤖</span> AI News generieren
+                    <span>🤖</span> <span data-i18n="news.aiTriggerBtn">AI News generieren</span>
                 </button>
             </h3>
-            <input type="text" id="admin-headline" placeholder="Schlagzeile" class="w-full p-2 border rounded mb-2">
-            <textarea id="admin-content" placeholder="Artikel Text..."
+            <input type="text" id="admin-headline" placeholder="Schlagzeile" data-i18n-placeholder="news.headlinePlaceholder" class="w-full p-2 border rounded mb-2">
+            <textarea id="admin-content" placeholder="Artikel Text..." data-i18n-placeholder="news.contentPlaceholder"
                 class="w-full p-2 border rounded mb-4 h-24"></textarea>
             <div class="flex justify-end">
-                <button onclick="postAdminNews()"
+                <button onclick="postAdminNews()" data-i18n="news.publishBtn"
                     class="bg-red-700 text-white px-6 py-2 rounded font-bold hover:bg-red-800 transition">Veröffentlichen</button>
             </div>
         </div>
 
         <div id="news-feed" class="grid grid-cols-1 gap-8">
-            <div class="text-center py-20 font-sans text-gray-400">Lade Nachrichten...</div>
+            <div class="text-center py-20 font-sans text-gray-400" data-i18n="news.loading">Lade Nachrichten...</div>
         </div>
 
     </div>
 
     <script>
         const API_URL = window.LIMO_API;
+        const i18nT = (key, fallback, vars) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : fallback);
         let currentUser = null;
 
-        document.getElementById('date-display').innerText = new Date().toLocaleDateString('de-DE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        function updateNewsDate() {
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
+            document.getElementById('date-display').innerText = new Date().toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        updateNewsDate();
+        window.addEventListener('limazon:languagechange', updateNewsDate);
 
         checkAuth();
 
@@ -99,6 +105,7 @@
                 const res = await fetch(API_URL + '/api/auth/me', { credentials: 'include' });
                 if (res.ok) {
                     currentUser = await res.json();
+                    window.LIMO_I18N?.syncFromUser(currentUser);
                     if (currentUser.isAdmin) document.getElementById('admin-box').classList.remove('hidden');
                 }
                 loadNews();
@@ -118,18 +125,19 @@
             container.innerHTML = '';
 
             if (news.length === 0) {
-                container.innerHTML = '<div class="text-center py-10 font-sans text-gray-500">Noch keine Nachrichten heute. Die Welt schläft.</div>';
+                container.innerHTML = `<div class="text-center py-10 font-sans text-gray-500">${i18nT('news.empty', 'Noch keine Nachrichten heute. Die Welt schläft.')}</div>`;
                 return;
             }
 
+            const locale = (window.LIMO_I18N && window.LIMO_I18N.getLanguage() === 'en') ? 'en-US' : 'de-DE';
             news.forEach((n, index) => {
                 const isMain = index === 0;
-                const date = new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const date = new Date(n.createdAt).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
                 const authorClass = n.category === 'Offiziell' ? 'text-red-600 font-bold' : 'text-gray-500';
 
                 // Admin Delete Button Logik
                 const deleteBtn = (currentUser && currentUser.isAdmin)
-                    ? `<button onclick="deleteNews('${n._id}')" class="text-xs text-red-400 hover:text-red-600 font-bold border border-red-200 px-2 py-1 rounded ml-4">LÖSCHEN 🗑️</button>`
+                    ? `<button onclick="deleteNews('${n._id}')" class="text-xs text-red-400 hover:text-red-600 font-bold border border-red-200 px-2 py-1 rounded ml-4">${i18nT('news.deleteBtn', 'LÖSCHEN 🗑️')}</button>`
                     : '';
 
                 const html = `
@@ -137,7 +145,7 @@
                         <div class="flex justify-between items-center mb-2 font-sans text-xs uppercase tracking-wide text-gray-400">
                             <span>${n.category || 'News'}</span>
                             <div class="flex items-center">
-                                <span>${date} Uhr</span>
+                                <span>${i18nT('news.timeSuffix', `${date} Uhr`, { time: date })}</span>
                                 ${deleteBtn} </div>
                         </div>
                         <h2 class="${isMain ? 'text-4xl md:text-5xl' : 'text-2xl'} font-bold leading-tight mb-4 text-gray-900">
@@ -147,7 +155,7 @@
                             ${n.content}
                         </p>
                         <div class="flex justify-between items-center border-t pt-4 mt-4 font-sans text-sm">
-                            <span class="${authorClass}">Von ${n.author}</span>
+                            <span class="${authorClass}">${i18nT('news.byAuthor', `Von ${n.author}`, { author: n.author })}</span>
                             <button onclick="likeNews('${n._id}')" class="flex items-center gap-1 text-gray-500 hover:text-red-500 transition cursor-pointer">
                                 ❤️ <span id="likes-${n._id}">${n.likes || 0}</span>
                             </button>
@@ -159,19 +167,19 @@
         }
 
         async function deleteNews(id) {
-            if (!confirm("Diesen Artikel wirklich löschen?")) return;
+            if (!confirm(i18nT('news.confirmDelete', "Diesen Artikel wirklich löschen?"))) return;
             try {
                 const res = await fetch(API_URL + '/api/admin/news/' + id, { method: 'DELETE', credentials: 'include' });
                 if (res.ok) {
                     loadNews(); // Neu laden
                 } else {
-                    alert("Fehler beim Löschen.");
+                    alert(i18nT('news.errDelete', "Fehler beim Löschen."));
                 }
-            } catch (e) { alert("Serverfehler."); }
+            } catch (e) { alert(i18nT('news.errServer', "Serverfehler.")); }
         }
 
         async function likeNews(id) {
-            if (!currentUser) return alert("Bitte einloggen.");
+            if (!currentUser) return alert(i18nT('news.errLogin', "Bitte einloggen."));
             try {
                 await fetch(API_URL + '/api/news/' + id + '/like', { method: 'POST', credentials: 'include' });
                 const el = document.getElementById('likes-' + id);
@@ -182,7 +190,7 @@
         async function postAdminNews() {
             const h = document.getElementById('admin-headline').value;
             const c = document.getElementById('admin-content').value;
-            if (!h || !c) return alert("Bitte alles ausfüllen.");
+            if (!h || !c) return alert(i18nT('news.errFillAll', "Bitte alles ausfüllen."));
 
             const res = await fetch(API_URL + '/api/admin/news', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -203,8 +211,8 @@
             try {
                 const res = await fetch(API_URL + '/api/admin/news/trigger-ai', { method: 'POST', credentials: 'include' });
                 if (res.ok) loadNews();
-                else alert("Fehler.");
-            } catch (e) { alert("Verbindungsfehler."); }
+                else alert(i18nT('news.errGeneric', "Fehler."));
+            } catch (e) { alert(i18nT('news.errConnection', "Verbindungsfehler.")); }
             finally { btn.innerHTML = originalText; btn.disabled = false; }
         }
     </script></body>
