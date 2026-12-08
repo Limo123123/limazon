@@ -3,14 +3,14 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762506"></script>
-    <script src="/themes/js/security.js?v=1796762506"></script>
-    <script src="/themes/js/i18n.js?v=1796762506"></script>
-    <script src="/themes/js/limo-global.js?v=1796762506" data-page="kleinanzeigen"></script>
+    <script src="/themes/js/config.js?v=1796762803"></script>
+    <script src="/themes/js/security.js?v=1796762803"></script>
+    <script src="/themes/js/i18n.js?v=1796762803"></script>
+    <script src="/themes/js/limo-global.js?v=1796762803" data-page="kleinanzeigen"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Limo Kleinanzeigen</title>
+    <title data-i18n="kleinanzeigen.title">Limo Kleinanzeigen</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,15 +31,15 @@
     <header class="bg-brand text-white shadow-md z-50 flex-shrink-0">
         <div class="container mx-auto px-4 py-2 md:py-3 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-3">
             <h1 class="text-lg md:text-2xl font-bold cursor-pointer flex items-center gap-2 self-start md:self-center"
-                onclick="showView('marketplace')">
+                onclick="showView('marketplace')" data-i18n="kleinanzeigen.headerLogo">
                 🛒 Limo Kleinanzeigen
             </h1>
             <nav class="flex w-full md:w-auto overflow-x-auto gap-2 items-center text-sm md:text-base pb-1 md:pb-0 no-scrollbar">
-                <button onclick="showView('marketplace')"
+                <button onclick="showView('marketplace')" data-i18n="kleinanzeigen.navBrowse"
                     class="whitespace-nowrap hover:bg-brandHover px-3 py-2 rounded font-semibold transition">Stöbern</button>
-                <button onclick="showView('dashboard')"
+                <button onclick="showView('dashboard')" data-i18n="kleinanzeigen.navProfileChats"
                     class="whitespace-nowrap hover:bg-brandHover px-3 py-2 rounded font-semibold transition">Profil & Chats</button>
-                <button onclick="showView('createAd')"
+                <button onclick="showView('createAd')" data-i18n="kleinanzeigen.navNewAd"
                     class="whitespace-nowrap bg-white text-brand px-3 py-2 rounded font-bold hover:bg-gray-50 transition shadow">
                     + Anzeige
                 </button>
@@ -50,54 +50,54 @@
     <main class="flex-grow overflow-auto p-3 md:p-8">
 
         <section id="marketplace-view" class="max-w-7xl mx-auto hidden">
-            <h2 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800 border-b pb-2">Neueste Anzeigen</h2>
+            <h2 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800 border-b pb-2" data-i18n="kleinanzeigen.latestAds">Neueste Anzeigen</h2>
             <div id="ads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"></div>
         </section>
 
         <section id="createAd-view"
             class="hidden max-w-3xl mx-auto bg-white p-4 md:p-6 rounded-xl shadow-lg border border-gray-200">
-            <h2 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800">Was möchtest du verkaufen?</h2>
+            <h2 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800" data-i18n="kleinanzeigen.createHeading">Was möchtest du verkaufen?</h2>
 
             <form id="create-ad-form" class="space-y-4 md:space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Art</label>
+                        <label class="block text-sm font-bold text-gray-700 mb-1" data-i18n="kleinanzeigen.typeLabel">Art</label>
                         <select id="ad-type" onchange="toggleLimazonFields()"
                             class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-brand outline-none bg-white font-semibold">
-                            <option value="real">📦 Echtes Objekt (Physisch)</option>
-                            <option value="limazon">💎 Digitales Limazon Item</option>
-                            <option value="darknet">💀 Darknet (Illegale Ware / Kristalle)</option>
+                            <option value="real" data-i18n="kleinanzeigen.typeRealOption">📦 Echtes Objekt (Physisch)</option>
+                            <option value="limazon" data-i18n="kleinanzeigen.typeLimazonOption">💎 Digitales Limazon Item</option>
+                            <option value="darknet" data-i18n="kleinanzeigen.typeDarknetOption">💀 Darknet (Illegale Ware / Kristalle)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Preis ($)</label>
+                        <label class="block text-sm font-bold text-gray-700 mb-1" data-i18n="kleinanzeigen.priceLabel">Preis ($)</label>
                         <input type="number" id="ad-price" step="0.01" min="0.01" required
                             class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-brand outline-none font-bold text-brand">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1">Titel</label>
+                    <label class="block text-sm font-bold text-gray-700 mb-1" data-i18n="kleinanzeigen.titleLabel">Titel</label>
                     <input type="text" id="ad-title" required
                         class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-brand outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1">Beschreibung</label>
+                    <label class="block text-sm font-bold text-gray-700 mb-1" data-i18n="kleinanzeigen.descLabel">Beschreibung</label>
                     <textarea id="ad-desc" required rows="4"
                         class="w-full border border-gray-300 p-3 rounded focus:ring-2 focus:ring-brand outline-none"></textarea>
                 </div>
 
                 <div id="image-upload-section"
                     class="bg-gray-50 p-4 rounded-lg border border-dashed border-gray-300 text-center">
-                    <label class="block text-sm font-bold text-gray-700 mb-2">Artikelbild</label>
+                    <label class="block text-sm font-bold text-gray-700 mb-2" data-i18n="kleinanzeigen.itemImageLabel">Artikelbild</label>
                     <input type="hidden" id="ad-image-url" required>
                     <div id="image-preview-container" class="hidden mb-4 flex justify-center">
                         <img id="final-image-preview" class="max-h-48 rounded shadow object-contain">
                     </div>
                     <label
                         class="cursor-pointer bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded font-semibold transition block w-full sm:inline-block sm:w-auto">
-                        📸 Bild hochladen
+                        <span data-i18n="kleinanzeigen.uploadImageBtn">📸 Bild hochladen</span>
                         <input type="file" id="image-input" accept="image/*" class="hidden">
                     </label>
                 </div>
@@ -105,18 +105,18 @@
                 <div id="limazon-fields"
                     class="hidden grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-blue-50 border border-blue-100 rounded-lg">
                     <div>
-                        <label class="block text-sm font-bold text-blue-900 mb-1">Inventar Item</label>
+                        <label class="block text-sm font-bold text-blue-900 mb-1" data-i18n="kleinanzeigen.inventoryItemLabel">Inventar Item</label>
                         <select id="ad-inventory-select"
                             class="w-full border border-blue-200 p-3 rounded outline-none max-w-full"></select>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-blue-900 mb-1">Menge</label>
+                        <label class="block text-sm font-bold text-blue-900 mb-1" data-i18n="kleinanzeigen.quantityLabel">Menge</label>
                         <input type="number" id="ad-quantity" value="1" min="1"
                             class="w-full border border-blue-200 p-3 rounded outline-none">
                     </div>
                 </div>
 
-                <button type="submit"
+                <button type="submit" data-i18n="kleinanzeigen.publishBtn"
                     class="w-full bg-brand text-white font-bold py-4 rounded-lg hover:bg-brandHover shadow-lg transition text-lg">
                     🚀 Veröffentlichen
                 </button>
@@ -130,12 +130,12 @@
             <!-- Sidebar (Mobile: Nimmt 40% der Höhe ein, damit der Chat immer sichtbar bleibt) -->
             <div class="w-full md:w-1/3 flex flex-col gap-4 h-[40%] md:h-full overflow-y-auto border-b md:border-b-0 pb-2 md:pb-0">
                 <div class="bg-white rounded-xl shadow p-3 md:p-4 border border-gray-200 flex-shrink-0">
-                    <h3 class="font-bold text-base md:text-lg mb-2">Meine Anzeigen</h3>
+                    <h3 class="font-bold text-base md:text-lg mb-2" data-i18n="kleinanzeigen.myAdsHeading">Meine Anzeigen</h3>
                     <div id="my-ads-list" class="space-y-2 max-h-32 md:max-h-64 overflow-y-auto pr-1"></div>
                 </div>
 
                 <div class="bg-white rounded-xl shadow p-3 md:p-4 border border-gray-200 flex-grow overflow-y-auto">
-                    <h3 class="font-bold text-base md:text-lg mb-2">Nachrichten</h3>
+                    <h3 class="font-bold text-base md:text-lg mb-2" data-i18n="kleinanzeigen.messagesHeading">Nachrichten</h3>
                     <div id="chat-list" class="space-y-1"></div>
                 </div>
             </div>
@@ -144,8 +144,8 @@
             <div class="w-full md:w-2/3 bg-white rounded-xl shadow border border-gray-200 flex flex-col h-[60%] md:h-full relative flex-grow">
                 <div id="chat-header"
                     class="bg-gray-50 p-3 md:p-4 border-b font-bold text-gray-800 rounded-t-xl flex justify-between items-center text-sm md:text-base">
-                    <span class="truncate pr-2">Wähle einen Chat aus</span>
-                    <button id="make-offer-btn" onclick="promptOffer()"
+                    <span class="truncate pr-2" data-i18n="kleinanzeigen.selectChat">Wähle einen Chat aus</span>
+                    <button id="make-offer-btn" onclick="promptOffer()" data-i18n="kleinanzeigen.offerBtn"
                         class="hidden bg-green-500 text-white text-xs md:text-sm px-2 md:px-3 py-1 rounded hover:bg-green-600 transition shadow flex-shrink-0">
                         💰 Angebot
                     </button>
@@ -154,7 +154,7 @@
                 <div id="chat-messages" class="flex-grow p-3 md:p-4 overflow-y-auto bg-gray-50 flex flex-col gap-3"></div>
 
                 <form id="chat-form" class="p-2 md:p-3 bg-white border-t flex gap-2 rounded-b-xl">
-                    <input type="text" id="chat-input" disabled placeholder="Nachricht..."
+                    <input type="text" id="chat-input" disabled placeholder="Nachricht..." data-i18n-placeholder="kleinanzeigen.messagePlaceholder"
                         class="flex-grow border border-gray-300 rounded-full px-3 outline-none focus:ring-2 focus:ring-brand text-sm md:text-base">
                     <button type="submit" disabled id="chat-send-btn"
                         class="bg-brand text-white rounded-full p-2 w-10 h-10 flex items-center justify-center hover:bg-brandHover disabled:opacity-50 flex-shrink-0">
@@ -170,7 +170,7 @@
     <div id="ad-details-modal"
         class="fixed inset-0 bg-black bg-opacity-80 z-[60] hidden flex flex-col items-center justify-center p-2 md:p-8">
         <div class="bg-white rounded-xl w-full max-w-4xl flex flex-col max-h-[95vh] md:max-h-full overflow-hidden shadow-2xl relative">
-            <button onclick="closeAdDetails()"
+            <button onclick="closeAdDetails()" data-i18n-aria="kleinanzeigen.closeAria" aria-label="Schließen"
                 class="absolute top-2 right-2 md:top-4 md:right-4 bg-black bg-opacity-50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition z-10 font-bold">&times;</button>
 
             <div class="overflow-y-auto flex-grow flex flex-col md:flex-row">
@@ -187,10 +187,10 @@
                     <p id="modal-ad-price" class="text-2xl md:text-3xl font-black text-brand mb-4"></p>
 
                     <div class="flex items-center gap-2 mb-4 text-sm text-gray-600 border-b pb-4">
-                        <span class="truncate">👤 Verkäufer: <b id="modal-ad-seller" class="text-gray-800"></b></span>
+                        <span class="truncate"><span data-i18n="kleinanzeigen.sellerPrefix">👤 Verkäufer:</span> <b id="modal-ad-seller" class="text-gray-800"></b></span>
                     </div>
 
-                    <h4 class="font-bold text-gray-800 mb-2">Beschreibung:</h4>
+                    <h4 class="font-bold text-gray-800 mb-2" data-i18n="kleinanzeigen.descHeading">Beschreibung:</h4>
                     <p id="modal-ad-desc" class="text-sm md:text-base text-gray-700 whitespace-pre-wrap flex-grow leading-relaxed"></p>
                 </div>
             </div>
@@ -205,57 +205,76 @@
     <div id="crop-modal"
         class="fixed inset-0 bg-black bg-opacity-80 z-[70] hidden flex flex-col items-center justify-center p-2">
         <div class="bg-white p-3 md:p-4 rounded-lg w-full max-w-2xl flex flex-col h-[85vh] md:h-[80vh]">
-            <h3 class="text-lg md:text-xl font-bold mb-3">Bild zuschneiden</h3>
+            <h3 class="text-lg md:text-xl font-bold mb-3" data-i18n="kleinanzeigen.cropHeading">Bild zuschneiden</h3>
             <div class="flex-grow w-full relative bg-gray-100 overflow-hidden min-h-[250px]">
                 <img id="cropper-image" class="max-w-full block">
             </div>
             <div class="mt-4 flex justify-end gap-3 flex-wrap">
-                <button onclick="closeCropper()"
+                <button onclick="closeCropper()" data-i18n="kleinanzeigen.cancelBtn"
                     class="bg-gray-300 px-4 py-2 rounded font-bold hover:bg-gray-400 flex-1 md:flex-none">Abbruch</button>
-                <button onclick="uploadCroppedImage()" id="upload-btn"
+                <button onclick="uploadCroppedImage()" id="upload-btn" data-i18n="kleinanzeigen.uploadBtn"
                     class="bg-brand text-white px-4 py-2 rounded font-bold hover:bg-brandHover flex-1 md:flex-none">Hochladen</button>
             </div>
         </div>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const API_BASE = window.LIMO_API + '/api';
         const fetchOpts = { credentials: 'include' };
 
         let currentUser = {};
+        let currentView = 'marketplace';
+        let activeDetailAdId = null;
+        let cachedInventory = [];
         let cropper = null;
         let activeChatId = null;
         let chatInterval = null;
         let globalChats = [];
         let currentMarketplaceAds = [];
 
+        function populateInventorySelect(inv) {
+            const select = document.getElementById('ad-inventory-select');
+            if (!select) return;
+            const prev = select.value;
+            select.innerHTML = `<option value="">${i18nT('kleinanzeigen.selectItemOption', null, '-- Wähle ein Item --')}</option>`;
+            (inv || []).forEach(item => {
+                select.innerHTML += `<option value="${item.productId}">${item.icon} ${item.name} (${item.quantityOwned}x)</option>`;
+            });
+            if (prev) select.value = prev;
+        }
+
         async function init() {
             try {
                 const meRes = await fetch(`${API_BASE}/auth/me`, fetchOpts);
                 if (meRes.ok) {
                     const data = await meRes.json();
+                    window.LIMO_I18N?.syncFromUser(data);
                     currentUser = { id: data.userId, username: data.username, isAdmin: data.isAdmin || data.isRealAdmin };
                 }
                 const invRes = await fetch(`${API_BASE}/delivery/inventory`, fetchOpts);
                 if (invRes.ok) {
-                    const inv = await invRes.json();
-                    const select = document.getElementById('ad-inventory-select');
-                    select.innerHTML = '<option value="">-- Wähle ein Item --</option>';
-                    inv.forEach(item => {
-                        select.innerHTML += `<option value="${item.productId}">${item.icon} ${item.name} (${item.quantityOwned}x)</option>`;
-                    });
+                    cachedInventory = await invRes.json();
+                    populateInventorySelect(cachedInventory);
                 }
             } catch (e) { console.error("Init Error", e); }
             showView('marketplace');
         }
 
         function showView(viewId) {
+            currentView = viewId;
             document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
             document.getElementById(`${viewId}-view`).classList.remove('hidden');
 
             clearInterval(chatInterval);
             activeChatId = null;
-            document.getElementById('chat-header').querySelector('span').innerText = "Wähle einen Chat aus";
+            document.getElementById('chat-header').querySelector('span').innerText = i18nT('kleinanzeigen.selectChat', null, 'Wähle einen Chat aus');
             document.getElementById('chat-messages').innerHTML = "";
             document.getElementById('make-offer-btn').classList.add('hidden');
 
@@ -311,79 +330,87 @@
                         document.getElementById('image-preview-container').classList.remove('hidden');
                         closeCropper();
                     } else alert(data.error);
-                } catch (e) { alert("Upload Fehler."); } finally { btn.innerText = "Hochladen"; btn.disabled = false; }
+                } catch (e) { alert(i18nT('kleinanzeigen.errUpload', null, 'Upload Fehler.')); } finally { btn.innerText = i18nT('kleinanzeigen.uploadBtn', null, 'Hochladen'); btn.disabled = false; }
             }, 'image/jpeg', 0.8);
         }
 
         // --- MARKETPLACE ---
+        function renderAdsGrid() {
+            const grid = document.getElementById('ads-grid');
+            if (!currentMarketplaceAds || currentMarketplaceAds.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10">${i18nT('kleinanzeigen.noAds', null, 'Keine Anzeigen vorhanden.')}</div>`;
+                return;
+            }
+            const loc = getLocale();
+            const noImgText = encodeURIComponent(i18nT('kleinanzeigen.noImageText', null, 'Kein Bild'));
+            grid.innerHTML = currentMarketplaceAds.map(ad => {
+                const isOwner = currentUser.username === ad.sellerUsername;
+                const canDelete = isOwner || currentUser.isAdmin;
+                const img = ad.type === 'limazon' ? 'https://placehold.co/400x300/e0f2fe/1e3a8a?text=In-Game+Item' : (ad.imageUrl || `https://placehold.co/400x300?text=${noImgText}`);
+
+                return `
+                <div class="bg-white border rounded-xl overflow-hidden shadow hover:shadow-lg transition flex flex-col group cursor-pointer" onclick="openAdDetails('${ad._id}')">
+                    <div class="h-32 md:h-40 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-2 left-2 ${ad.type === 'limazon' ? 'bg-blue-600' : 'bg-gray-800'} text-white text-xs font-bold px-2 py-1 rounded shadow">${ad.type === 'limazon' ? i18nT('kleinanzeigen.badgeDigital', null, '💎 Digital') : i18nT('kleinanzeigen.badgePhysical', null, '📦 Physisch')}</span>
+                    </div>
+                    <div class="p-3 md:p-4 flex-grow flex flex-col pb-2">
+                        <h3 class="font-bold text-base md:text-lg leading-tight mb-1 truncate" title="${ad.title}">${ad.title}</h3>
+                        <p class="text-lg md:text-xl font-black text-brand mb-1 md:mb-2">$${ad.price.toLocaleString(loc)}</p>
+                        <p class="text-xs md:text-sm text-gray-600 line-clamp-2 flex-grow">${ad.description}</p>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t text-xs text-gray-500 mb-1">
+                            <span class="truncate pr-2">👤 ${ad.sellerUsername}</span>
+                            ${canDelete ? `<button onclick="event.stopPropagation(); deleteAd('${ad._id}')" class="text-red-500 hover:underline font-bold flex-shrink-0">🗑️</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="px-3 md:px-4 pb-3 md:pb-4 flex gap-2">
+                        ${ad.type === 'limazon' && !isOwner ? `<button onclick="event.stopPropagation(); buyAd('${ad._id}')" class="flex-1 text-sm bg-brand text-white font-bold py-1.5 md:py-2 rounded hover:bg-brandHover shadow-sm">${i18nT('kleinanzeigen.buyBtn', null, 'Kaufen')}</button>` : ''}
+                        ${!isOwner ? `<button onclick="event.stopPropagation(); startChat('${ad._id}')" class="flex-1 text-sm bg-gray-100 text-gray-800 font-bold py-1.5 md:py-2 rounded hover:bg-gray-200 border shadow-sm">${i18nT('kleinanzeigen.messageBtn', null, 'Nachricht')}</button>` : ''}
+                    </div>
+                </div>`
+            }).join('');
+        }
+
         async function loadAds() {
             const grid = document.getElementById('ads-grid');
-            grid.innerHTML = '<div class="col-span-full text-center py-10">Lade...</div>';
+            grid.innerHTML = `<div class="col-span-full text-center py-10">${i18nT('kleinanzeigen.loading', null, 'Lade...')}</div>`;
             try {
                 const res = await fetch(`${API_BASE}/classifieds`, fetchOpts);
                 const data = await res.json();
-                if (data.ads?.length > 0) {
-                    currentMarketplaceAds = data.ads;
-                    grid.innerHTML = data.ads.map(ad => {
-                        const isOwner = currentUser.username === ad.sellerUsername;
-                        const canDelete = isOwner || currentUser.isAdmin;
-                        const img = ad.type === 'limazon' ? 'https://placehold.co/400x300/e0f2fe/1e3a8a?text=In-Game+Item' : (ad.imageUrl || 'https://placehold.co/400x300?text=Kein+Bild');
-
-                        return `
-                        <div class="bg-white border rounded-xl overflow-hidden shadow hover:shadow-lg transition flex flex-col group cursor-pointer" onclick="openAdDetails('${ad._id}')">
-                            <div class="h-32 md:h-40 bg-gray-900 relative overflow-hidden flex items-center justify-center">
-                                <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <span class="absolute top-2 left-2 ${ad.type === 'limazon' ? 'bg-blue-600' : 'bg-gray-800'} text-white text-xs font-bold px-2 py-1 rounded shadow">${ad.type === 'limazon' ? '💎 Digital' : '📦 Physisch'}</span>
-                            </div>
-                            <div class="p-3 md:p-4 flex-grow flex flex-col pb-2">
-                                <h3 class="font-bold text-base md:text-lg leading-tight mb-1 truncate" title="${ad.title}">${ad.title}</h3>
-                                <p class="text-lg md:text-xl font-black text-brand mb-1 md:mb-2">$${ad.price.toLocaleString()}</p>
-                                <p class="text-xs md:text-sm text-gray-600 line-clamp-2 flex-grow">${ad.description}</p>
-                                <div class="flex items-center justify-between mt-2 pt-2 border-t text-xs text-gray-500 mb-1">
-                                    <span class="truncate pr-2">👤 ${ad.sellerUsername}</span>
-                                    ${canDelete ? `<button onclick="event.stopPropagation(); deleteAd('${ad._id}')" class="text-red-500 hover:underline font-bold flex-shrink-0">🗑️</button>` : ''}
-                                </div>
-                            </div>
-                            <div class="px-3 md:px-4 pb-3 md:pb-4 flex gap-2">
-                                ${ad.type === 'limazon' && !isOwner ? `<button onclick="event.stopPropagation(); buyAd('${ad._id}')" class="flex-1 text-sm bg-brand text-white font-bold py-1.5 md:py-2 rounded hover:bg-brandHover shadow-sm">Kaufen</button>` : ''}
-                                ${!isOwner ? `<button onclick="event.stopPropagation(); startChat('${ad._id}')" class="flex-1 text-sm bg-gray-100 text-gray-800 font-bold py-1.5 md:py-2 rounded hover:bg-gray-200 border shadow-sm">Nachricht</button>` : ''}
-                            </div>
-                        </div>`
-                    }).join('');
-                } else {
-                    currentMarketplaceAds = [];
-                    grid.innerHTML = '<div class="col-span-full text-center py-10">Keine Anzeigen vorhanden.</div>';
-                }
-            } catch (e) { grid.innerHTML = '<div class="text-red-500 col-span-full text-center">Fehler beim Laden.</div>'; }
+                currentMarketplaceAds = data.ads?.length > 0 ? data.ads : [];
+                renderAdsGrid();
+            } catch (e) { grid.innerHTML = `<div class="text-red-500 col-span-full text-center">${i18nT('kleinanzeigen.errLoad', null, 'Fehler beim Laden.')}</div>`; }
         }
 
         // --- AD DETAILS MODAL ---
         function openAdDetails(adId) {
             const ad = currentMarketplaceAds.find(a => a._id === adId);
             if (!ad) return;
+            activeDetailAdId = adId;
 
             const isOwner = currentUser.username === ad.sellerUsername;
             const canDelete = isOwner || currentUser.isAdmin;
-            const img = ad.type === 'limazon' ? 'https://placehold.co/800x600/e0f2fe/1e3a8a?text=In-Game+Item' : (ad.imageUrl || 'https://placehold.co/800x600?text=Kein+Bild');
+            const noImgText = encodeURIComponent(i18nT('kleinanzeigen.noImageText', null, 'Kein Bild'));
+            const img = ad.type === 'limazon' ? 'https://placehold.co/800x600/e0f2fe/1e3a8a?text=In-Game+Item' : (ad.imageUrl || `https://placehold.co/800x600?text=${noImgText}`);
 
             document.getElementById('modal-ad-title').innerText = ad.title;
             document.getElementById('modal-ad-img').src = img;
-            document.getElementById('modal-ad-type').innerText = ad.type === 'limazon' ? '💎 Digitales Item' : '📦 Physisches Objekt';
+            document.getElementById('modal-ad-type').innerText = ad.type === 'limazon' ? i18nT('kleinanzeigen.modalTypeDigital', null, '💎 Digitales Item') : i18nT('kleinanzeigen.modalTypePhysical', null, '📦 Physisches Objekt');
             document.getElementById('modal-ad-type').className = `inline-block text-white text-xs font-bold px-2 py-1 rounded w-max mb-2 ${ad.type === 'limazon' ? 'bg-blue-600' : 'bg-gray-800'}`;
-            document.getElementById('modal-ad-price').innerText = `$${ad.price.toLocaleString()}`;
+            document.getElementById('modal-ad-price').innerText = `$${ad.price.toLocaleString(getLocale())}`;
             document.getElementById('modal-ad-seller').innerText = ad.sellerUsername;
             document.getElementById('modal-ad-desc').innerText = ad.description;
 
             let actionsHtml = '';
             if (canDelete) {
-                actionsHtml += `<button onclick="deleteAd('${ad._id}'); closeAdDetails();" class="text-red-500 hover:bg-red-50 px-4 py-2 rounded font-bold border border-red-200 transition w-full sm:w-auto">🗑️ Anzeige löschen</button>`;
+                actionsHtml += `<button onclick="deleteAd('${ad._id}'); closeAdDetails();" class="text-red-500 hover:bg-red-50 px-4 py-2 rounded font-bold border border-red-200 transition w-full sm:w-auto">${i18nT('kleinanzeigen.deleteAdBtn', null, '🗑️ Anzeige löschen')}</button>`;
             }
             actionsHtml += `<div class="hidden sm:block flex-grow"></div>`;
             if (!isOwner) {
-                actionsHtml += `<button onclick="startChat('${ad._id}'); closeAdDetails();" class="bg-gray-800 text-white font-bold py-2 px-6 rounded hover:bg-black transition shadow w-full sm:w-auto">Nachricht schreiben</button>`;
+                actionsHtml += `<button onclick="startChat('${ad._id}'); closeAdDetails();" class="bg-gray-800 text-white font-bold py-2 px-6 rounded hover:bg-black transition shadow w-full sm:w-auto">${i18nT('kleinanzeigen.writeMessageBtn', null, 'Nachricht schreiben')}</button>`;
             }
             if (ad.type === 'limazon' && !isOwner) {
-                actionsHtml += `<button onclick="buyAd('${ad._id}'); closeAdDetails();" class="bg-brand text-white font-bold py-2 px-8 rounded hover:bg-brandHover transition shadow text-lg w-full sm:w-auto">Direkt Kaufen</button>`;
+                actionsHtml += `<button onclick="buyAd('${ad._id}'); closeAdDetails();" class="bg-brand text-white font-bold py-2 px-8 rounded hover:bg-brandHover transition shadow text-lg w-full sm:w-auto">${i18nT('kleinanzeigen.buyNowBtn', null, 'Direkt Kaufen')}</button>`;
             }
 
             document.getElementById('modal-ad-actions').innerHTML = actionsHtml;
@@ -391,6 +418,7 @@
         }
 
         function closeAdDetails() {
+            activeDetailAdId = null;
             document.getElementById('ad-details-modal').classList.add('hidden');
         }
 
@@ -402,22 +430,27 @@
                 const adsList = document.getElementById('my-ads-list');
 
                 if (adsData.ads?.length > 0) {
-                    adsList.innerHTML = adsData.ads.map(ad => `
+                    adsList.innerHTML = adsData.ads.map(ad => {
+                        const statusLabel = ad.status === 'active'
+                            ? i18nT('kleinanzeigen.statusActive', null, 'AKTIV')
+                            : (ad.status === 'sold' ? i18nT('kleinanzeigen.statusSold', null, 'VERKAUFT') : ad.status.toUpperCase());
+                        return `
                         <div class="p-2 md:p-3 border rounded bg-gray-50 flex flex-col gap-1">
                             <div class="flex justify-between items-start gap-2">
                                 <strong class="truncate block text-sm md:text-base">${ad.title}</strong>
-                                <span class="text-[10px] md:text-xs px-2 py-0.5 rounded font-bold whitespace-nowrap ${ad.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">${ad.status.toUpperCase()}</span>
+                                <span class="text-[10px] md:text-xs px-2 py-0.5 rounded font-bold whitespace-nowrap ${ad.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">${statusLabel}</span>
                             </div>
                             <div class="flex justify-between items-center mt-1">
                                 <span class="font-bold text-sm text-brand">$${ad.price}</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 gap-2">
-                                ${ad.status === 'active' && ad.type === 'real' ? `<button onclick="markAsSold('${ad._id}')" class="flex-1 text-[10px] md:text-xs bg-gray-800 text-white px-2 py-1.5 rounded hover:bg-black font-bold transition">Verkauft</button>` : ''}
-                                <button onclick="deleteAd('${ad._id}')" class="flex-1 text-[10px] md:text-xs bg-red-500 text-white px-2 py-1.5 rounded hover:bg-red-600 font-bold transition">🗑️ Löschen</button>
+                                ${ad.status === 'active' && ad.type === 'real' ? `<button onclick="markAsSold('${ad._id}')" class="flex-1 text-[10px] md:text-xs bg-gray-800 text-white px-2 py-1.5 rounded hover:bg-black font-bold transition">${i18nT('kleinanzeigen.markSoldShort', null, 'Verkauft')}</button>` : ''}
+                                <button onclick="deleteAd('${ad._id}')" class="flex-1 text-[10px] md:text-xs bg-red-500 text-white px-2 py-1.5 rounded hover:bg-red-600 font-bold transition">${i18nT('kleinanzeigen.deleteBtn', null, '🗑️ Löschen')}</button>
                             </div>
                         </div>
-                    `).join('');
-                } else adsList.innerHTML = '<p class="text-xs text-gray-500">Keine eigenen Anzeigen.</p>';
+                    `;
+                    }).join('');
+                } else adsList.innerHTML = `<p class="text-xs text-gray-500">${i18nT('kleinanzeigen.noOwnAds', null, 'Keine eigenen Anzeigen.')}</p>`;
 
                 const chatRes = await fetch(`${API_BASE}/classifieds/chats`, fetchOpts);
                 const chatData = await chatRes.json();
@@ -425,19 +458,21 @@
 
                 if (chatData.chats?.length > 0) {
                     globalChats = chatData.chats;
+                    const noMsgText = i18nT('kleinanzeigen.noMessageYet', null, 'Noch keine Nachricht');
+                    const delTitle = i18nT('kleinanzeigen.deleteChatTitle', null, 'Chat löschen');
                     chatList.innerHTML = globalChats.map(c => `
                         <div class="flex justify-between items-center p-2 border-b hover:bg-gray-100 transition group">
                             <div onclick="openChat('${c._id}')" class="cursor-pointer flex-grow overflow-hidden pr-2">
                                 <div class="font-bold text-sm text-gray-800 truncate">${c.partnerName}</div>
                                 <div class="text-[11px] md:text-xs text-brand font-semibold truncate">${c.adTitle}</div>
-                                <div class="text-[10px] md:text-xs text-gray-500 truncate mt-0.5">${c.lastMessagePreview || 'Noch keine Nachricht'}</div>
+                                <div class="text-[10px] md:text-xs text-gray-500 truncate mt-0.5">${c.lastMessagePreview || noMsgText}</div>
                             </div>
-                            <button onclick="deleteChat('${c._id}')" class="ml-1 text-red-500 opacity-50 hover:opacity-100 p-1 md:p-2 transition" title="Chat löschen">🗑️</button>
+                            <button onclick="deleteChat('${c._id}')" class="ml-1 text-red-500 opacity-50 hover:opacity-100 p-1 md:p-2 transition" title="${delTitle}">🗑️</button>
                         </div>
                     `).join('');
                 } else {
                     globalChats = [];
-                    chatList.innerHTML = '<p class="text-xs text-gray-500">Keine Nachrichten.</p>';
+                    chatList.innerHTML = `<p class="text-xs text-gray-500">${i18nT('kleinanzeigen.noMessages', null, 'Keine Nachrichten.')}</p>`;
                 }
             } catch (e) { console.error("Dashboard Fehler:", e); }
         }
@@ -452,7 +487,7 @@
                     await loadDashboard();
                     openChat(data.chat._id);
                 } else alert(data.error);
-            } catch (e) { alert('Netzwerkfehler.'); }
+            } catch (e) { alert(i18nT('kleinanzeigen.errNetwork', null, 'Netzwerkfehler.')); }
         }
 
         async function openChat(chatId) {
@@ -487,6 +522,7 @@
 
                 const box = document.getElementById('chat-messages');
                 const isScrolledToBottom = box.scrollHeight - box.clientHeight <= box.scrollTop + 10;
+                const loc = getLocale();
 
                 box.innerHTML = data.messages.map(m => {
                     const isMe = m.senderUsername === currentUser.username;
@@ -497,16 +533,17 @@
                             <div class="px-3 md:px-4 py-2 rounded-2xl max-w-[85%] md:max-w-[80%] text-sm ${isMe ? 'bg-brand text-white rounded-br-none' : 'bg-gray-200 text-gray-800 rounded-bl-none'}">${m.content}</div>
                         </div>`;
                     }
+                    const amtStr = '$' + m.offerAmount.toLocaleString(loc);
                     if (m.offerStatus === 'pending') {
                         if (isMe) {
-                            return `<div class="flex flex-col items-end w-full"><div class="px-3 py-2 rounded-2xl max-w-[85%] bg-blue-100 text-blue-800 border border-blue-200 rounded-br-none text-xs md:text-sm">⏳ <b>Angebot: $${m.offerAmount.toLocaleString()}</b><br>Warte...</div></div>`;
+                            return `<div class="flex flex-col items-end w-full"><div class="px-3 py-2 rounded-2xl max-w-[85%] bg-blue-100 text-blue-800 border border-blue-200 rounded-br-none text-xs md:text-sm">${i18nT('kleinanzeigen.offerPendingMe', { amt: amtStr }, `⏳ <b>Angebot: ${amtStr}</b><br>Warte...`)}</div></div>`;
                         } else {
-                            return `<div class="flex flex-col items-start w-full"><div class="px-3 py-2 rounded-2xl max-w-[85%] bg-yellow-100 text-yellow-900 border border-yellow-200 rounded-bl-none shadow-sm"><b class="text-sm mb-1 block">🤝 Angebot: $${m.offerAmount.toLocaleString()}</b><div class="flex gap-2 mt-1"><button onclick="respondToOffer('${m._id}', 'accept')" class="bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">Kaufen</button><button onclick="respondToOffer('${m._id}', 'decline')" class="bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">Ablehnen</button></div></div></div>`;
+                            return `<div class="flex flex-col items-start w-full"><div class="px-3 py-2 rounded-2xl max-w-[85%] bg-yellow-100 text-yellow-900 border border-yellow-200 rounded-bl-none shadow-sm"><b class="text-sm mb-1 block">${i18nT('kleinanzeigen.offerTitle', { amt: amtStr }, `🤝 Angebot: ${amtStr}`)}</b><div class="flex gap-2 mt-1"><button onclick="respondToOffer('${m._id}', 'accept')" class="bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">${i18nT('kleinanzeigen.buyBtn', null, 'Kaufen')}</button><button onclick="respondToOffer('${m._id}', 'decline')" class="bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">${i18nT('kleinanzeigen.declineBtn', null, 'Ablehnen')}</button></div></div></div>`;
                         }
                     } else if (m.offerStatus === 'accepted') {
-                        return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} w-full"><div class="px-3 py-1.5 rounded-2xl max-w-[85%] bg-green-500 text-white font-bold text-center text-xs">✅ Verkauft ($${m.offerAmount.toLocaleString()})</div></div>`;
+                        return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} w-full"><div class="px-3 py-1.5 rounded-2xl max-w-[85%] bg-green-500 text-white font-bold text-center text-xs">${i18nT('kleinanzeigen.offerAccepted', { amt: amtStr }, `✅ Verkauft (${amtStr})`)}</div></div>`;
                     } else {
-                        return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} w-full"><div class="px-3 py-1.5 rounded-2xl max-w-[85%] bg-red-100 text-red-500 line-through text-xs">Angebot abgelehnt.</div></div>`;
+                        return `<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} w-full"><div class="px-3 py-1.5 rounded-2xl max-w-[85%] bg-red-100 text-red-500 line-through text-xs">${i18nT('kleinanzeigen.offerDeclined', null, 'Angebot abgelehnt.')}</div></div>`;
                     }
                 }).join('');
 
@@ -531,10 +568,10 @@
         });
 
         async function promptOffer() {
-            const amountStr = prompt("Für welchen Preis ($) möchtest du den Artikel jetzt verbindlich anbieten?");
+            const amountStr = prompt(i18nT('kleinanzeigen.promptOfferPrice', null, 'Für welchen Preis ($) möchtest du den Artikel jetzt verbindlich anbieten?'));
             if (!amountStr) return;
             const amount = parseFloat(amountStr);
-            if (isNaN(amount) || amount <= 0) return alert("Ungültiger Preis.");
+            if (isNaN(amount) || amount <= 0) return alert(i18nT('kleinanzeigen.errInvalidPrice', null, 'Ungültiger Preis.'));
             try {
                 const res = await fetch(`${API_BASE}/classifieds/chats/${activeChatId}/offer`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -546,7 +583,7 @@
         }
 
         async function respondToOffer(messageId, action) {
-            if (action === 'accept' && !confirm("Willst du den Artikel jetzt verbindlich kaufen? Das Geld wird abgebucht.")) return;
+            if (action === 'accept' && !confirm(i18nT('kleinanzeigen.confirmAcceptOffer', null, 'Willst du den Artikel jetzt verbindlich kaufen? Das Geld wird abgebucht.'))) return;
             try {
                 const res = await fetch(`${API_BASE}/classifieds/offers/${messageId}/respond`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -573,13 +610,13 @@
 
             if (type === 'limazon' || type === 'darknet') {
                 const select = document.getElementById('ad-inventory-select');
-                if (!select.value) return showErr('Bitte wähle ein Item aus.');
+                if (!select.value) return showErr(i18nT('kleinanzeigen.errSelectItem', null, 'Bitte wähle ein Item aus.'));
                 payload.productId = select.value;
                 payload.quantity = document.getElementById('ad-quantity').value;
                 payload.imageUrl = null;
             } else {
                 const imgUrl = document.getElementById('ad-image-url').value;
-                if (!imgUrl) return showErr('Bitte lade zuerst ein Bild hoch!');
+                if (!imgUrl) return showErr(i18nT('kleinanzeigen.errUploadFirst', null, 'Bitte lade zuerst ein Bild hoch!'));
                 payload.imageUrl = imgUrl;
             }
 
@@ -596,28 +633,28 @@
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    alert('Anzeige veröffentlicht!');
+                    alert(i18nT('kleinanzeigen.adPublished', null, 'Anzeige veröffentlicht!'));
                     e.target.reset();
                     document.getElementById('image-preview-container').classList.add('hidden');
                     document.getElementById('ad-image-url').value = '';
                     showView('dashboard');
                     init();
-                } else showErr(data.error || 'Fehler beim Speichern.');
-            } catch (err) { showErr('Netzwerkfehler.'); }
+                } else showErr(data.error || i18nT('kleinanzeigen.errSave', null, 'Fehler beim Speichern.'));
+            } catch (err) { showErr(i18nT('kleinanzeigen.errNetwork', null, 'Netzwerkfehler.')); }
         });
 
         async function buyAd(adId) {
-            if (!confirm('Sicher über Escrow kaufen?')) return;
+            if (!confirm(i18nT('kleinanzeigen.confirmEscrowBuy', null, 'Sicher über Escrow kaufen?'))) return;
             try {
                 const res = await fetch(`${API_BASE}/classifieds/${adId}/buy`, { method: 'POST', ...fetchOpts });
                 const data = await res.json();
-                if (res.ok) { alert('Erfolgreich gekauft!'); loadAds(); }
+                if (res.ok) { alert(i18nT('kleinanzeigen.boughtSuccess', null, 'Erfolgreich gekauft!')); loadAds(); }
                 else alert(data.error);
             } catch (e) { }
         }
 
         async function markAsSold(adId) {
-            if (!confirm('Anzeige als verkauft markieren?')) return;
+            if (!confirm(i18nT('kleinanzeigen.confirmMarkSold', null, 'Anzeige als verkauft markieren?'))) return;
             try {
                 const res = await fetch(`${API_BASE}/classifieds/${adId}/sold`, { method: 'PATCH', ...fetchOpts });
                 if (res.ok) loadDashboard();
@@ -626,16 +663,16 @@
         }
 
         async function deleteAd(adId) {
-            if (!confirm('Anzeige löschen?')) return;
+            if (!confirm(i18nT('kleinanzeigen.confirmDeleteAd', null, 'Anzeige löschen?'))) return;
             try {
                 const res = await fetch(`${API_BASE}/api/classifieds/${adId}`, { method: 'DELETE', ...fetchOpts });
                 if (res.ok) { loadAds(); loadDashboard(); init(); }
-                else alert((await res.json()).error || "Fehler beim Löschen");
+                else alert((await res.json()).error || i18nT('kleinanzeigen.errDelete', null, 'Fehler beim Löschen'));
             } catch (e) { }
         }
 
         async function deleteChat(chatId) {
-            if (!confirm('Diesen Chat wirklich löschen?')) return;
+            if (!confirm(i18nT('kleinanzeigen.confirmDeleteChat', null, 'Diesen Chat wirklich löschen?'))) return;
             try {
                 const res = await fetch(`${API_BASE}/classifieds/chats/${chatId}`, { method: 'DELETE', ...fetchOpts });
                 if (res.ok) {
@@ -644,6 +681,21 @@
                 }
             } catch (e) { }
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (cachedInventory.length > 0) populateInventorySelect(cachedInventory);
+            if (!activeChatId) {
+                document.getElementById('chat-header').querySelector('span').innerText = i18nT('kleinanzeigen.selectChat', null, 'Wähle einen Chat aus');
+            }
+            if (currentView === 'marketplace') renderAdsGrid();
+            if (currentView === 'dashboard') {
+                loadDashboard();
+                if (activeChatId) fetchMessages();
+            }
+            if (activeDetailAdId && !document.getElementById('ad-details-modal').classList.contains('hidden')) {
+                openAdDetails(activeDetailAdId);
+            }
+        });
 
         init();
     </script>

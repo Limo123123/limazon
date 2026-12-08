@@ -3,14 +3,14 @@
 
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796762506"></script>
-    <script src="/themes/js/security.js?v=1796762506"></script>
-    <script src="/themes/js/i18n.js?v=1796762506"></script>
-    <script src="/themes/js/limo-global.js?v=1796762506" data-page="limea"></script>
+    <script src="/themes/js/config.js?v=1796762803"></script>
+    <script src="/themes/js/security.js?v=1796762803"></script>
+    <script src="/themes/js/i18n.js?v=1796762803"></script>
+    <script src="/themes/js/limo-global.js?v=1796762803" data-page="limea"></script>
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Limea - Interior Design</title>
+    <title data-i18n="limea.title">Limea - Interior Design</title>
     <style>
         :root {
             --limea-blue: #0058a3;
@@ -427,13 +427,13 @@
 
 <body>
 
-    <div id="loading" class="loading-screen">Lade Limea...</div>
+    <div id="loading" class="loading-screen" data-i18n="limea.loadingScreen">Lade Limea...</div>
 
     <div id="top-nav">
         <div class="logo" id="header-logo">LIMEA</div>
         <div class="nav-actions">
-            <button onclick="history.back()">Zurück</button>
-            <button class="save-btn" id="save-btn" onclick="saveLayout()">💾 Speichern</button>
+            <button onclick="history.back()" data-i18n="limea.backBtn">Zurück</button>
+            <button class="save-btn" id="save-btn" onclick="saveLayout()" data-i18n="limea.saveBtn">💾 Speichern</button>
         </div>
     </div>
 
@@ -443,31 +443,31 @@
                 <span style="font-size: 1rem; color:#44db95; font-weight:bold;" id="bal-display">$0</span>
             </div>
             <div class="tabs">
-                <div class="tab active" onclick="switchTab('shop')" id="tab-shop">Katalog</div>
-                <div class="tab" onclick="switchTab('inv')" id="tab-inv">Besitz</div>
-                <div class="tab" onclick="switchTab('store')" id="tab-store">Store 🌐</div>
+                <div class="tab active" onclick="switchTab('shop')" id="tab-shop" data-i18n="limea.tabCatalog">Katalog</div>
+                <div class="tab" onclick="switchTab('inv')" id="tab-inv" data-i18n="limea.tabOwned">Besitz</div>
+                <div class="tab" onclick="switchTab('store')" id="tab-store" data-i18n="limea.tabStore">Store 🌐</div>
             </div>
             <div class="search-bar" id="search-bar-container">
-                <input type="text" id="search-input" placeholder="Suchen..." oninput="renderSidebar()">
+                <input type="text" id="search-input" placeholder="Suchen..." data-i18n-placeholder="limea.searchPlaceholder" oninput="renderSidebar()">
             </div>
             <div class="item-list" id="sidebar-list"></div>
         </div>
 
         <div id="editor-area">
             <div id="editor-tools">
-                <div id="tools-drag-handle" title="Werkzeugleiste verschieben">⋮⋮</div>
-                <div class="tool-btn active" id="tool-build" onclick="setMode('build')" title="Bauen & Bewegen">🔨</div>
-                <div class="tool-btn" id="tool-pan" onclick="setMode('pan')" title="Ansicht verschieben (Hand/PC)">🤚
+                <div id="tools-drag-handle" title="Werkzeugleiste verschieben" data-i18n-title="limea.toolDragTitle">⋮⋮</div>
+                <div class="tool-btn active" id="tool-build" onclick="setMode('build')" title="Bauen & Bewegen" data-i18n-title="limea.toolBuildTitle">🔨</div>
+                <div class="tool-btn" id="tool-pan" onclick="setMode('pan')" title="Ansicht verschieben (Hand/PC)" data-i18n-title="limea.toolPanTitle">🤚
                 </div>
 
                 <div class="tool-btn" onclick="document.getElementById('import-file').click()"
-                    title="Lokales JSON laden">📂</div>
-                <div class="tool-btn" onclick="exportLayout()" title="Als JSON speichern">💾</div>
+                    title="Lokales JSON laden" data-i18n-title="limea.toolLoadJsonTitle">📂</div>
+                <div class="tool-btn" onclick="exportLayout()" title="Als JSON speichern" data-i18n-title="limea.toolSaveJsonTitle">💾</div>
 
                 <div class="tool-btn" style="background:#0058a3;" onclick="publishLayout()"
-                    title="In den Online-Store stellen">☁️</div>
+                    title="In den Online-Store stellen" data-i18n-title="limea.toolPublishTitle">☁️</div>
                 <div class="tool-btn" style="background:#8b5cf6;" onclick="magicAutoFill()"
-                    title="Smarte KI Einrichtung ✨">✨</div>
+                    title="Smarte KI Einrichtung ✨" data-i18n-title="limea.toolAiTitle">✨</div>
 
                 <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importLayout(event)">
             </div>
@@ -478,11 +478,18 @@
 
     <div id="item-controls">
         <span id="selected-name" style="color:var(--limea-yellow); font-weight:bold; margin-right: 10px;"></span>
-        <button onclick="rotateSelected()">🔄 Drehen</button>
-        <button onclick="removeSelected()" style="color: #ff4458; border-color: #ff4458;">❌ Wegpacken</button>
+        <button onclick="rotateSelected()" data-i18n="limea.rotateBtn">🔄 Drehen</button>
+        <button onclick="removeSelected()" style="color: #ff4458; border-color: #ff4458;" data-i18n="limea.removeBtn">❌ Wegpacken</button>
     </div>
 
     <script>
+        function i18nT(key, vars, fallback) {
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, vars, fallback) : (fallback || key);
+        }
+        function getLocale() {
+            return (window.LIMO_I18N?.getLanguage?.() === 'en') ? 'en-US' : 'de-DE';
+        }
+
         const BACKEND_URL = window.LIMO_API + ``;
 
         const ROOM_SIZES = {
@@ -508,6 +515,8 @@
         let currentMode = 'build';
         let myHouseId = '';
         let isAdmin = false;
+        let visitOwnerName = null;
+        let currentBalance = null;
 
         let isDragging = false;
         let dragTarget = null;
@@ -524,6 +533,11 @@
         }
 
         async function init() {
+            fetch(`${BACKEND_URL}/api/auth/me`, { credentials: 'include' })
+                .then(r => r.ok ? r.json() : null)
+                .then(u => { if (u) window.LIMO_I18N?.syncFromUser(u); })
+                .catch(() => {});
+
             const urlParams = new URLSearchParams(window.location.search);
             const visitId = urlParams.get('visit');
             let data;
@@ -535,7 +549,8 @@
                 document.getElementById('sidebar').style.display = 'none';
                 document.getElementById('save-btn').style.display = 'none';
                 document.getElementById('editor-tools').style.display = 'none';
-                document.getElementById('header-logo').innerText = `Zu Besuch bei ${data.home.ownerName} 🏠`;
+                visitOwnerName = data.home.ownerName;
+                document.getElementById('header-logo').innerText = i18nT('limea.visitingOwner', { name: visitOwnerName }, `Zu Besuch bei ${visitOwnerName} 🏠`);
                 document.getElementById('room').classList.add('visitor-mode');
 
                 isOwner = false;
@@ -544,15 +559,17 @@
             } else {
                 data = await fetchApi('/api/limea/editor-data');
                 if (data.error) { alert(data.error); window.location.href = '/'; return; }
+                window.LIMO_I18N?.syncFromUser(data);
 
-                document.getElementById('bal-display').innerText = `$${data.balance.toLocaleString()}`;
+                currentBalance = data.balance;
+                document.getElementById('bal-display').innerText = `$${data.balance.toLocaleString(getLocale())}`;
                 catalog = data.catalog;
                 isOwner = data.home.isOwner;
                 myHouseId = data.home.id;
                 isAdmin = data.isAdmin || false;
 
                 if (!isOwner) {
-                    alert(`Du bist nur Untermieter in ${data.home.name}. Du darfst dich umsehen, aber nichts verändern.`);
+                    alert(i18nT('limea.subtenantNotice', { name: data.home.name }, `Du bist nur Untermieter in ${data.home.name}. Du darfst dich umsehen, aber nichts verändern.`));
                     document.getElementById('save-btn').style.display = 'none';
                     document.getElementById('editor-tools').style.display = 'none';
                 }
@@ -675,7 +692,7 @@
 
             // --- NEU: STORE MIT AUFKLAPPBARER MATERIAL-LISTE ---
             if (currentTab === 'store') {
-                list.innerHTML = '<div style="color:#aaa; text-align:center;">Lade Store...</div>';
+                list.innerHTML = `<div style="color:#aaa; text-align:center;">${i18nT('limea.loadingStore', null, 'Lade Store...')}</div>`;
                 const storeData = await fetchApi('/api/limea/layouts');
                 if (!storeData.layouts) return;
 
@@ -692,7 +709,7 @@
                                 const catItem = catalog.find(c => c.id === item.id);
                                 tempReqs[item.id] = {
                                     id: item.id,
-                                    name: catItem ? catItem.name : 'Möbelstück',
+                                    name: catItem ? catItem.name : i18nT('limea.furnitureFallback', null, 'Möbelstück'),
                                     icon: catItem ? catItem.icon : '📦',
                                     count: 0
                                 };
@@ -711,7 +728,7 @@
                     let materialsHTML = `
                 <details style="margin-top: 10px; font-size: 0.85rem; background: #222; border-radius: 5px; border: 1px solid #333;">
                     <summary style="padding: 10px; cursor: pointer; color: var(--limea-yellow); font-weight: bold; user-select: none; outline: none;">
-                        📋 Materialliste (${reqs.length} Posten)
+                        ${i18nT('limea.materialsSummary', { count: reqs.length }, `📋 Materialliste (${reqs.length} Posten)`)}
                     </summary>
                     <div style="padding: 0 10px 10px 10px; max-height: 150px; overflow-y: auto;">
             `;
@@ -733,18 +750,18 @@
                     list.innerHTML += `
                 <div class="store-card">
                     <div class="store-title">${l.name}</div>
-                    <div class="store-author">von ${l.creatorName} (${l.houseId})</div>
+                    <div class="store-author">${i18nT('limea.storeAuthor', { author: l.creatorName, house: l.houseId }, `von ${l.creatorName} (${l.houseId})`)}</div>
                     
                     ${materialsHTML}
                     
                     ${missingCount > 0
-                            ? `<div class="store-missing" style="margin-top: 8px;">Fehlende Einzelteile: ${missingCount} Stück</div>`
-                            : '<div style="color:#44db95; font-size:0.8rem; margin-top:8px; margin-bottom:10px; font-weight:bold;">Du hast alles auf Lager!</div>'
+                            ? `<div class="store-missing" style="margin-top: 8px;">${i18nT('limea.missingParts', { count: missingCount }, `Fehlende Einzelteile: ${missingCount} Stück`)}</div>`
+                            : `<div style="color:#44db95; font-size:0.8rem; margin-top:8px; margin-bottom:10px; font-weight:bold;">${i18nT('limea.allInStock', null, 'Du hast alles auf Lager!')}</div>`
                         }
                     
                     <div style="display:flex; gap:5px; margin-top: 10px;">
-                        <button class="buy-btn" style="flex:1;" onclick='applyStoreLayout(${JSON.stringify(l.layout)})'>Übernehmen</button>
-                        ${isAdmin ? `<button class="buy-btn" style="background:#ff4458;" onclick="deleteStoreLayout('${l._id}')" title="Als Admin löschen">🗑️</button>` : ''}
+                        <button class="buy-btn" style="flex:1;" onclick='applyStoreLayout(${JSON.stringify(l.layout)})'>${i18nT('limea.applyBtn', null, 'Übernehmen')}</button>
+                        ${isAdmin ? `<button class="buy-btn" style="background:#ff4458;" onclick="deleteStoreLayout('${l._id}')" title="${i18nT('limea.adminDeleteTitle', null, 'Als Admin löschen')}">🗑️</button>` : ''}
                     </div>
                 </div>
             `;
@@ -756,6 +773,7 @@
             const filteredCatalog = catalog.filter(item => item.name.toLowerCase().includes(searchTerm));
 
             if (currentTab === 'shop') {
+                const buyText = i18nT('limea.buyBtn', null, 'Kaufen');
                 filteredCatalog.forEach(item => {
                     list.innerHTML += `
                 <div class="list-item">
@@ -766,12 +784,13 @@
                     </div>
                     <div class="buy-area">
                         <input type="number" id="qty-${item.id}" value="1" min="1" max="99">
-                        <button class="buy-btn" onclick="buyItem('${item.id}')">Kaufen</button>
+                        <button class="buy-btn" onclick="buyItem('${item.id}')">${buyText}</button>
                     </div>
                 </div>
             `;
                 });
             } else if (currentTab === 'inv') {
+                const buildText = i18nT('limea.buildBtn', null, 'Bauen');
                 filteredCatalog.forEach(item => {
                     const available = inventory[item.id] || 0;
                     if (available > 0) {
@@ -780,14 +799,14 @@
                         <div class="item-icon">${item.icon}</div>
                         <div class="item-details">
                             <div class="item-name">${item.name}</div>
-                            <div class="item-qty">Im Lager: ${available}x</div>
+                            <div class="item-qty">${i18nT('limea.inStockQty', { qty: available }, `Im Lager: ${available}x`)}</div>
                         </div>
-                        <button class="btn-place" onclick="placeItem('${item.id}')" ${!isOwner ? 'disabled' : ''}>Bauen</button>
+                        <button class="btn-place" onclick="placeItem('${item.id}')" ${!isOwner ? 'disabled' : ''}>${buildText}</button>
                     </div>
                 `;
                     }
                 });
-                if (list.innerHTML === '') list.innerHTML = '<div style="color:#aaa; text-align:center; padding:20px;">Nichts gefunden oder Lager leer.</div>';
+                if (list.innerHTML === '') list.innerHTML = `<div style="color:#aaa; text-align:center; padding:20px;">${i18nT('limea.emptyInv', null, 'Nichts gefunden oder Lager leer.')}</div>`;
             }
         }
 
@@ -800,10 +819,11 @@
             else {
                 inventory[id] = (inventory[id] || 0) + qty;
                 if (res.newBalance !== undefined) {
-                    document.getElementById('bal-display').innerText = `$${res.newBalance.toLocaleString()}`;
+                    currentBalance = res.newBalance;
+                    document.getElementById('bal-display').innerText = `$${res.newBalance.toLocaleString(getLocale())}`;
                 }
                 qtyInput.value = 1;
-                alert(`Erfolgreich ${qty}x gekauft!`);
+                alert(i18nT('limea.boughtSuccess', { qty }, `Erfolgreich ${qty}x gekauft!`));
             }
         }
 
@@ -1030,7 +1050,7 @@
             el.classList.add('selected');
 
             const itemDef = catalog.find(i => i.id === el.dataset.id);
-            document.getElementById('selected-name').innerText = itemDef ? itemDef.name : "Objekt";
+            document.getElementById('selected-name').innerText = itemDef ? itemDef.name : i18nT('limea.objectFallback', null, 'Objekt');
             document.getElementById('item-controls').style.display = 'flex';
         }
 
@@ -1134,9 +1154,9 @@
                     if (Array.isArray(newLayout)) {
                         applyStoreLayout(newLayout);
                     } else {
-                        alert("Die Datei enthält kein gültiges Layout.");
+                        alert(i18nT('limea.errInvalidLayoutFile', null, 'Die Datei enthält kein gültiges Layout.'));
                     }
-                } catch (err) { alert("Ungültige JSON-Datei!"); }
+                } catch (err) { alert(i18nT('limea.errInvalidJson', null, 'Ungültige JSON-Datei!')); }
             };
             reader.readAsText(file);
             event.target.value = '';
@@ -1144,7 +1164,7 @@
 
         async function publishLayout() {
             if (!isOwner) return;
-            const name = prompt("Gib deinem Layout einen coolen Namen für den Store:");
+            const name = prompt(i18nT('limea.promptLayoutName', null, 'Gib deinem Layout einen coolen Namen für den Store:'));
             if (!name) return;
 
             const res = await fetchApi('/api/limea/layouts/publish', 'POST', { name, houseId: myHouseId, layout: getLayoutData() });
@@ -1153,7 +1173,7 @@
         }
 
         async function deleteStoreLayout(layoutId) {
-            if (!confirm("Als Admin dieses Layout WIRKLICH endgültig löschen?")) return;
+            if (!confirm(i18nT('limea.confirmAdminDeleteLayout', null, 'Als Admin dieses Layout WIRKLICH endgültig löschen?'))) return;
 
             const res = await fetchApi(`/api/limea/admin/layouts/${layoutId}`, 'DELETE');
             if (res.error) alert(res.error);
@@ -1165,7 +1185,7 @@
 
         function applyStoreLayout(layoutArray) {
             if (!isOwner) return;
-            if (!confirm("Dein jetziges Layout wird überschrieben. Fortfahren?")) return;
+            if (!confirm(i18nT('limea.confirmOverwriteLayout', null, 'Dein jetziges Layout wird überschrieben. Fortfahren?'))) return;
 
             clearRoom();
             let missingItems = 0;
@@ -1179,8 +1199,8 @@
                 }
             });
 
-            if (missingItems > 0) alert(`Layout geladen! Dir fehlten aber ${missingItems} Möbelstücke, diese wurden weggelassen.`);
-            else alert("Perfekt! Das Layout wurde 1 zu 1 übernommen.");
+            if (missingItems > 0) alert(i18nT('limea.layoutLoadedMissing', { count: missingItems }, `Layout geladen! Dir fehlten aber ${missingItems} Möbelstücke, diese wurden weggelassen.`));
+            else alert(i18nT('limea.layoutLoadedPerfect', null, 'Perfekt! Das Layout wurde 1 zu 1 übernommen.'));
 
             if (currentTab === 'inv') renderSidebar();
         }
@@ -1196,7 +1216,7 @@
 
         function magicAutoFill() {
             if (!isOwner) return;
-            if (!confirm("Die KI räumt alles ab und baut dir eine neue Bude. Sicher?")) return;
+            if (!confirm(i18nT('limea.confirmMagicAutoFill', null, 'Die KI räumt alles ab und baut dir eine neue Bude. Sicher?'))) return;
 
             clearRoom();
 
@@ -1246,6 +1266,21 @@
             }
             if (currentTab === 'inv') renderSidebar();
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (visitOwnerName) {
+                document.getElementById('header-logo').innerText = i18nT('limea.visitingOwner', { name: visitOwnerName }, `Zu Besuch bei ${visitOwnerName} 🏠`);
+            } else {
+                if (currentBalance !== null) {
+                    document.getElementById('bal-display').innerText = `$${currentBalance.toLocaleString(getLocale())}`;
+                }
+                if (catalog.length > 0) renderSidebar();
+            }
+            if (selectedItem) {
+                const itemDef = catalog.find(i => i.id === selectedItem.dataset.id);
+                document.getElementById('selected-name').innerText = itemDef ? itemDef.name : i18nT('limea.objectFallback', null, 'Objekt');
+            }
+        });
 
         window.onload = init;
     </script>
