@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <script src="/themes/js/config.js?v=1796761010"></script>
-    <script src="/themes/js/security.js?v=1796761010"></script>
-    <script src="/themes/js/i18n.js?v=1796761010"></script>
-    <script src="/themes/js/limo-global.js?v=1796761010" data-page="limabook"></script>
+    <script src="/themes/js/config.js?v=1796762194"></script>
+    <script src="/themes/js/security.js?v=1796762194"></script>
+    <script src="/themes/js/i18n.js?v=1796762194"></script>
+    <script src="/themes/js/limo-global.js?v=1796762194" data-page="limabook"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limabook</title>
+    <title data-i18n="limabook.title">Limabook</title>
     <style>
         /* Facebook Dark Mode Farbpalette */
         :root {
@@ -204,16 +204,16 @@
     <header>
         <div class="nav-left">
             <a href="#" class="nav-logo" onclick="showFeed()">L</a>
-            <input type="text" id="navSearchInput" class="nav-search" placeholder="Limabook durchsuchen" onkeypress="if(event.key === 'Enter') searchPosts()">
+            <input type="text" id="navSearchInput" class="nav-search" data-i18n-placeholder="limabook.searchPlaceholder" placeholder="Limabook durchsuchen" onkeypress="if(event.key === 'Enter') searchPosts()">
         </div>
         <div class="nav-center">
-            <div class="nav-icon active" onclick="showFeed()" title="Home">🏠</div>
-            <div class="nav-icon" onclick="window.location.href='limtube.html'" title="LimTube">📺</div>
+            <div class="nav-icon active" onclick="showFeed()" data-i18n-title="limabook.navHome" title="Home">🏠</div>
+            <div class="nav-icon" onclick="window.location.href='limtube.html'" data-i18n-title="limabook.navLimtube" title="LimTube">📺</div>
             <!-- Mobil: Profil-Button in der Mitte (fehlt auf Desktop) -->
-            <div class="nav-icon mobile-only" onclick="showProfile()" title="Mein Profil">👤</div>
+            <div class="nav-icon mobile-only" onclick="showProfile()" data-i18n-title="limabook.myProfile" title="Mein Profil">👤</div>
         </div>
         <div class="nav-right">
-            <a href="../index.html" class="nav-btn" title="Zurück zu Limazon">🔙</a>
+            <a href="../index.html" class="nav-btn" data-i18n-title="limabook.backLimazon" title="Zurück zu Limazon">🔙</a>
         </div>
     </header>
 
@@ -224,10 +224,10 @@
         <div class="sidebar-left">
             <div class="menu-item" onclick="showProfile()">
                 <img src="" id="myAvatarLeft" alt="Avatar">
-                <span id="myNameLabel">Mein Profil</span>
+                <span id="myNameLabel" data-i18n="limabook.myProfile">Mein Profil</span>
             </div>
             <div class="menu-item" onclick="window.location.href='../index.html'">
-                <span style="font-size: 1.5rem; margin-right: 10px;">🏠</span> Limazon Startseite
+                <span style="font-size: 1.5rem; margin-right: 10px;">🏠</span> <span data-i18n="limabook.limazonHome">Limazon Startseite</span>
             </div>
         </div>
 
@@ -239,25 +239,25 @@
             <div class="create-post" id="createPostBox">
                 <div class="create-post-top">
                     <img src="" id="myAvatarCenter" alt="Avatar">
-                    <input type="text" placeholder="Was machst du gerade?" onclick="openPostModal()" readonly>
+                    <input type="text" data-i18n-placeholder="limabook.whatsOnYourMind" placeholder="Was machst du gerade?" onclick="openPostModal()" readonly>
                 </div>
                 <div class="create-post-bottom">
                     <button class="action-btn" onclick="openPostModal()">
-                        <span style="color: #45bd62; font-size: 1.2rem;">📸</span> Foto hinzufügen
+                        <span style="color: #45bd62; font-size: 1.2rem;">📸</span> <span data-i18n="limabook.addPhoto">Foto hinzufügen</span>
                     </button>
                 </div>
             </div>
 
             <div id="feedWrapper">
-                <p style="text-align: center; color: var(--fb-muted); margin-top: 30px;">Lade Daten...</p>
+                <p style="text-align: center; color: var(--fb-muted); margin-top: 30px;" data-i18n="limabook.loadingData">Lade Daten...</p>
             </div>
 
         </div>
 
         <!-- RECHTE SEITENLEISTE -->
         <div class="sidebar-right" id="adContainer">
-            <div class="sidebar-title">Gesponsert</div>
-            <p style="color: var(--fb-muted); font-size: 0.9rem;">Lade Werbung...</p>
+            <div class="sidebar-title" data-i18n="limabook.sponsored">Gesponsert</div>
+            <p style="color: var(--fb-muted); font-size: 0.9rem;" data-i18n="limabook.loadingAds">Lade Werbung...</p>
         </div>
 
     </div>
@@ -266,26 +266,29 @@
     <div class="modal-overlay" id="postModal">
         <div class="modal-content">
             <button class="modal-close" onclick="closePostModal()">✖</button>
-            <div class="modal-header">Beitrag erstellen</div>
+            <div class="modal-header" data-i18n="limabook.createPostTitle">Beitrag erstellen</div>
             <div class="modal-body">
                 <div class="post-user-info" style="margin-bottom: 15px;">
                     <img src="" id="myAvatarModal" class="post-avatar">
                     <div class="post-name">
-                        <span id="modalUsername">User</span>
-                        <span class="post-time">🌎 Öffentlich</span>
+                        <span id="modalUsername" data-i18n="limabook.userFallback">User</span>
+                        <span class="post-time" data-i18n="limabook.publicLabel">🌎 Öffentlich</span>
                     </div>
                 </div>
-                <textarea class="modal-textarea" id="postContent" placeholder="Was machst du gerade?"></textarea>
+                <textarea class="modal-textarea" id="postContent" data-i18n-placeholder="limabook.whatsOnYourMind" placeholder="Was machst du gerade?"></textarea>
                 <div class="modal-upload-box">
-                    <span>Bild hinzufügen</span>
+                    <span data-i18n="limabook.addImage">Bild hinzufügen</span>
                     <input type="file" id="postImage" accept="image/png, image/jpeg, image/webp" style="max-width: 200px;">
                 </div>
-                <button class="modal-submit" id="btnSubmit" onclick="submitPost()">Posten</button>
+                <button class="modal-submit" id="btnSubmit" onclick="submitPost()" data-i18n="limabook.postBtn">Posten</button>
             </div>
         </div>
     </div>
 
     <script>
+        const i18nT = (key, vars, fallback) => (window.LIMO_I18N ? window.LIMO_I18N.t(key, vars) : (fallback || key));
+        const getLocale = () => (window.LIMO_I18N?.getLanguage() === 'en' ? 'en-US' : 'de-DE');
+
         const API_URL = window.LIMO_API;
         let currentContext = { type: 'feed', query: '' };
         let CURRENT_USERNAME = ""; // Wird vom Backend geholt
@@ -296,13 +299,14 @@
                 const res = await fetch(`${API_URL}/api/auth/me`, { credentials: 'include' });
                 if(res.ok) {
                     const data = await res.json();
+                    window.LIMO_I18N?.syncFromUser(data);
                     CURRENT_USERNAME = data.username;
                     localStorage.setItem('limo_username', data.username);
                 } else {
-                    CURRENT_USERNAME = localStorage.getItem('limo_username') || "Ich";
+                    CURRENT_USERNAME = localStorage.getItem('limo_username') || i18nT('limabook.meFallback', {}, 'Ich');
                 }
             } catch(e) {
-                CURRENT_USERNAME = localStorage.getItem('limo_username') || "Ich";
+                CURRENT_USERNAME = localStorage.getItem('limo_username') || i18nT('limabook.meFallback', {}, 'Ich');
             }
         }
 
@@ -321,14 +325,14 @@
         function timeSince(dateString) {
             const date = new Date(dateString);
             const seconds = Math.floor((new Date() - date) / 1000);
-            if (seconds < 60) return "Gerade eben";
+            if (seconds < 60) return i18nT('limabook.justNow', {}, 'Gerade eben');
             const minutes = Math.floor(seconds / 60);
-            if (minutes < 60) return `${minutes} Min.`;
+            if (minutes < 60) return i18nT('limabook.minsAgo', { n: minutes }, `${minutes} Min.`);
             const hours = Math.floor(minutes / 60);
-            if (hours < 24) return `${hours} Std.`;
+            if (hours < 24) return i18nT('limabook.hoursAgo', { n: hours }, `${hours} Std.`);
             const days = Math.floor(hours / 24);
-            if (days < 7) return `${days} Tg.`;
-            return date.toLocaleDateString('de-DE');
+            if (days < 7) return i18nT('limabook.daysAgo', { n: days }, `${days} Tg.`);
+            return date.toLocaleDateString(getLocale());
         }
 
         // --- NAVIGATION & VIEWS ---
@@ -353,7 +357,7 @@
                 <img src="https://ui-avatars.com/api/?name=${safeUsername}&background=random" style="width:60px; height:60px; border-radius:50%; margin-right:15px;">
                 <div style="flex-grow:1;">
                     <h2 style="margin:0; color:var(--fb-text);">${safeUsername}</h2>
-                    <div style="color:var(--fb-muted); font-size:0.9rem;">Chronik</div>
+                    <div style="color:var(--fb-muted); font-size:0.9rem;">${i18nT('limabook.timeline', {}, 'Chronik')}</div>
                 </div>
                 <button onclick="showFeed()" class="nav-btn">🔙</button>
             `;
@@ -373,7 +377,7 @@
             viewHeader.style.display = 'flex';
             viewHeader.innerHTML = `
                 <div style="flex-grow:1;">
-                    <h2 style="margin:0; color:var(--fb-text);">🔍 Suche: "${currentContext.query}"</h2>
+                    <h2 style="margin:0; color:var(--fb-text);">${i18nT('limabook.searchTitle', { query: currentContext.query }, `🔍 Suche: "${currentContext.query}"`)}</h2>
                 </div>
                 <button onclick="showFeed()" class="nav-btn">🔙</button>
             `;
@@ -386,7 +390,7 @@
             const viewHeader = document.getElementById('viewHeader');
             viewHeader.style.display = 'flex';
             viewHeader.innerHTML = `
-                <div style="flex-grow:1;"><h2 style="margin:0; color:var(--fb-text);">📄 Beitrags-Ansicht</h2></div>
+                <div style="flex-grow:1;"><h2 style="margin:0; color:var(--fb-text);">${i18nT('limabook.singlePostTitle', {}, '📄 Beitrags-Ansicht')}</h2></div>
                 <button onclick="showFeed()" class="nav-btn">🔙</button>
             `;
             document.getElementById('createPostBox').style.display = 'none';
@@ -402,7 +406,7 @@
                 
                 toggleComments(postId);
             } catch (err) {
-                document.getElementById('feedWrapper').innerHTML = '<p style="text-align:center; color:#ff4444;">Beitrag konnte nicht geladen werden oder wurde gelöscht.</p>';
+                document.getElementById('feedWrapper').innerHTML = `<p style="text-align:center; color:#ff4444;">${i18nT('limabook.errLoadPost', {}, 'Beitrag konnte nicht geladen werden oder wurde gelöscht.')}</p>`;
             }
         }
 
@@ -410,8 +414,8 @@
         function generatePostHtml(post, baseCdnUrl) {
             const timeAgo = timeSince(post.createdAt);
             const avatarUrl = `https://ui-avatars.com/api/?name=${post.username}&background=random`;
-            let imageHtml = post.imageFilename ? `<img src="${baseCdnUrl}${post.imageFilename}" class="post-image" alt="Bild" loading="lazy">` : '';
-            const deleteHtml = post.isOwner ? `<button class="post-options" onclick="deletePost('${post._id}')" title="Löschen">🗑️</button>` : ``;
+            let imageHtml = post.imageFilename ? `<img src="${baseCdnUrl}${post.imageFilename}" class="post-image" alt="${i18nT('limabook.imageAlt', {}, 'Bild')}" loading="lazy">` : '';
+            const deleteHtml = post.isOwner ? `<button class="post-options" onclick="deletePost('${post._id}')" title="${i18nT('limabook.deleteTitle', {}, 'Löschen')}">🗑️</button>` : ``;
 
             return `
                 <div class="post" id="post-${post._id}">
@@ -420,7 +424,7 @@
                             <img src="${avatarUrl}" class="post-avatar" alt="Avatar" onclick="showProfile('${post.username}')">
                             <div class="post-name" onclick="showProfile('${post.username}')">
                                 ${post.username}
-                                <span class="post-time" onclick="event.stopPropagation(); showSinglePost('${post._id}')" title="Diesen Beitrag isoliert öffnen">${timeAgo} • 🌎</span>
+                                <span class="post-time" onclick="event.stopPropagation(); showSinglePost('${post._id}')" title="${i18nT('limabook.openIsolatedTitle', {}, 'Diesen Beitrag isoliert öffnen')}">${timeAgo} • 🌎</span>
                             </div>
                         </div>
                         ${deleteHtml}
@@ -429,23 +433,23 @@
                     ${imageHtml}
                     <div class="post-stats">
                         <div><span class="like-icon">👍</span> <span id="like-count-display-${post._id}">${post.likesCount}</span></div>
-                        <div><span id="comment-count-display-${post._id}">${post.commentsCount}</span> Kommentare</div>
+                        <div><span id="comment-count-display-${post._id}">${post.commentsCount}</span> ${i18nT('limabook.commentsCountLabel', {}, 'Kommentare')}</div>
                     </div>
                     <div class="post-actions">
                         <button class="post-action ${post.isLiked ? 'liked' : ''}" onclick="toggleLike('${post._id}', this)">
-                            <span style="font-size: 1.2rem;">👍</span> Gefällt mir
+                            <span style="font-size: 1.2rem;">👍</span> ${i18nT('limabook.likeBtn', {}, 'Gefällt mir')}
                         </button>
                         <button class="post-action" onclick="toggleComments('${post._id}')">
-                            <span style="font-size: 1.2rem;">💬</span> Kommentieren
+                            <span style="font-size: 1.2rem;">💬</span> ${i18nT('limabook.commentBtn', {}, 'Kommentieren')}
                         </button>
                         <button class="post-action" onclick="sharePost('${post._id}')">
-                            <span style="font-size: 1.2rem;">↗️</span> Teilen
+                            <span style="font-size: 1.2rem;">↗️</span> ${i18nT('limabook.shareBtn', {}, 'Teilen')}
                         </button>
                     </div>
                     <div class="comments-section" id="comments-section-${post._id}">
-                        <div class="comment-list" id="comment-list-${post._id}"><p style="text-align:center;color:var(--fb-muted);font-size:0.8rem;">Lade...</p></div>
+                        <div class="comment-list" id="comment-list-${post._id}"><p style="text-align:center;color:var(--fb-muted);font-size:0.8rem;">${i18nT('common.loading', {}, 'Lade...')}</p></div>
                         <div class="comment-input-wrapper">
-                            <input type="text" id="comment-input-${post._id}" placeholder="Schreibe einen Kommentar..." onkeypress="if(event.key === 'Enter') submitComment('${post._id}')">
+                            <input type="text" id="comment-input-${post._id}" placeholder="${i18nT('limabook.commentPlaceholder', {}, 'Schreibe einen Kommentar...')}" onkeypress="if(event.key === 'Enter') submitComment('${post._id}')">
                             <button onclick="submitComment('${post._id}')">➤</button>
                         </div>
                     </div>
@@ -470,7 +474,7 @@
                 feedContainer.innerHTML = '';
 
                 if (data.posts.length === 0) {
-                    feedContainer.innerHTML = '<p style="text-align:center; color:var(--fb-muted);">Hier ist absolute Leere. Keine Beiträge gefunden.</p>';
+                    feedContainer.innerHTML = `<p style="text-align:center; color:var(--fb-muted);">${i18nT('limabook.emptyFeed', {}, 'Hier ist absolute Leere. Keine Beiträge gefunden.')}</p>`;
                     return;
                 }
 
@@ -478,7 +482,7 @@
                     feedContainer.innerHTML += generatePostHtml(post, baseCdnUrl);
                 });
             } catch (err) {
-                document.getElementById('feedWrapper').innerHTML = '<p style="text-align:center; color:#ff4444;">Verbindungsfehler.</p>';
+                document.getElementById('feedWrapper').innerHTML = `<p style="text-align:center; color:#ff4444;">${i18nT('limabook.errConnection', {}, 'Verbindungsfehler.')}</p>`;
             }
         }
 
@@ -488,7 +492,7 @@
             const btnSubmit = document.getElementById('btnSubmit');
 
             if (!contentInput.value.trim() && fileInput.files.length === 0) return;
-            btnSubmit.disabled = true; btnSubmit.innerText = "Posten...";
+            btnSubmit.disabled = true; btnSubmit.innerText = i18nT('limabook.postingBtn', {}, 'Posten...');
 
             const formData = new FormData();
             formData.append('content', contentInput.value.trim());
@@ -501,10 +505,10 @@
                     closePostModal();
                     if (currentContext.type === 'single') showFeed(); else loadPosts();
                 } else {
-                    alert("Fehler beim Posten");
+                    alert(i18nT('limabook.errPosting', {}, 'Fehler beim Posten'));
                 }
-            } catch (err) { alert("Verbindungsfehler"); } 
-            finally { btnSubmit.disabled = false; btnSubmit.innerText = "Posten"; }
+            } catch (err) { alert(i18nT('limabook.errConnectionShort', {}, 'Verbindungsfehler')); } 
+            finally { btnSubmit.disabled = false; btnSubmit.innerText = i18nT('limabook.postBtn', {}, 'Posten'); }
         }
 
         async function toggleLike(postId, btnElement) {
@@ -519,7 +523,7 @@
         }
 
         async function deletePost(postId) {
-            if (!confirm("Beitrag unwiderruflich löschen?")) return;
+            if (!confirm(i18nT('limabook.confirmDeletePost', {}, 'Beitrag unwiderruflich löschen?'))) return;
             try {
                 const res = await fetch(`${API_URL}/api/limabook/post/${postId}`, { method: 'DELETE', credentials: 'include' });
                 if (res.ok) {
@@ -531,7 +535,7 @@
 
         function sharePost(postId) {
             const postUrl = window.location.origin + window.location.pathname + '#post-' + postId;
-            navigator.clipboard.writeText(postUrl).then(() => alert('Link kopiert!'));
+            navigator.clipboard.writeText(postUrl).then(() => alert(i18nT('limabook.linkCopied', {}, 'Link kopiert!')));
         }
 
         // --- KOMMENTARE ---
@@ -552,14 +556,14 @@
                 listHtml.innerHTML = '';
                 
                 if (data.comments.length === 0) {
-                    listHtml.innerHTML = '<p style="color:var(--fb-muted); font-size: 0.8rem; text-align:center;">Noch keine Kommentare.</p>';
+                    listHtml.innerHTML = `<p class="empty-comments-msg" style="color:var(--fb-muted); font-size: 0.8rem; text-align:center;">${i18nT('limabook.noCommentsYet', {}, 'Noch keine Kommentare.')}</p>`;
                 } else {
                     data.comments.forEach(c => {
                         const avatar = `https://ui-avatars.com/api/?name=${c.username}&background=random`;
                         
                         // FIX: Sicherstellen, dass die Groß/Kleinschreibung ignoriert wird
                         const isMine = c.username && c.username.toLowerCase() === mySafeUsername;
-                        const delBtn = isMine ? `<button class="comment-delete" onclick="deleteComment('${postId}', '${c._id}')">Löschen</button>` : '';
+                        const delBtn = isMine ? `<button class="comment-delete" onclick="deleteComment('${postId}', '${c._id}')">${i18nT('common.delete', {}, 'Löschen')}</button>` : '';
                         
                         listHtml.innerHTML += `
                             <div class="comment-item" id="comment-${c._id}">
@@ -595,7 +599,7 @@
                     countSpan.innerText = parseInt(countSpan.innerText) + 1;
 
                     const listHtml = document.getElementById(`comment-list-${postId}`);
-                    if (listHtml.innerHTML.includes("Noch keine Kommentare")) listHtml.innerHTML = '';
+                    if (listHtml.querySelector('.empty-comments-msg')) listHtml.innerHTML = '';
                     
                     const c = data.comment;
                     const avatar = `https://ui-avatars.com/api/?name=${c.username}&background=random`;
@@ -609,7 +613,7 @@
                             <div class="comment-bubble" style="flex-grow:1;">
                                 <div class="comment-author" onclick="showProfile('${c.username}')">${c.username}</div>
                                 <div class="comment-text">${c.content}</div>
-                                <button class="comment-delete" onclick="deleteComment('${postId}', '${newCommentId}')">Löschen</button>
+                                <button class="comment-delete" onclick="deleteComment('${postId}', '${newCommentId}')">${i18nT('common.delete', {}, 'Löschen')}</button>
                             </div>
                         </div>
                     `;
@@ -620,7 +624,7 @@
         }
 
         async function deleteComment(postId, commentId) {
-            if (!confirm("Kommentar wirklich löschen?")) return;
+            if (!confirm(i18nT('limabook.confirmDeleteComment', {}, 'Kommentar wirklich löschen?'))) return;
             try {
                 const res = await fetch(`${API_URL}/api/limabook/post/${postId}/comment/${commentId}`, { method: 'DELETE', credentials: 'include' });
                 if (res.ok) {
@@ -638,11 +642,11 @@
                 const data = await res.json();
                 const adContainer = document.getElementById('adContainer');
                 if (data.isAdFree) {
-                    adContainer.innerHTML = '<div class="sidebar-title">Werbefrei (Prime)</div>';
+                    adContainer.innerHTML = `<div class="sidebar-title">${i18nT('limabook.adFreePrime', {}, 'Werbefrei (Prime)')}</div>`;
                 } else if (data.ad) {
                     const adLink = data.ad.link.startsWith('http') ? data.ad.link : `../${data.ad.link}`;
                     adContainer.innerHTML = `
-                        <div class="sidebar-title">Gesponsert</div>
+                        <div class="sidebar-title">${i18nT('limabook.sponsored', {}, 'Gesponsert')}</div>
                         <div class="menu-item" onclick="window.location.href='${adLink}'">
                             <span style="font-size: 1.8rem; margin-right: 10px;">${data.ad.icon}</span>
                             <div style="overflow: hidden;">
@@ -667,6 +671,14 @@
             } else {
                 showFeed();
             }
+
+            window.addEventListener('limazon:languagechange', () => {
+                loadAds();
+                if (currentContext.type === 'profile') showProfile(currentContext.query);
+                else if (currentContext.type === 'single') showSinglePost(currentContext.query);
+                else if (currentContext.type === 'search') searchPosts();
+                else showFeed();
+            });
         };
     </script>
 </body>
