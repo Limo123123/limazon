@@ -665,7 +665,7 @@
         async function deleteAd(adId) {
             if (!confirm(i18nT('kleinanzeigen.confirmDeleteAd', null, 'Anzeige löschen?'))) return;
             try {
-                const res = await fetch(`${API_BASE}/api/classifieds/${adId}`, { method: 'DELETE', ...fetchOpts });
+                const res = await fetch(`${API_BASE}/classifieds/${adId}`, { method: 'DELETE', ...fetchOpts });
                 if (res.ok) { loadAds(); loadDashboard(); init(); }
                 else alert((await res.json()).error || i18nT('kleinanzeigen.errDelete', null, 'Fehler beim Löschen'));
             } catch (e) { }
