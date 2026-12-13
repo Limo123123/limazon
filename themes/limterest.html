@@ -10,7 +10,7 @@
     <meta name="robots" content="index, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limterest 2.0 ✨</title>
+    <title data-i18n="limterest.title">Limterest 2.0 ✨</title>
     
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
@@ -445,18 +445,18 @@
     <nav class="navbar">
         <div class="logo" onclick="resetFeed()">Limterest</div>
         <div class="search-bar">
-            <input type="text" id="searchInput" class="search-input" placeholder="Suchen...">
+            <input type="text" id="searchInput" class="search-input" placeholder="Suchen..." data-i18n-placeholder="limterest.searchPlaceholder">
         </div>
         <div class="nav-actions">
             <!-- Admin Button (wird per JS eingeblendet, wenn Rechte da sind) -->
-            <button class="btn-icon" id="btnAdminNav" style="display:none; background: #ff4444;" onclick="openAdminPanel()" title="Admin Panel">🛡️</button>
+            <button class="btn-icon" id="btnAdminNav" style="display:none; background: #ff4444;" onclick="openAdminPanel()" title="Admin Panel" data-i18n-title="limterest.adminTitle">🛡️</button>
             <button class="btn-icon" onclick="openAddModal()">+</button>
-            <button class="btn-primary" onclick="openMyProfile()">Profil</button>
+            <button class="btn-primary" onclick="openMyProfile()" data-i18n="limterest.navProfile">Profil</button>
         </div>
     </nav>
 
     <div class="container">
-        <h2 id="page-title" style="margin-bottom: 20px; font-weight: 400; color: #aaa;">Entdecken</h2>
+        <h2 id="page-title" style="margin-bottom: 20px; font-weight: 400; color: #aaa;" data-i18n="limterest.discover">Entdecken</h2>
         <div id="grid" class="masonry"></div>
     </div>
 
@@ -464,8 +464,8 @@
     <div id="modalAdd" class="modal">
         <div class="modal-box">
             <button class="close-btn" onclick="closeModals()">×</button>
-            <h2>Pin erstellen</h2>
-            <input type="text" id="inpTitle" class="add-input" placeholder="Titel">
+            <h2 data-i18n="limterest.createHeading">Pin erstellen</h2>
+            <input type="text" id="inpTitle" class="add-input" placeholder="Titel" data-i18n-placeholder="limterest.titlePlaceholder">
             
             <input type="file" id="inpFile" class="add-input" accept="image/*" style="padding: 10px;" onchange="loadFile(event)">
             
@@ -473,8 +473,8 @@
                 <img id="imageToCrop" style="max-width: 100%; display: block;">
             </div>
             
-            <input type="text" id="inpTags" class="add-input" placeholder="Tags (Komma getrennt)">
-            <button class="btn-primary" id="btnPublish" style="width:100%" onclick="submitPin()">Zuschneiden & Veröffentlichen</button>
+            <input type="text" id="inpTags" class="add-input" placeholder="Tags (Komma getrennt)" data-i18n-placeholder="limterest.tagsPlaceholder">
+            <button class="btn-primary" id="btnPublish" style="width:100%" onclick="submitPin()" data-i18n="limterest.publishBtn">Zuschneiden & Veröffentlichen</button>
         </div>
     </div>
 
@@ -487,20 +487,20 @@
                 <h2 id="profName" class="profile-name">Username</h2>
                 <p id="profBio" style="color:#888;">Bio...</p>
                 <div class="stats-row">
-                    <div class="stat-item"><span id="statPins" class="stat-val">0</span><span class="stat-label">Pins</span></div>
-                    <div class="stat-item"><span id="statFollowers" class="stat-val">0</span><span class="stat-label">Follower</span></div>
+                    <div class="stat-item"><span id="statPins" class="stat-val">0</span><span class="stat-label" data-i18n="limterest.pinsLabel">Pins</span></div>
+                    <div class="stat-item"><span id="statFollowers" class="stat-val">0</span><span class="stat-label" data-i18n="limterest.followersLabel">Follower</span></div>
                 </div>
-                <button id="btnFollow" class="btn-follow" onclick="toggleFollow()">Folgen</button>
+                <button id="btnFollow" class="btn-follow" onclick="toggleFollow()" data-i18n="limterest.followBtn">Folgen</button>
             </div>
 
             <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
 
             <div id="profileTabs" class="profile-tabs" style="display:none;">
-                <button class="tab-btn active" onclick="switchProfileTab('created')">Erstellt</button>
-                <button class="tab-btn" onclick="switchProfileTab('saved')">Gemerkt</button>
+                <button class="tab-btn active" onclick="switchProfileTab('created')" data-i18n="limterest.tabCreated">Erstellt</button>
+                <button class="tab-btn" onclick="switchProfileTab('saved')" data-i18n="limterest.tabSaved">Gemerkt</button>
             </div>
 
-            <h3 id="profileGridTitle" style="text-align: left; margin-bottom: 15px;">Pins</h3>
+            <h3 id="profileGridTitle" style="text-align: left; margin-bottom: 15px;" data-i18n="limterest.pinsLabel">Pins</h3>
             <div id="userPinGrid" class="masonry" style="max-height: 400px; overflow-y: auto;"></div>
         </div>
     </div>
@@ -522,11 +522,11 @@
                             <!-- Wird via JavaScript befüllt -->
                         </div>
                     </div>
-                    <button class="btn-primary" id="btnSave" onclick="saveCurrentPin()">Merken</button>
+                    <button class="btn-primary" id="btnSave" onclick="saveCurrentPin()" data-i18n="limterest.saveBtn">Merken</button>
                 </div>
 
                 <div class="pin-detail-title" id="detailTitle">Titel</div>
-                <p id="detailDesc" class="pin-detail-desc">Keine Beschreibung.</p>
+                <p id="detailDesc" class="pin-detail-desc" data-i18n="limterest.noDescription">Keine Beschreibung.</p>
 
                 <div class="user-tag" id="detailUserTag" style="margin-bottom: 20px;">
                     <img id="detailUserAvatar" class="user-avatar-small" style="width: 40px; height: 40px;">
@@ -534,7 +534,22 @@
                 </div>
 
                 <div id="detailTags" class="pin-detail-tags"></div>
-                <a id="detailLink" href="#" target="_blank" class="btn-visit">Original öffnen ↗</a>
+                <a id="detailLink" href="#" target="_blank" class="btn-visit" data-i18n="limterest.openOriginal">Original öffnen ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PIN BEARBEITEN -->
+    <div id="modalEditPin" class="modal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeEditModal()">×</button>
+            <h2 data-i18n="limterest.editHeading">Pin bearbeiten</h2>
+            <input type="text" id="editPinTitle" class="add-input" placeholder="Titel" data-i18n-placeholder="limterest.titlePlaceholder">
+            <textarea id="editPinDesc" class="add-input" rows="3" placeholder="Beschreibung" data-i18n-placeholder="limterest.descPlaceholder" style="resize: vertical;"></textarea>
+            <input type="text" id="editPinTags" class="add-input" placeholder="Tags (Komma getrennt)" data-i18n-placeholder="limterest.tagsPlaceholder">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-primary" id="btnSaveEditPin" style="flex: 1;" onclick="submitEditPin()" data-i18n="common.save">Speichern</button>
+                <button class="btn-primary" style="background: #333; flex: 1;" onclick="closeEditModal()" data-i18n="common.cancel">Abbrechen</button>
             </div>
         </div>
     </div>
@@ -543,8 +558,8 @@
     <div id="modalAdmin" class="modal">
         <div class="modal-box" style="max-width: 800px; max-height: 80vh; overflow-y: auto; text-align: left;">
             <button class="close-btn" onclick="closeModals()">×</button>
-            <h2 style="margin-top: 0; color: var(--danger);">🛡️ Admin Zentrale: Meldungen</h2>
-            <p style="color: #aaa; margin-bottom: 20px;">Hier landen alle von Usern gemeldeten Pins. Du kannst sie überprüfen, löschen oder die Meldung verwerfen.</p>
+            <h2 style="margin-top: 0; color: var(--danger);" data-i18n="limterest.adminHeading">🛡️ Admin Zentrale: Meldungen</h2>
+            <p style="color: #aaa; margin-bottom: 20px;" data-i18n="limterest.adminSubtitle">Hier landen alle von Usern gemeldeten Pins. Du kannst sie überprüfen, löschen oder die Meldung verwerfen.</p>
             
             <div id="adminReportsList" style="display:flex; flex-direction:column;">
                 <!-- Wird per JS befüllt -->
@@ -554,6 +569,12 @@
 
     <script>
         const API_BASE = window.LIMO_API + '/api';
+        function i18nT(key, params, fallback) {
+            if (window.LimoI18n && typeof window.LimoI18n.t === 'function') {
+                return window.LimoI18n.t(key, params, fallback);
+            }
+            return fallback || key;
+        }
 
         let currentTargetUser = null;
         let currentOpenPin = null;
@@ -586,9 +607,9 @@
             if (username) url += `username=${encodeURIComponent(username)}`;
 
             const titleEl = document.getElementById('page-title');
-            if (username) titleEl.innerText = `Pins von @${username}`;
-            else if (query) titleEl.innerText = `Suche: "${query}"`;
-            else titleEl.innerText = "Entdecken";
+            if (username) titleEl.innerText = i18nT('limterest.pinsByUser', { username }, `Pins von @${username}`);
+            else if (query) titleEl.innerText = i18nT('limterest.searchHeading', { query }, `Suche: "${query}"`);
+            else titleEl.innerText = i18nT('limterest.discover', null, 'Entdecken');
 
             try {
                 const res = await fetchAuth(url);
@@ -601,7 +622,7 @@
             const container = document.getElementById(containerId);
             container.innerHTML = '';
             if (!pins || pins.length === 0) {
-                container.innerHTML = '<div style="color:#555; width:100%; text-align:center;">Nichts gefunden.</div>';
+                container.innerHTML = `<div style="color:#555; width:100%; text-align:center;">${i18nT('limterest.nothingFound', null, 'Nichts gefunden.')}</div>`;
                 return;
             }
             pins.forEach(pin => {
@@ -632,7 +653,7 @@
 
                 document.getElementById('pinMenu').classList.remove('show');
                 const btnSave = document.getElementById('btnSave');
-                btnSave.innerText = "Lade...";
+                btnSave.innerText = i18nT('common.loading', null, 'Lade...');
                 btnSave.style.background = "";
 
                 // Fill Data
@@ -641,7 +662,7 @@
                 document.getElementById('detailUsername').innerText = pin.username;
                 document.getElementById('detailUserAvatar').src = `https://ui-avatars.com/api/?name=${pin.username}&background=random&color=fff`;
                 document.getElementById('detailLink').href = pin.imageUrl;
-                document.getElementById('detailDesc').innerText = pin.description || "Keine Beschreibung.";
+                document.getElementById('detailDesc').innerText = pin.description || i18nT('limterest.noDescription', null, 'Keine Beschreibung.');
 
                 document.getElementById('detailUserTag').onclick = () => {
                     closeModals(); openProfile(pin.username);
@@ -663,13 +684,14 @@
                 const menu = document.getElementById('pinMenu');
                 
                 menu.innerHTML = `
-                    <button class="menu-item" onclick="shareCurrentPin()">🔗 Link kopieren</button>
-                    <button class="menu-item" onclick="downloadCurrentPin()">💾 Bild speichern</button>
-                    <button class="menu-item danger" onclick="reportPin()">🚩 Melden</button>
+                    <button class="menu-item" onclick="shareCurrentPin()">${i18nT('limterest.copyLink', null, '🔗 Link kopieren')}</button>
+                    <button class="menu-item" onclick="downloadCurrentPin()">${i18nT('limterest.saveImage', null, '💾 Bild speichern')}</button>
+                    <button class="menu-item danger" onclick="reportPin()">${i18nT('limterest.reportBtn', null, '🚩 Melden')}</button>
                 `;
                 
                 if (isOwner || isAdmin) {
-                    menu.innerHTML += `<button class="menu-item danger" onclick="deleteCurrentPin()">🗑️ Löschen</button>`;
+                    menu.innerHTML += `<button class="menu-item" id="btnEditPin" onclick="openEditPinModal()">${i18nT('limterest.editBtn', null, '✏️ Bearbeiten')}</button>`;
+                    menu.innerHTML += `<button class="menu-item danger" onclick="deleteCurrentPin()">${i18nT('limterest.deleteBtn', null, '🗑️ Löschen')}</button>`;
                 }
 
                 // Zeige Modal
@@ -682,13 +704,13 @@
                     const res = await fetchAuth(`${API_BASE}/limterest/pin/${pin._id}/is-saved`);
                     const data = await res.json();
                     if (data.isSaved) {
-                        btnSave.innerText = "Gemerkt";
+                        btnSave.innerText = i18nT('limterest.savedBtn', null, 'Gemerkt');
                         btnSave.style.background = "black";
                     } else {
-                        btnSave.innerText = "Merken";
+                        btnSave.innerText = i18nT('limterest.saveBtn', null, 'Merken');
                         btnSave.style.background = "";
                     }
-                } catch (e) { btnSave.innerText = "Merken"; }
+                } catch (e) { btnSave.innerText = i18nT('limterest.saveBtn', null, 'Merken'); }
 
             } catch (e) { console.error(e); }
         }
@@ -703,19 +725,19 @@
                 const res = await fetchAuth(`${API_BASE}/limterest/pin/${currentOpenPin._id}/save`, { method: 'POST' });
                 const data = await res.json();
                 if (data.isSaved) {
-                    btn.innerText = "Gemerkt"; btn.style.background = "black";
+                    btn.innerText = i18nT('limterest.savedBtn', null, 'Gemerkt'); btn.style.background = "black";
                 } else {
-                    btn.innerText = "Merken"; btn.style.background = "";
+                    btn.innerText = i18nT('limterest.saveBtn', null, 'Merken'); btn.style.background = "";
                 }
             } catch (e) {
-                btn.innerText = originalText; alert("Fehler.");
+                btn.innerText = originalText; alert(i18nT('common.error', null, 'Fehler.'));
             }
         }
 
         function shareCurrentPin() {
             if (!currentOpenPin) return;
             navigator.clipboard.writeText(currentOpenPin.imageUrl).then(() => {
-                alert("Link kopiert!"); document.getElementById('pinMenu').classList.remove('show');
+                alert(i18nT('limterest.linkCopied', null, 'Link kopiert!')); document.getElementById('pinMenu').classList.remove('show');
             });
         }
 
@@ -725,10 +747,69 @@
             if (currentOpenPin) window.open(currentOpenPin.imageUrl, '_blank');
         }
 
-        // --- MELDEN & LÖSCHEN ---
+        // --- BEARBEITEN, MELDEN & LÖSCHEN ---
+        function openEditPinModal() {
+            if (!currentOpenPin) return;
+            document.getElementById('pinMenu').classList.remove('show');
+            document.getElementById('editPinTitle').value = currentOpenPin.title || '';
+            document.getElementById('editPinDesc').value = currentOpenPin.description || '';
+            document.getElementById('editPinTags').value = Array.isArray(currentOpenPin.tags) ? currentOpenPin.tags.join(', ') : '';
+            document.getElementById('modalEditPin').classList.add('show');
+        }
+
+        function closeEditModal() {
+            document.getElementById('modalEditPin').classList.remove('show');
+        }
+
+        async function submitEditPin() {
+            if (!currentOpenPin) return;
+            const title = document.getElementById('editPinTitle').value.trim();
+            const description = document.getElementById('editPinDesc').value.trim();
+            const tags = document.getElementById('editPinTags').value;
+            const btn = document.getElementById('btnSaveEditPin');
+
+            if (!title) return alert(i18nT('limterest.errTitleRequired', null, 'Ein Titel ist erforderlich!'));
+
+            btn.disabled = true;
+            btn.innerText = i18nT('common.saving', null, 'Speichere...');
+
+            try {
+                const res = await fetchAuth(`${API_BASE}/limterest/pin/${currentOpenPin._id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ title, description, tags })
+                });
+                const data = await res.json();
+                if (res.ok && data.pin) {
+                    currentOpenPin = data.pin;
+                    document.getElementById('detailTitle').innerText = data.pin.title;
+                    document.getElementById('detailDesc').innerText = data.pin.description || i18nT('limterest.noDescription', null, 'Keine Beschreibung.');
+                    const tagsContainer = document.getElementById('detailTags');
+                    tagsContainer.innerHTML = '';
+                    if (Array.isArray(data.pin.tags)) {
+                        data.pin.tags.forEach(tag => {
+                            const chip = document.createElement('span');
+                            chip.className = 'tag-chip';
+                            chip.innerText = '#' + tag;
+                            chip.onclick = () => { closeModals(); loadFeed(tag); };
+                            tagsContainer.appendChild(chip);
+                        });
+                    }
+                    closeEditModal();
+                    loadFeed(searchInput.value);
+                } else {
+                    alert(data.error || i18nT('limterest.errUpdate', null, 'Fehler beim Aktualisieren.'));
+                }
+            } catch (e) {
+                alert(i18nT('common.networkError', null, 'Netzwerkfehler.'));
+            } finally {
+                btn.disabled = false;
+                btn.innerText = i18nT('common.save', null, 'Speichern');
+            }
+        }
+
         async function reportPin() {
             if (!currentOpenPin) return;
-            const reason = prompt("Warum möchtest du diesen Pin melden? (Beleidigung, Spam, etc.)");
+            const reason = prompt(i18nT('limterest.reportPrompt', null, 'Warum möchtest du diesen Pin melden? (Beleidigung, Spam, etc.)'));
             if (!reason) return;
 
             try {
@@ -740,13 +821,13 @@
                 alert(data.message || data.error);
                 document.getElementById('pinMenu').classList.remove('show');
             } catch (e) {
-                alert("Netzwerkfehler.");
+                alert(i18nT('common.networkError', null, 'Netzwerkfehler.'));
             }
         }
 
         async function deleteCurrentPin() {
             if (!currentOpenPin) return;
-            if (!confirm("Diesen Pin wirklich unwiderruflich löschen?")) return;
+            if (!confirm(i18nT('limterest.confirmDeletePin', null, 'Diesen Pin wirklich unwiderruflich löschen?'))) return;
 
             try {
                 const res = await fetchAuth(`${API_BASE}/limterest/pin/${currentOpenPin._id}`, { method: 'DELETE' });
@@ -761,10 +842,10 @@
                         loadFeed();
                     }
                 } else {
-                    alert(data.error || "Fehler beim Löschen.");
+                    alert(data.error || i18nT('limterest.errDelete', null, 'Fehler beim Löschen.'));
                 }
             } catch (e) {
-                alert("Netzwerkfehler beim Löschen.");
+                alert(i18nT('limterest.errDeleteNetwork', null, 'Netzwerkfehler beim Löschen.'));
             }
         }
 
@@ -773,7 +854,7 @@
             closeModals();
             const modal = document.getElementById('modalAdmin');
             const list = document.getElementById('adminReportsList');
-            list.innerHTML = "<p>Lade Meldungen...</p>";
+            list.innerHTML = `<p>${i18nT('limterest.loadingReports', null, 'Lade Meldungen...')}</p>`;
             modal.classList.add('show');
 
             try {
@@ -784,7 +865,7 @@
                 
                 list.innerHTML = "";
                 if (data.reports.length === 0) {
-                    list.innerHTML = "<p style='color:#777;'>Keine anstehenden Meldungen.</p>";
+                    list.innerHTML = `<p style='color:#777;'>${i18nT('limterest.noReports', null, 'Keine anstehenden Meldungen.')}</p>`;
                     return;
                 }
 
@@ -792,20 +873,20 @@
                     list.innerHTML += `
                         <div class="report-card" id="rep-${r._id}">
                             <div>
-                                <div style="color: #ff4444; font-weight: bold; margin-bottom: 5px;">Meldung von: ${r.reportedBy}</div>
-                                <div style="font-size: 14px; margin-bottom: 10px;">Grund: ${r.reason}</div>
+                                <div style="color: #ff4444; font-weight: bold; margin-bottom: 5px;">${i18nT('limterest.reportedBy', { user: r.reportedBy }, `Meldung von: ${r.reportedBy}`)}</div>
+                                <div style="font-size: 14px; margin-bottom: 10px;">${i18nT('limterest.reportReason', { reason: r.reason }, `Grund: ${r.reason}`)}</div>
                                 <div style="color: #aaa; font-size: 12px;">Pin ID: ${r.pinId}</div>
                             </div>
                             <div style="display: flex; gap: 10px; flex-direction: column;">
-                                <button class="btn-primary" style="background:#555;" onclick="loadAndPreviewPin('${r.pinId}')">Pin ansehen</button>
-                                <button class="btn-primary" style="background:#222; color:#aaa; border: 1px solid #555;" onclick="dismissReport('${r._id}')">Verwerfen</button>
-                                <button class="btn-danger" onclick="deletePinFromReport('${r.pinId}', '${r._id}')">Pin Löschen</button>
+                                <button class="btn-primary" style="background:#555;" onclick="loadAndPreviewPin('${r.pinId}')">${i18nT('limterest.viewPinBtn', null, 'Pin ansehen')}</button>
+                                <button class="btn-primary" style="background:#222; color:#aaa; border: 1px solid #555;" onclick="dismissReport('${r._id}')">${i18nT('limterest.dismissBtn', null, 'Verwerfen')}</button>
+                                <button class="btn-danger" onclick="deletePinFromReport('${r.pinId}', '${r._id}')">${i18nT('limterest.deletePinBtn', null, 'Pin Löschen')}</button>
                             </div>
                         </div>
                     `;
                 });
             } catch (e) {
-                list.innerHTML = "<p style='color:var(--danger)'>Fehler beim Laden des Admin Panels.</p>";
+                list.innerHTML = `<p style='color:var(--danger)'>${i18nT('limterest.errAdminLoad', null, 'Fehler beim Laden des Admin Panels.')}</p>`;
             }
         }
 
@@ -819,34 +900,34 @@
                 if (pin) {
                     openPinDetail(pin, true); // Übergibt das rohe Objekt, keinen String
                 } else {
-                    alert("Pin nicht in den ersten 50 Ergebnissen gefunden. (Die API bräuchte eine direkte Fetch-Route).");
+                    alert(i18nT('limterest.errPreviewNotFound', null, 'Pin nicht in den ersten 100 Ergebnissen gefunden.'));
                 }
-            } catch (e) { alert("Fehler beim Prüfen."); }
+            } catch (e) { alert(i18nT('limterest.errCheck', null, 'Fehler beim Prüfen.')); }
         }
 
         async function dismissReport(reportId) {
-            if (!confirm("Meldung verwerfen? Der Pin bleibt online.")) return;
+            if (!confirm(i18nT('limterest.confirmDismissReport', null, 'Meldung verwerfen? Der Pin bleibt online.'))) return;
             try {
                 const res = await fetchAuth(`${API_BASE}/limterest/admin/reports/${reportId}`, { method: 'DELETE' });
                 if (res.ok) {
                     document.getElementById(`rep-${reportId}`).remove();
                 } else {
-                    alert("Fehler beim Verwerfen.");
+                    alert(i18nT('limterest.errDismiss', null, 'Fehler beim Verwerfen.'));
                 }
-            } catch (e) { alert("Netzwerkfehler."); }
+            } catch (e) { alert(i18nT('common.networkError', null, 'Netzwerkfehler.')); }
         }
 
         async function deletePinFromReport(pinId, reportId) {
-            if (!confirm("Den Pin wirklich komplett aus der Datenbank löschen?")) return;
+            if (!confirm(i18nT('limterest.confirmDeleteFromDb', null, 'Den Pin wirklich komplett aus der Datenbank löschen?'))) return;
             try {
                 const res = await fetchAuth(`${API_BASE}/limterest/pin/${pinId}`, { method: 'DELETE' });
                 if (res.ok) {
                     document.getElementById(`rep-${reportId}`).remove();
-                    alert("Pin und alle dazugehörigen Reports wurden gelöscht.");
+                    alert(i18nT('limterest.deletedWithReports', null, 'Pin und alle dazugehörigen Reports wurden gelöscht.'));
                 } else {
-                    alert("Fehler beim Löschen des Pins.");
+                    alert(i18nT('limterest.errDeletePin', null, 'Fehler beim Löschen des Pins.'));
                 }
-            } catch (e) { alert("Netzwerkfehler."); }
+            } catch (e) { alert(i18nT('common.networkError', null, 'Netzwerkfehler.')); }
         }
 
         // --- PROFILE & TABS ---
@@ -858,7 +939,7 @@
             const grid = document.getElementById('userPinGrid');
             const tabs = document.getElementById('profileTabs');
 
-            grid.innerHTML = '<div style="text-align:center; padding:20px; color:#aaa;">Lade...</div>';
+            grid.innerHTML = `<div style="text-align:center; padding:20px; color:#aaa;">${i18nT('common.loading', null, 'Lade...')}</div>`;
             modal.classList.add('show');
             tabs.style.display = 'none';
 
@@ -882,13 +963,13 @@
 
                 const btn = document.getElementById('btnFollow');
                 if (data.isFollowing) {
-                    btn.innerText = "Abonniert"; btn.classList.add('following');
+                    btn.innerText = i18nT('limterest.followingBtn', null, 'Abonniert'); btn.classList.add('following');
                 } else {
-                    btn.innerText = "Abonnieren"; btn.classList.remove('following');
+                    btn.innerText = i18nT('limterest.followBtn', null, 'Abonnieren'); btn.classList.remove('following');
                 }
 
                 switchProfileTab('created');
-            } catch (e) { grid.innerHTML = 'Fehler beim Laden.'; }
+            } catch (e) { grid.innerHTML = i18nT('limterest.errLoad', null, 'Fehler beim Laden.'); }
         }
 
         async function switchProfileTab(tab) {
@@ -898,15 +979,15 @@
             else btns[1].classList.add('active');
 
             const grid = document.getElementById('userPinGrid');
-            grid.innerHTML = 'Lade...';
+            grid.innerHTML = i18nT('common.loading', null, 'Lade...');
 
             if (tab === 'created') {
-                document.getElementById('profileGridTitle').innerText = "Erstellte Pins";
+                document.getElementById('profileGridTitle').innerText = i18nT('limterest.createdPinsHeading', null, 'Erstellte Pins');
                 const res = await fetchAuth(`${API_BASE}/limterest/feed?username=${encodeURIComponent(currentTargetUser)}`);
                 const data = await res.json();
                 renderGrid(data.pins, 'userPinGrid');
             } else if (tab === 'saved') {
-                document.getElementById('profileGridTitle').innerText = "Gemerkte Pins (Geheim)";
+                document.getElementById('profileGridTitle').innerText = i18nT('limterest.savedPinsHeading', null, 'Gemerkte Pins (Geheim)');
                 const res = await fetchAuth(`${API_BASE}/limterest/my-saved`);
                 const data = await res.json();
                 renderGrid(data.pins, 'userPinGrid');
@@ -921,20 +1002,20 @@
                 const btn = document.getElementById('btnFollow');
                 let count = parseInt(document.getElementById('statFollowers').innerText);
                 if (data.isFollowing) {
-                    btn.innerText = "Abonniert"; btn.classList.add('following');
+                    btn.innerText = i18nT('limterest.followingBtn', null, 'Abonniert'); btn.classList.add('following');
                     document.getElementById('statFollowers').innerText = count + 1;
                 } else {
-                    btn.innerText = "Abonnieren"; btn.classList.remove('following');
+                    btn.innerText = i18nT('limterest.followBtn', null, 'Abonnieren'); btn.classList.remove('following');
                     document.getElementById('statFollowers').innerText = Math.max(0, count - 1);
                 }
-            } catch (e) { alert("Fehler."); }
+            } catch (e) { alert(i18nT('common.error', null, 'Fehler.')); }
         }
 
         async function openMyProfile() {
             if (currentUser) {
                 openProfile(currentUser.username);
             } else {
-                alert("Du bist nicht eingeloggt.");
+                alert(i18nT('limterest.notLoggedIn', null, 'Du bist nicht eingeloggt.'));
             }
         }
 
@@ -971,18 +1052,18 @@
             const tags = document.getElementById('inpTags').value;
             const btn = document.getElementById('btnPublish');
 
-            if (!cropper) return alert("Bitte wähle ein Bild aus!");
-            if (!title) return alert("Ein Titel ist erforderlich!");
+            if (!cropper) return alert(i18nT('limterest.errSelectImage', null, 'Bitte wähle ein Bild aus!'));
+            if (!title) return alert(i18nT('limterest.errTitleRequired', null, 'Ein Titel ist erforderlich!'));
 
-            btn.innerText = "Lädt hoch...";
+            btn.innerText = i18nT('limterest.uploading', null, 'Lädt hoch...');
             btn.disabled = true;
 
             try {
                 cropper.getCroppedCanvas().toBlob(async (blob) => {
                     if (!blob) {
-                        btn.innerText = "Zuschneiden & Veröffentlichen";
+                        btn.innerText = i18nT('limterest.publishBtn', null, 'Zuschneiden & Veröffentlichen');
                         btn.disabled = false;
-                        return alert("Fehler beim Zuschneiden des Bildes.");
+                        return alert(i18nT('limterest.errCrop', null, 'Fehler beim Zuschneiden des Bildes.'));
                     }
 
                     const formData = new FormData();
@@ -996,9 +1077,9 @@
 
                     const uploadData = await uploadRes.json();
                     if (!uploadRes.ok) {
-                        btn.innerText = "Zuschneiden & Veröffentlichen";
+                        btn.innerText = i18nT('limterest.publishBtn', null, 'Zuschneiden & Veröffentlichen');
                         btn.disabled = false;
-                        return alert(uploadData.error || "Fehler beim Upload auf das CDN.");
+                        return alert(uploadData.error || i18nT('limterest.errCdnUpload', null, 'Fehler beim Upload auf das CDN.'));
                     }
 
                     const finalImageUrl = uploadData.url;
@@ -1012,17 +1093,17 @@
                         closeModals(); 
                         loadFeed(); 
                     } else { 
-                        alert("Fehler beim Speichern des Pins."); 
+                        alert(i18nT('limterest.errSavePin', null, 'Fehler beim Speichern des Pins.')); 
                     }
                     
-                    btn.innerText = "Zuschneiden & Veröffentlichen";
+                    btn.innerText = i18nT('limterest.publishBtn', null, 'Zuschneiden & Veröffentlichen');
                     btn.disabled = false;
 
                 }, 'image/jpeg', 0.9);
                 
             } catch (e) { 
-                alert("Netzwerkfehler"); 
-                btn.innerText = "Zuschneiden & Veröffentlichen";
+                alert(i18nT('common.networkError', null, 'Netzwerkfehler')); 
+                btn.innerText = i18nT('limterest.publishBtn', null, 'Zuschneiden & Veröffentlichen');
                 btn.disabled = false;
             }
         }
@@ -1049,6 +1130,12 @@
                 if (pinMenu) pinMenu.classList.remove('show');
             }
         }
+
+        window.addEventListener('limazon:languagechange', () => {
+            if (!document.getElementById('modalPinDetail').classList.contains('show')) {
+                loadFeed(searchInput.value);
+            }
+        });
 
         // App starten!
         initApp();
