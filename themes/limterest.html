@@ -570,10 +570,7 @@
     <script>
         const API_BASE = window.LIMO_API + '/api';
         function i18nT(key, params, fallback) {
-            if (window.LimoI18n && typeof window.LimoI18n.t === 'function') {
-                return window.LimoI18n.t(key, params, fallback);
-            }
-            return fallback || key;
+            return window.LIMO_I18N ? window.LIMO_I18N.t(key, params, fallback) : (fallback || key);
         }
 
         let currentTargetUser = null;
@@ -588,6 +585,9 @@
 
         // --- INIT & AUTH ---
         async function initApp() {
+            if (window.LIMO_I18N && typeof window.LIMO_I18N.applyTranslations === 'function') {
+                window.LIMO_I18N.applyTranslations();
+            }
             try {
                 const res = await fetchAuth(`${API_BASE}/auth/me`);
                 if (res.ok) {

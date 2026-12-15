@@ -2094,16 +2094,29 @@
                 const vidRes = await fetch(`${API_DOMAIN}/api/limtube/admin/videos`, fetchOptions);
                 const vidData = await vidRes.json();
                 const vList = document.getElementById('admin-videos');
-                vList.innerHTML = "";
+                vList.innerHTML = `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#181818; padding:12px 15px; border-radius:10px; border:1px solid #333;">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#ddd; font-size:14px;">
+                            <input type="checkbox" id="admin-select-all-videos" onchange="toggleSelectAllAdminVideos(this.checked)">
+                            <span>${i18nT('limtube.selectAllVideos', {}, 'Alle auswählen')}</span>
+                        </label>
+                        <button class="btn btn-primary" onclick="convertSelectedVideos()">${i18nT('limtube.convertSelectedBtn', {}, '🎬 Ausgewählte konvertieren (MP4)')}</button>
+                    </div>`;
 
                 vidData.videos.forEach(v => {
                     vList.innerHTML += `
-                    <div style="display:flex; align-items:center; justify-content:space-between; background:#121212; padding:15px; border-radius:10px; border:1px solid #333;">
-                        <div style="display:flex; flex-direction:column;">
-                            <div style="font-weight:bold; color:white; cursor:pointer;" onclick="navigate('?v=${v._id}')">${v.title}</div>
-                            <div style="color:#aaa; font-size:12px;">${i18nT('limtube.adminVideoMeta', { user: `<span style="color:var(--accent);">${v.uploaderName}</span>`, origin: v.origin || i18nT('limtube.localType', {}, 'Lokal') }, `Uploader: <span style="color:var(--accent);">${v.uploaderName}</span> | Typ: ${v.origin || 'Lokal'}`)}</div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:#121212; padding:15px; border-radius:10px; border:1px solid #333;">
+                        <div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1;">
+                            <input type="checkbox" class="admin-vid-cb" value="${v._id}">
+                            <div style="display:flex; flex-direction:column; min-width:0;">
+                                <div style="font-weight:bold; color:white; cursor:pointer;" onclick="navigate('?v=${v._id}')">${v.title}</div>
+                                <div style="color:#aaa; font-size:12px;">${i18nT('limtube.adminVideoMeta', { user: `<span style="color:var(--accent);">${v.uploaderName}</span>`, origin: v.origin || i18nT('limtube.localType', {}, 'Lokal') }, `Uploader: <span style="color:var(--accent);">${v.uploaderName}</span> | Typ: ${v.origin || 'Lokal'}`)}</div>
+                            </div>
                         </div>
-                        <button class="btn btn-danger" onclick="deleteVideoDash('${v._id}')">${i18nT('limtube.nukeBtn', {}, 'Nuken (Löschen)')}</button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn btn-secondary" onclick="convertVideos(['${v._id}'])">${i18nT('limtube.convertBtn', {}, '🎬 Konvertieren')}</button>
+                            <button class="btn btn-danger" onclick="deleteVideoDash('${v._id}')">${i18nT('limtube.nukeBtn', {}, 'Nuken (Löschen)')}</button>
+                        </div>
                     </div>`;
                 });
             } catch (e) { }
@@ -2154,6 +2167,37 @@
                     });
                 }
             } catch (e) { }
+        }
+
+        function toggleSelectAllAdminVideos(checked) {
+            document.querySelectorAll('.admin-vid-cb').forEach(cb => {
+                cb.checked = checked;
+            });
+        }
+
+        function convertSelectedVideos() {
+            const ids = Array.from(document.querySelectorAll('.admin-vid-cb:checked')).map(cb => cb.value);
+            if (ids.length === 0) {
+                return alert(i18nT('limtube.noVideosSelected', {}, 'Bitte mindestens ein Video auswählen!'));
+            }
+            convertVideos(ids);
+        }
+
+        async function convertVideos(videoIds) {
+            if (!videoIds || videoIds.length === 0) return;
+            if (!confirm(i18nT('limtube.confirmConvertVideos', { count: videoIds.length }, `${videoIds.length} Video(s) in kompatibles MP4 (H.264/AAC) konvertieren? Dies läuft im Hintergrund.`))) return;
+            try {
+                const res = await fetch(`${API_DOMAIN}/api/limtube/admin/videos/convert`, {
+                    ...fetchOptions,
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ videoIds })
+                });
+                const data = await res.json();
+                alert(data.message || data.error);
+            } catch (e) {
+                alert(i18nT('common.networkError', {}, 'Netzwerkfehler'));
+            }
         }
 
         async function uploadAdVideo() {
